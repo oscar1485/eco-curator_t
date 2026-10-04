@@ -1,0 +1,107 @@
+"""Utilidades compartidas por los scripts de la Fase 1 (Eco-Curator por linea de comandos)."""
+import csv
+import hashlib
+import json
+from pathlib import Path
+
+import numpy as np
+
+AQUI = Path(__file__).resolve().parent
+IMG_EXTS = {".jpg", ".jpeg", ".png", ".bmp", ".webp"}
+
+# Condiciones experimentales: (filtro de imagenes, vista que ve el modelo)
+#   vista "completa" = foto entera reducida; vista "recorte" = recorte cuadrado del ave (YOLO)
+CONDICIONES = {
+    "A_cruda_completa":    ("todas",    "completa"),  # linea base: todo, sin recorte ni filtros
+    "B_recorte":           ("con_ave",  "recorte"),   # solo recorte YOLO, sin filtros de calidad
+    "C_curada":            ("curada",   "recorte"),   # Eco-Curator completo
+    "D_control_aleatorio": ("control",  "recorte"),   # submuestra aleatoria de B del tamano de C
+    "E_filtrada_completa": ("curada",   "completa"),  # filtros sin recorte
+}
+TESTS = ("test_limpio", "test_completo")
+
+
+def cargar_config(ruta=None):
+    ruta = Path(ruta) if ruta else AQUI / "config.json"
+    cfg = json.loads(ruta.read_text(encoding="utf-8"))
+    cfg["_ruta"] = str(ruta.resolve())
+    base = ruta.resolve().parent
+    for clave in ("seleccion_csv", "resultados"):
+        p = Path(cfg[clave]).expanduser()
+        cfg[clave] = str(p if p.is_absolute() else (base / p).resolve())
+    for clave in ("raw_root", "data_out"):
+        cfg[clave] = str(Path(cfg[clave]).expanduser())
+    return cfg
+
+
+def leer_seleccion(cfg):
+    """Devuelve lista de (carpeta_raw, clase_final) de los grupos pedidos en config."""
+    out = []
+    with open(cfg["seleccion_csv"], encoding="utf-8-sig", newline="") as f:
+        for fila in csv.DictReader(f):
+            if fila["grupo"].strip() in cfg["grupos"]:
+                out.append((fila["carpeta_raw"].strip(), fila["clase_final"].strip()))
+    if not out:
+        raise SystemExit(f"La seleccion no tiene especies de los grupos {cfg['grupos']}")
+    return out
+
+
+# --------------------------------------------------------------------------- hashing
+def phash64(bgr_o_gris):
+    """pHash de 64 bits (DCT 32x32 -> bloque 8x8 de bajas frecuencias, umbral = mediana).
+    Mismo algoritmo que imagehash.phash; se devuelve como cadena hexadecimal de 16 caracteres."""
+    import cv2
+    g = bgr_o_gris
+    if g.ndim == 3:
+        g = cv2.cvtColor(g, cv2.COLOR_BGR2GRAY)
+    g = cv2.resize(g, (32, 32), interpolation=cv2.INTER_AREA).astype(np.float32)
+    bajo = cv2.dct(g)[:8, :8]
+    bits = (bajo > np.median(bajo)).flatten()
+    valor = 0
+    for b in bits:
+        valor = (valor << 1) | int(b)
+    return f"{valor:016x}"
+
+
+def hamming_matriz(a, b):
+    """Distancias de Hamming entre dos vectores uint64 -> matriz (len(a), len(b)) uint8."""
+    x = np.bitwise_xor(a[:, None], b[None, :])
+    bytes_ = x.view(np.uint8).reshape(len(a), len(b), 8)
+    return np.unpackbits(bytes_, axis=2).sum(axis=2).astype(np.uint8)
+
+
+def semilla_estable(*partes):
+    h = hashlib.md5("|".join(str(p) for p in partes).encode("utf-8")).hexdigest()
+    return int(h[:8], 16)
+
+
+# --------------------------------------------------------------------------- seleccion por condicion
+def seleccionar(df, condicion, particion):
+    """Filas de splits.csv que usa una condicion en una particion ('train' o 'val')."""
+    filtro, _ = CONDICIONES[condicion]
+    d = df[df["particion"] == particion]
+    if filtro == "todas":
+        return d
+    if filtro == "con_ave":
+        return d[d["con_ave"]]
+    if filtro == "curada":
+        return d[d["curada"]]
+    if filtro == "control":
+        return d[d["control_D"]]
+    raise ValueError(filtro)
+
+
+def seleccionar_test(df, nombre_test):
+    d = df[df["particion"] == "test"]
+    if nombre_test == "test_limpio":
+        return d[d["curada"]]
+    if nombre_test == "test_completo":
+        return d
+    raise ValueError(nombre_test)
+
+
+def ruta_vista(fila, vista, data_out):
+    """Ruta de la imagen segun la vista. Si se pide recorte y no hubo deteccion, cae a la foto completa."""
+    if vista == "recorte" and isinstance(fila["ruta_recorte"], str) and fila["ruta_recorte"]:
+        return str(Path(data_out) / fila["ruta_recorte"])
+    return str(Path(data_out) / fila["ruta_completa"])

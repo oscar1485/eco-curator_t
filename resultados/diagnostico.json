@@ -1,0 +1,93 @@
+{
+  "fotos_en_manifiesto": 13353,
+  "corruptas": 0,
+  "legibles": 13353,
+  "umbrales": {
+    "conf_min": 0.25,
+    "area_min": 0.015,
+    "nitidez_min": 60.0,
+    "brillo_min": 70.0,
+    "brillo_min_rescate": 45.0,
+    "conf_rescate": 0.7,
+    "hamming_global": 10,
+    "hamming_recorte": 6,
+    "hamming_particion": 12
+  },
+  "split": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15,
+    "seed": 42
+  },
+  "causas_total": {
+    "sin_ave": 556,
+    "area_pequena": 364,
+    "borrosa": 319,
+    "oscura": 18,
+    "duplicado": 1379,
+    "aceptada": 10717
+  },
+  "rescatadas_melanicas": 49,
+  "oscuras_segun_criterio_anterior_p35": 953,
+  "cuantiles_brillo_ave_p90": {
+    "0.01": 82.0,
+    "0.02": 92.0,
+    "0.05": 111.8,
+    "0.1": 126.0,
+    "0.25": 151.0,
+    "0.5": 175.0
+  },
+  "cuantiles_nitidez": {
+    "0.05": 75.8,
+    "0.1": 136.9,
+    "0.25": 284.6,
+    "0.5": 546.2,
+    "0.75": 986.9,
+    "0.9": 1611.7
+  },
+  "cuantiles_brillo_p35": {
+    "0.05": 37.0,
+    "0.1": 48.0,
+    "0.25": 68.0,
+    "0.5": 90.0,
+    "0.75": 113.0,
+    "0.9": 137.0
+  },
+  "cuantiles_confianza": {
+    "0.05": 0.566,
+    "0.1": 0.695,
+    "0.25": 0.86,
+    "0.5": 0.923,
+    "0.75": 0.946,
+    "0.9": 0.957
+  },
+  "hamming_vecino_mas_cercano": {
+    "0": 1513,
+    "2": 147,
+    "4": 133,
+    "6": 211,
+    "8": 197,
+    "10": 251,
+    "12": 433,
+    "14": 914,
+    "16": 2078,
+    "18": 4175,
+    "20": 2866,
+    "22": 393,
+    "24": 39,
+    "26": 3
+  },
+  "tamano_grupos": {
+    "grupos": 11791,
+    "de_1": 10633,
+    "de_2_a_5": 1137,
+    "mayores_de_5": 21,
+    "maximo": 10
+  },
+  "grupos_de_particion": {
+    "grupos": 11525,
+    "maximo": 21,
+    "mayores_de_10": 4
+  },
+  "fuga_entre_particiones": 0
+}

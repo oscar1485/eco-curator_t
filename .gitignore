@@ -1,0 +1,18 @@
+# Pesos y datos pesados (no se versionan)
+*.pt
+*.pth
+*.onnx
+# Imágenes de terceros: no se redistribuyen
+resultados/hojas/
+resultados/explicabilidad/panel_gradcam_*
+datasets/
+# Manuscrito y archivos de trabajo
+articulo/
+*.log
+nohup.out
+# Python / Jupyter / sistema
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*:Zone.Identifier
+.DS_Store

@@ -1,0 +1,8 @@
+,energia_en_caja,energia_en_caja,area_caja,area_caja,concentracion,concentracion
+,mean,std,mean,std,mean,std
+condicion,,,,,,
+A_cruda_completa,72.83,0.49,35.83,0.0,2.74,0.02
+B_recorte,87.75,0.49,58.51,0.0,1.58,0.01
+C_curada,87.82,0.57,58.51,0.0,1.58,0.01
+D_control_aleatorio,88.31,0.41,58.52,0.01,1.59,0.01
+E_filtrada_completa,72.98,0.36,35.83,0.0,2.76,0.02

@@ -1,0 +1,11 @@
+# Probado con Python 3.10 y GPU NVIDIA (CUDA). Instalar torch/torchvision según https://pytorch.org
+torch
+torchvision
+ultralytics
+opencv-python
+numpy
+pandas
+pillow
+matplotlib
+scikit-learn
+tqdm

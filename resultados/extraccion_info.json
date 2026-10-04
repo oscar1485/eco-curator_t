@@ -1,0 +1,64 @@
+{
+  "fecha": "2026-10-02 14:00:16",
+  "imagenes_esta_corrida": 13353,
+  "segundos": 285.4,
+  "img_por_segundo": 46.79,
+  "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "cpu": "x86_64",
+  "torch": "2.14.0+cu130",
+  "opencv": "5.0.0",
+  "config": {
+    "raw_root": "/home/aves/datasets_shared/aves_tolima/raw",
+    "seleccion_csv": "/mnt/c/Users/diaz/Documents/aves_proyecto/aves_tolima_sensors/data/metadata/especies_endemicas_seleccion.csv",
+    "grupos": [
+      "principal"
+    ],
+    "data_out": "/home/aves/aves_fase1",
+    "resultados": "/mnt/c/Users/diaz/Documents/aves_proyecto/fase1_ecocurator/resultados",
+    "yolo": {
+      "pesos": "yolov8m.pt",
+      "clase_ave": 14,
+      "imgsz": 640,
+      "conf_deteccion": 0.1,
+      "batch": 16,
+      "workers": 8
+    },
+    "recorte": {
+      "padding": 0.1,
+      "lado_max": 512,
+      "lado_metricas": 256
+    },
+    "completa": {
+      "lado_max": 512
+    },
+    "filtros": {
+      "conf_min": 0.25,
+      "area_min": 0.015,
+      "nitidez_min": 60.0,
+      "brillo_min": 70.0,
+      "brillo_min_rescate": 45.0,
+      "conf_rescate": 0.7,
+      "hamming_global": 10,
+      "hamming_recorte": 6,
+      "hamming_particion": 12
+    },
+    "split": {
+      "train": 0.7,
+      "val": 0.15,
+      "test": 0.15,
+      "seed": 42
+    },
+    "entrenamiento": {
+      "img": 224,
+      "batch": 64,
+      "epocas": 30,
+      "paciencia": 8,
+      "lr": 0.0003,
+      "weight_decay": 0.05,
+      "label_smoothing": 0.1,
+      "epocas_warmup": 2,
+      "workers": 8,
+      "condicion_referencia_pasos": "A_cruda_completa"
+    }
+  }
+}

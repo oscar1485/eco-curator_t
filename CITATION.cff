@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Eco-Curator: reproducible curation of citizen-science bird images"
+type: software
+version: 1.0.0
+date-released: 2026-10-04
+license: MIT
+authors:
+  - family-names: "Diaz Triana"
+    given-names: "Oscar Augusto"
+    affiliation: "Universidad Cooperativa de Colombia"
+  - family-names: "Gutierrez Portela"
+    given-names: "Fernando"
+  - family-names: "Hidalgo S."
+    given-names: "Carlos G."
+  - family-names: "Paredes"
+    given-names: "Carlos M."
+keywords:
+  - data curation
+  - fine-grained classification
+  - birds
+  - citizen science
+  - explainability
