@@ -1,0 +1,9 @@
+# Aplicacion grafica de Eco-Curator (solo preprocesamiento). torch/torchvision: ver https://pytorch.org
+torch
+torchvision
+ultralytics
+opencv-python
+numpy
+pandas
+pillow
+streamlit

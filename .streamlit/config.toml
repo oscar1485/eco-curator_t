@@ -1,0 +1,6 @@
+[server]
+maxUploadSize = 2000        # MB; solo afecta a la opcion de subir un .zip
+headless = false
+
+[browser]
+gatherUsageStats = false

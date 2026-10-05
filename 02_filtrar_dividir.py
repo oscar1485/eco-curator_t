@@ -56,21 +56,32 @@ def pares_cercanos(h, umbral, bloque=256):
     return pares, vecino
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--config", default=None)
-    args = ap.parse_args()
-    cfg = cargar_config(args.config)
-    F, S = cfg["filtros"], cfg["split"]
-    res = Path(cfg["resultados"])
+def causa_fila(f):
+    """Causa unica de cada foto, en orden de precedencia."""
+    if not f["con_ave"]:
+        return "sin_ave"
+    if f["area_pequena"]:
+        return "area_pequena"
+    if f["borrosa"]:
+        return "borrosa"
+    if f["oscura"]:
+        return "oscura"
+    return "aceptada" if f["curada"] else "duplicado"
 
-    df = pd.read_csv(res / "manifiesto.csv", dtype={"phash_global": str, "phash_recorte": str})
+
+def cargar_manifiesto(res):
+    """Lee resultados/manifiesto.csv. Devuelve (fotos legibles ordenadas, total de filas, filas corruptas)."""
+    df = pd.read_csv(Path(res) / "manifiesto.csv", dtype={"phash_global": str, "phash_recorte": str})
     for c in ("phash_global", "phash_recorte", "ruta_completa", "ruta_recorte"):
         df[c] = df[c].fillna("")
     n_total = len(df)
     corruptas = df[df["estado"] != "ok"]
     df = df[df["estado"] == "ok"].sort_values(["clase", "origen"]).reset_index(drop=True)
+    return df, n_total, corruptas
 
+
+def aplicar_filtros(df, F):
+    """1. Filtros de calidad (instantaneo). Anade las columnas con_ave, area_pequena, borrosa, oscura, calidad_ok."""
     # ------------------------------------------------------------------ 1. filtros de calidad
     conf = df["conf"].fillna(0.0)
     df["con_ave"] = (df["ruta_recorte"] != "") & (conf >= F["conf_min"])
@@ -84,7 +95,11 @@ def main():
     # Solo para comparar en el articulo: lo que habria rechazado el criterio anterior (percentil 35 de todo el recorte)
     df["oscura_criterio_p35"] = df["con_ave"] & (df["brillo_p35"] < np.where(conf >= F["conf_rescate"], 40.0, 60.0))
     df["calidad_ok"] = df["con_ave"] & ~df["area_pequena"] & ~df["borrosa"] & ~df["oscura"]
+    return df
 
+
+def agrupar_duplicados(df, F):
+    """2. Casi-duplicados por clase, representante de cada grupo y causa final de cada foto."""
     # ------------------------------------------------------------------ 2. casi-duplicados por especie
     df["grupo_dup"] = ""
     df["grupo_particion"] = ""
@@ -137,19 +152,12 @@ def main():
                     df.loc[con_rec, "hamming_ref_recorte"] = hamming_matriz(
                         hex_a_u64(df.loc[con_rec, "phash_recorte"]), c_rep)[:, 0]
 
-    def causa(f):
-        if not f["con_ave"]:
-            return "sin_ave"
-        if f["area_pequena"]:
-            return "area_pequena"
-        if f["borrosa"]:
-            return "borrosa"
-        if f["oscura"]:
-            return "oscura"
-        return "aceptada" if f["curada"] else "duplicado"
+    df["causa"] = df.apply(causa_fila, axis=1)
+    return df
 
-    df["causa"] = df.apply(causa, axis=1)
 
+def partir(df, S):
+    """3 y 4. Particion train/val/test por grupo de duplicados y control aleatorio (condicion D)."""
     # ------------------------------------------------------------------ 3. particion por grupo
     df["particion"] = ""
     objetivos = {"train": S["train"], "val": S["val"], "test": S["test"]}
@@ -178,11 +186,27 @@ def main():
         candidatos = sorted(sub.index[sub["con_ave"]])
         elegidos = random.Random(semilla_estable(S["seed"], "D", clase, part)).sample(candidatos, min(n_c, len(candidatos)))
         df.loc[elegidos, "control_D"] = True
+    return df
 
+
+CAUSAS = ["sin_ave", "area_pequena", "borrosa", "oscura", "duplicado", "aceptada"]
+
+
+def curar(df, cfg):
+    """Pasos 1 a 4 sobre el manifiesto ya cargado. Es lo que usan tanto este script como la aplicacion."""
+    df = aplicar_filtros(df, cfg["filtros"])
+    df = agrupar_duplicados(df, cfg["filtros"])
+    return partir(df, cfg["split"])
+
+
+def escribir_salidas(df, cfg, n_total, corruptas):
+    """Escribe splits.csv y los resumenes en resultados/. Devuelve (resumen_filtros, resumen_condiciones, diagnostico)."""
+    F, S = cfg["filtros"], cfg["split"]
+    res = Path(cfg["resultados"])
     # ------------------------------------------------------------------ salidas
     df.to_csv(res / "splits.csv", index=False)
 
-    causas = ["sin_ave", "area_pequena", "borrosa", "oscura", "duplicado", "aceptada"]
+    causas = CAUSAS
     rf = df.groupby("clase")["causa"].value_counts().unstack(fill_value=0).reindex(columns=causas, fill_value=0)
     rf.insert(0, "legibles", df.groupby("clase").size())
     rf["rescatadas_melanicas"] = df.groupby("clase")["rescatada_melanica"].sum()
@@ -230,6 +254,18 @@ def main():
         "fuga_entre_particiones": int((df.groupby("grupo_particion")["particion"].nunique() > 1).sum()),
     }
     (res / "diagnostico.json").write_text(json.dumps(diag, indent=2, ensure_ascii=False), encoding="utf-8")
+    return rf, rc, diag
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--config", default=None)
+    args = ap.parse_args()
+    cfg = cargar_config(args.config)
+    res = Path(cfg["resultados"])
+    df, n_total, corruptas = cargar_manifiesto(res)
+    df = curar(df, cfg)
+    rf, rc, diag = escribir_salidas(df, cfg, n_total, corruptas)
 
     pd.set_option("display.width", 200)
     print(rf.to_string())

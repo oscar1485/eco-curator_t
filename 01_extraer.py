@@ -22,8 +22,12 @@ from pathlib import Path
 
 import cv2
 import numpy as np
-import torch
-from torch.utils.data import DataLoader, Dataset
+try:
+    import torch
+    from torch.utils.data import DataLoader, Dataset
+except ImportError:            # permite importar las funciones de medida sin PyTorch (pruebas, aplicacion)
+    torch = None
+    Dataset = object
 
 from comun import IMG_EXTS, cargar_config, leer_seleccion, phash64
 
@@ -151,32 +155,25 @@ def procesar(item, img, det, cfg, data_out):
     return fila
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--config", default=None)
-    ap.add_argument("--limite", type=int, default=0, help="procesar solo N imagenes por carpeta (prueba)")
-    args = ap.parse_args()
-    cfg = cargar_config(args.config)
+def _identidad(lote):
+    return lote
 
-    from ultralytics import YOLO
 
-    raw = Path(cfg["raw_root"])
-    data_out = Path(cfg["data_out"])
-    res = Path(cfg["resultados"])
-    res.mkdir(parents=True, exist_ok=True)
-    data_out.mkdir(parents=True, exist_ok=True)
-    jsonl = res / "manifiesto.jsonl"
-
+def leer_hechas(jsonl):
     hechas = set()
-    if jsonl.exists():
+    if Path(jsonl).exists():
         with open(jsonl, encoding="utf-8") as f:
             for linea in f:
                 try:
                     hechas.add(json.loads(linea)["origen"])
                 except Exception:
                     pass
+    return hechas
 
-    seleccion = leer_seleccion(cfg)
+
+def listar_pendientes(cfg, seleccion, limite=0, hechas=()):
+    """seleccion: lista de (carpeta dentro de raw_root, nombre final de la clase)."""
+    raw = Path(cfg["raw_root"])
     clases_multi = {c for c in {cl for _, cl in seleccion} if sum(1 for _, x in seleccion if x == c) > 1}
     items = []
     for carpeta, clase in seleccion:
@@ -185,14 +182,50 @@ def main():
             print(f"AVISO: no existe {d}")
             continue
         fotos = sorted(f for f in d.iterdir() if f.is_file() and f.suffix.lower() in IMG_EXTS)
-        if args.limite:
-            fotos = fotos[: args.limite]
+        if limite:
+            fotos = fotos[:limite]
         prefijo = (carpeta.split()[0].lower() + "_") if clase in clases_multi else ""
         for f in fotos:
             if str(f) in hechas:
                 continue
             items.append(dict(origen=str(f), carpeta_raw=carpeta, clase=clase, archivo=f.name,
                               nombre_salida=prefijo + f.stem))
+    return items
+
+
+def escribir_manifiesto_csv(res):
+    """Manifiesto final en CSV (una fila por foto; si una foto aparece dos veces vale la ultima)."""
+    res = Path(res)
+    filas = {}
+    with open(res / "manifiesto.jsonl", encoding="utf-8") as f:
+        for linea in f:
+            try:
+                d = json.loads(linea)
+                filas[d["origen"]] = d
+            except Exception:
+                pass
+    with open(res / "manifiesto.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=CAMPOS, extrasaction="ignore")
+        w.writeheader()
+        for k in sorted(filas):
+            w.writerow(filas[k])
+    return filas
+
+
+def extraer(cfg, seleccion, limite=0, progreso=None, detener=None):
+    """Detecta, recorta y mide. Lo usan este script y la aplicacion.
+    progreso(hechas, total, img_por_segundo) se llama tras cada lote; si detener() devuelve True se para
+    de forma limpia (lo ya procesado queda guardado y se puede reanudar). Devuelve las filas del manifiesto."""
+    from ultralytics import YOLO
+
+    data_out = Path(cfg["data_out"])
+    res = Path(cfg["resultados"])
+    res.mkdir(parents=True, exist_ok=True)
+    data_out.mkdir(parents=True, exist_ok=True)
+    jsonl = res / "manifiesto.jsonl"
+
+    hechas = leer_hechas(jsonl)
+    items = listar_pendientes(cfg, seleccion, limite, hechas)
     print(f"Ya procesadas: {len(hechas)} | pendientes: {len(items)}")
 
     if items:
@@ -200,7 +233,7 @@ def main():
         modelo = YOLO(cfg["yolo"]["pesos"])
         y = cfg["yolo"]
         cargador = DataLoader(Fotos(items), batch_size=y["batch"], shuffle=False,
-                              num_workers=y["workers"], collate_fn=lambda b: b)
+                              num_workers=y["workers"], collate_fn=_identidad)
         pool = ThreadPoolExecutor(max_workers=8)
         t0 = time.time()
         n = 0
@@ -220,9 +253,13 @@ def main():
                     salida.write(json.dumps(fila, ensure_ascii=False) + "\n")
                 salida.flush()
                 n += len(lote)
+                v = n / max(time.time() - t0, 1e-6)
+                if progreso:
+                    progreso(n, len(items), v)
                 if n % (y["batch"] * 20) == 0 or n == len(items):
-                    v = n / max(time.time() - t0, 1e-6)
                     print(f"  {n}/{len(items)}  {v:.1f} img/s  faltan ~{(len(items) - n) / max(v, 1e-6) / 60:.1f} min", flush=True)
+                if detener and detener():
+                    break
         pool.shutdown()
         dur = time.time() - t0
         info = {
@@ -234,20 +271,17 @@ def main():
         }
         (res / "extraccion_info.json").write_text(json.dumps(info, indent=2, ensure_ascii=False), encoding="utf-8")
 
-    # Manifiesto final en CSV (una fila por foto; si una foto aparece dos veces vale la ultima)
-    filas = {}
-    with open(jsonl, encoding="utf-8") as f:
-        for linea in f:
-            try:
-                d = json.loads(linea)
-                filas[d["origen"]] = d
-            except Exception:
-                pass
-    with open(res / "manifiesto.csv", "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=CAMPOS, extrasaction="ignore")
-        w.writeheader()
-        for k in sorted(filas):
-            w.writerow(filas[k])
+    return escribir_manifiesto_csv(res)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--config", default=None)
+    ap.add_argument("--limite", type=int, default=0, help="procesar solo N imagenes por carpeta (prueba)")
+    args = ap.parse_args()
+    cfg = cargar_config(args.config)
+    res = Path(cfg["resultados"])
+    filas = extraer(cfg, leer_seleccion(cfg), limite=args.limite)
     n_ok = sum(1 for d in filas.values() if d["estado"] == "ok")
     n_rec = sum(1 for d in filas.values() if d.get("ruta_recorte"))
     print(f"\nManifiesto: {len(filas)} fotos | legibles: {n_ok} | con ave detectada: {n_rec}")

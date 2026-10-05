@@ -16,3 +16,6 @@ __pycache__/
 .ipynb_checkpoints/
 *:Zone.Identifier
 .DS_Store
+# Entorno y carpetas de trabajo de la aplicacion
+.venv/
+*_ecocurator/

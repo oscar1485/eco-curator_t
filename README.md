@@ -17,8 +17,53 @@ the study on 19 bird species endemic to Colombia that occur in Tolima.
 | `06_explicabilidad.py` | Masking test and Grad-CAM |
 | `07_figuras.py` | Figures of the article |
 | `08_exportar_datasets.py` | Image lists / folders for each condition |
+| `app.py`, `app_nucleo.py`, `app_textos.py` | Graphical application (Streamlit) for the curation steps |
 | `config.json` | All thresholds and paths |
 | `resultados/` | Manifests (`manifiesto.csv`, `splits.csv`), image lists per condition, metrics of the 45 runs and explainability tables |
+
+## Graphical application (no programming needed)
+
+`app.py` offers the curation steps (measure, filter, review, export) in a browser interface, in
+Spanish and English. It runs on your own computer; your images are not uploaded anywhere.
+
+### Install and open
+
+1. **Install Python** (3.10 or later) if you do not have it: <https://www.python.org/downloads/>.
+   On Windows, tick **“Add python.exe to PATH”** on the first screen of the installer.
+2. **Download this repository**: green **Code** button → **Download ZIP**, then extract it
+   (or `git clone`).
+3. **Open the application**:
+   - **Windows:** double-click `iniciar_app.bat`.
+   - **Linux / macOS / WSL:** run `bash iniciar_app.sh` in a terminal inside the folder.
+
+The first run creates a private environment in the folder and installs the dependencies (several
+minutes, 3–6 GB, internet required). The application then opens in the browser at
+<http://localhost:8501>. From the second time on it opens in a few seconds. To close it, close the
+terminal window.
+
+**GPU (optional).** With an NVIDIA GPU the measuring step is tens of times faster. It works directly
+on Windows: WSL is not needed and neither is installing CUDA separately; only an up-to-date NVIDIA
+driver (<https://www.nvidia.com/drivers>). The sidebar shows whether the GPU is being used. If it says
+“No GPU” on a Windows machine that has one, close the application and double-click `activar_gpu.bat`
+once.
+
+More details in [APP.md](APP.md).
+
+### Aplicación gráfica (sin programar)
+
+1. **Instale Python** (3.10 o superior) si no lo tiene: <https://www.python.org/downloads/>.
+   En Windows, marque **«Add python.exe to PATH»** en la primera pantalla del instalador.
+2. **Descargue este repositorio**: botón verde **Code** → **Download ZIP** y descomprímalo.
+3. **Abra la aplicación**: en Windows, doble clic en `iniciar_app.bat`; en Linux, macOS o WSL,
+   `bash iniciar_app.sh`.
+
+La primera vez instala lo necesario (varios minutos, 3–6 GB, requiere internet) y luego se abre en
+el navegador en <http://localhost:8501>. Sus imágenes no salen de su equipo. 
+
+**GPU (opcional).** Funciona directamente en Windows: no hace falta WSL ni instalar CUDA aparte, solo
+tener actualizado el controlador de NVIDIA (<https://www.nvidia.com/drivers>). Si la barra lateral
+indica «Sin GPU» y el equipo tiene una tarjeta NVIDIA, cierre la aplicación y ejecute
+`activar_gpu.bat` una vez. Más detalles en [APP.md](APP.md).
 
 ## Data
 
