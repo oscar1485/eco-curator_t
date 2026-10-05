@@ -1,5 +1,7 @@
 # Eco-Curator
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23165920.svg)](https://doi.org/10.5281/zenodo.23165920)
+
 Reproducible curation of citizen-science bird images and its effect on what a
 fine-grained classifier learns. Code, configuration and per-image manifests for
 the study on 19 bird species endemic to Colombia that occur in Tolima.
@@ -114,6 +116,6 @@ is not included in this repository.
 ## How to cite
 
 Díaz Triana, O.A.; Gutiérrez Portela, F.; Hidalgo S., C.G.; Paredes, C.M. Eco-Curator (v1.0.0), 2026.
-https://github.com/oscar1485/eco-curator_t
+https://doi.org/10.5281/zenodo.23165920
 
-See also `CITATION.cff`. A DOI will be added after the first release.
+See also `CITATION.cff`. Source code: https://github.com/oscar1485/eco-curator_t

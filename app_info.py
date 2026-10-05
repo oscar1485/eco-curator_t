@@ -1,6 +1,6 @@
 """Datos del proyecto que muestra la pestana "Acerca de". Actualizar aqui el DOI y la cita cuando se publiquen."""
 REPOSITORIO = "https://github.com/oscar1485/eco-curator_t"
-DOI = ""                 # p. ej. "10.5281/zenodo.1234567"; vacio mientras no exista
+DOI = "10.5281/zenodo.23165920"
 VERSION = "1.0.0"
 CONTACTO = "oscar.diaz@campusucc.edu.co"
 LICENCIA = "MIT"

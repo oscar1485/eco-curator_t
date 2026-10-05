@@ -5,6 +5,7 @@ type: software
 version: 1.0.0
 date-released: 2026-10-04
 license: MIT
+doi: "10.5281/zenodo.23165920"
 repository-code: "https://github.com/oscar1485/eco-curator_t"
 authors:
   - family-names: "Díaz Triana"
