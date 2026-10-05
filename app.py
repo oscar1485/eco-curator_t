@@ -12,6 +12,7 @@ from pathlib import Path
 
 import streamlit as st
 
+import app_info as info
 import app_nucleo as nu
 from app_textos import T, t
 
@@ -50,10 +51,12 @@ with st.sidebar:
     else:
         st.warning(t("sin_gpu", L))
     st.info(t("nota_tiempos", L))
+    st.divider()
+    st.caption(f"Eco-Curator v{info.VERSION} · {t('pie_lateral', L)}")
 
 st.title(t("titulo", L))
 st.write(t("subtitulo", L))
-p1, p2, p3, p4, p5 = st.tabs(T["pasos"][L])
+p1, p2, p3, p4, p5, p6 = st.tabs(T["pasos"][L])
 
 # ----------------------------------------------------------------------------- 1. datos
 with p1:
@@ -255,3 +258,25 @@ with p5:
             with open(S["zip_salida"], "rb") as fz:
                 st.download_button(t("descargar_zip", L), fz, file_name=Path(S["zip_salida"]).name)
         st.download_button(t("descargar_csv", L), df.to_csv(index=False).encode("utf-8"), file_name="manifiesto_curacion.csv")
+
+# ----------------------------------------------------------------------------- acerca de
+with p6:
+    st.write(t("acerca_expl", L))
+    st.subheader(t("articulo", L))
+    st.markdown(f"**{info.TITULO[L]}**")
+    st.caption(info.ESTADO_ARTICULO[L])
+    st.subheader(t("autores", L))
+    for nombre, institucion in info.AUTORES:
+        st.markdown(f"- **{nombre}** — {institucion}")
+    st.caption(f"{t('contacto', L)}: {info.CONTACTO}")
+    st.subheader(t("financiacion", L))
+    st.write(info.FINANCIACION[L])
+    st.subheader(t("codigo", L))
+    st.markdown(f"- {t('repositorio', L)}: <{info.REPOSITORIO}>")
+    if info.DOI:
+        st.markdown(f"- DOI: <https://doi.org/{info.DOI}>")
+    st.markdown(f"- {t('licencia', L)}: {info.LICENCIA}  ·  {t('version', L)}: {info.VERSION}")
+    st.subheader(t("citar", L))
+    st.write(t("citar_expl", L))
+    st.code(info.cita(L), language=None)
+    st.caption(t("aviso_fotos", L))

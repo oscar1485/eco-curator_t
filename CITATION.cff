@@ -5,16 +5,20 @@ type: software
 version: 1.0.0
 date-released: 2026-10-04
 license: MIT
+repository-code: "https://github.com/oscar1485/eco-curator_t"
 authors:
-  - family-names: "Diaz Triana"
+  - family-names: "Díaz Triana"
     given-names: "Oscar Augusto"
     affiliation: "Universidad Cooperativa de Colombia"
-  - family-names: "Gutierrez Portela"
+  - family-names: "Gutiérrez Portela"
     given-names: "Fernando"
+    affiliation: "Universidad Cooperativa de Colombia"
   - family-names: "Hidalgo S."
     given-names: "Carlos G."
+    affiliation: "Universidad de San Buenaventura, Cali"
   - family-names: "Paredes"
     given-names: "Carlos M."
+    affiliation: "Universidad de San Buenaventura, Cali"
 keywords:
   - data curation
   - fine-grained classification

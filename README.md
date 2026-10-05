@@ -88,15 +88,32 @@ python 07_figuras.py --modelo mobilenet_v3_large --idioma en
 
 Steps 02, 04, 07 and 08 run from the published manifests without the images.
 
+## Authors
+
+- Oscar Augusto Díaz Triana — Universidad Cooperativa de Colombia, Ibagué, Colombia (oscar.diaz@campusucc.edu.co)
+- Fernando Gutiérrez Portela — Universidad Cooperativa de Colombia, Ibagué, Colombia
+- Carlos G. Hidalgo S. — Universidad de San Buenaventura, Cali, Colombia
+- Carlos M. Paredes — Universidad de San Buenaventura, Cali, Colombia
+
+## Article
+
+*Eco-Curator: Reproducible Curation of Citizen-Science Bird Images and Its Effect on What a
+Fine-Grained Classifier Learns.* Manuscript in preparation.
+
 ## Funding
 
-Universidad Cooperativa de Colombia, project INV3636.
+Universidad Cooperativa de Colombia, project INV3636, “Desarrollo de un sistema de clasificación
+multiclase con redes neuronales convolucionales para la identificación de aves en Ibagué: fomentando
+la sensibilización ambiental en escuelas municipales”.
 
 ## License
 
-Code: MIT (see `LICENSE`). The detector is used through the `ultralytics`
-package (AGPL-3.0), which is not included in this repository.
+Code: MIT (see `LICENSE`). The detector is used through the `ultralytics` package (AGPL-3.0), which
+is not included in this repository.
 
 ## How to cite
 
-See `CITATION.cff`. DOI: *to be added after the first release*.
+Díaz Triana, O.A.; Gutiérrez Portela, F.; Hidalgo S., C.G.; Paredes, C.M. Eco-Curator (v1.0.0), 2026.
+https://github.com/oscar1485/eco-curator_t
+
+See also `CITATION.cff`. A DOI will be added after the first release.
