@@ -1,0 +1,10 @@
+# Versiones con las que se obtuvieron los resultados del articulo (Python 3.10.21, Linux/WSL2, GPU NVIDIA RTX 4070 Laptop).
+# Registradas por verificar_datos.py. Instale torch y torchvision segun su version de CUDA (https://pytorch.org).
+torch==2.14.0
+torchvision==0.29.0
+ultralytics==8.4.164
+opencv-python==5.0.0.93
+numpy==2.2.6
+pandas==2.3.3
+pillow==12.3.0
+scikit-learn==1.7.2

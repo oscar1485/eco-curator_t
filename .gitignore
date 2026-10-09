@@ -19,3 +19,7 @@ __pycache__/
 # Entorno y carpetas de trabajo de la aplicacion
 .venv/
 *_ecocurator/
+# Fotografias de terceros extraidas con 00c_extraer_clases.py: no se versionan ni se redistribuyen
+clases_entrenamiento/
+aves_6especies/
+raw/

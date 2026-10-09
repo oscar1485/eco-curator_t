@@ -246,11 +246,13 @@ with p5:
             st.warning(t("desactualizado", L))
         st.write(t("exportar_expl", L))
         vista = st.radio(t("vista", L), ["recorte", "completa"], format_func=lambda x: t("vista_" + x, L))
+        lado = st.selectbox(t("tamano", L), nu.TAMANOS, help=t("tamano_ayuda", L),
+                            format_func=lambda n: t("tamano_orig", L) if n == 0 else t("tamano_px", L, n=n))
         destino = st.text_input(t("destino", L), value=str(Path(cfg["resultados"]).parent / "dataset_curado"))
         zip_tambien = st.checkbox(t("hacer_zip", L))
         if st.button(t("exportar", L), type="primary"):
             barra = st.progress(0.0)
-            cuenta = nu.exportar(df, cfg, destino, vista, progreso=lambda i, n: barra.progress(i / max(n, 1)))
+            cuenta = nu.exportar(df, cfg, destino, vista, progreso=lambda i, n: barra.progress(i / max(n, 1)), lado=int(lado))
             st.success(t("exportado", L, d=destino, a=cuenta["train"], b=cuenta["val"], c=cuenta["test"]))
             if zip_tambien:
                 S["zip_salida"] = nu.comprimir(destino)

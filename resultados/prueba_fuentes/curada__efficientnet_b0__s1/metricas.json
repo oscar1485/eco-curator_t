@@ -1,0 +1,307 @@
+{
+  "condicion": "curada",
+  "modelo": "efficientnet_b0",
+  "seed": 1,
+  "vista": "recorte",
+  "clases": [
+    "ANTHOCEPHALA BERLEPSCHI",
+    "BOLBORHYNCHUS FERRUGINEIFRONS",
+    "CAPITO HYPOLEUCUS",
+    "HAPALOPSITTACA FUERTESI",
+    "MELANERPES PULCHER",
+    "SAUCEROTTIA CYANIFRONS"
+  ],
+  "n_train": 2400,
+  "mejor_epoca": 17,
+  "minutos": 3.6,
+  "tests": {
+    "test_misma_fuente__todas": {
+      "n": 636,
+      "accuracy": 0.9937106918238994,
+      "macro_f1": 0.9929048650572608,
+      "balanced_accuracy": 0.9909603120101299,
+      "recall_por_clase": [
+        1.0,
+        0.9851,
+        1.0,
+        0.9706,
+        0.9901,
+        1.0
+      ],
+      "soporte_por_clase": [
+        128,
+        67,
+        130,
+        68,
+        101,
+        142
+      ],
+      "matriz_confusion": [
+        [
+          128,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          66,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          130,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          66,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          100,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          142
+        ]
+      ]
+    },
+    "test_misma_fuente__curadas": {
+      "n": 596,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "balanced_accuracy": 1.0,
+      "recall_por_clase": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "soporte_por_clase": [
+        124,
+        60,
+        121,
+        61,
+        89,
+        141
+      ],
+      "matriz_confusion": [
+        [
+          124,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          60,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          121,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          61,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          89,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          141
+        ]
+      ]
+    },
+    "test_otra_fuente__todas": {
+      "n": 799,
+      "accuracy": 0.9712140175219024,
+      "macro_f1": 0.9543739440634603,
+      "balanced_accuracy": 0.9826245915032681,
+      "recall_por_clase": [
+        1.0,
+        1.0,
+        0.9804,
+        0.9844,
+        0.951,
+        0.98
+      ],
+      "soporte_por_clase": [
+        34,
+        44,
+        51,
+        64,
+        306,
+        300
+      ],
+      "matriz_confusion": [
+        [
+          34,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          44,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          50,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          63,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          9,
+          6,
+          291,
+          0
+        ],
+        [
+          5,
+          0,
+          1,
+          0,
+          0,
+          294
+        ]
+      ]
+    },
+    "test_otra_fuente__curadas": {
+      "n": 568,
+      "accuracy": 0.9806338028169014,
+      "macro_f1": 0.9667025227723567,
+      "balanced_accuracy": 0.9849323730010308,
+      "recall_por_clase": [
+        1.0,
+        1.0,
+        0.9783,
+        0.973,
+        0.9799,
+        0.9785
+      ],
+      "soporte_por_clase": [
+        32,
+        25,
+        46,
+        37,
+        149,
+        279
+      ],
+      "matriz_confusion": [
+        [
+          32,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          25,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          45,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          36,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          3,
+          146,
+          0
+        ],
+        [
+          5,
+          0,
+          1,
+          0,
+          0,
+          273
+        ]
+      ]
+    }
+  }
+}

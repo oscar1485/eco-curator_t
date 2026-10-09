@@ -1,0 +1,12 @@
+,,recortes__test_misma_fuente__todas__f1,recortes__test_misma_fuente__todas__f1,recortes__test_otra_fuente__todas__f1,recortes__test_otra_fuente__todas__f1,recortes__test_otra_fuente__curadas__f1,recortes__test_otra_fuente__curadas__f1
+,,mean,std,mean,std,mean,std
+modelo,condicion,,,,,,
+convnext_tiny,completa,97.4,1.14,97.69,0.27,98.78,0.18
+convnext_tiny,curada,98.5,0.76,96.11,0.93,98.06,0.62
+convnext_tiny,recorte,98.54,0.27,96.98,0.5,97.66,0.8
+efficientnet_b0,completa,97.83,1.04,94.59,1.32,96.85,1.3
+efficientnet_b0,curada,99.27,0.1,95.93,0.62,97.41,0.64
+efficientnet_b0,recorte,99.18,0.51,95.74,0.92,96.46,1.11
+mobilenet_v3_large,completa,97.12,0.5,93.67,1.56,95.83,1.3
+mobilenet_v3_large,curada,98.09,0.61,95.33,1.25,96.52,0.83
+mobilenet_v3_large,recorte,98.22,0.31,95.67,1.55,96.46,1.19

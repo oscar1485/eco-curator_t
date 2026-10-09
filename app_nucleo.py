@@ -136,8 +136,13 @@ def ejemplos(df, cfg, causa, n=12, semilla=0):
     return out
 
 
-def exportar(df, cfg, destino, vista="recorte", progreso=None):
-    """Copia las fotos aceptadas a destino/<particion>/<clase>/. vista: 'recorte' (del sujeto) o 'completa'."""
+TAMANOS = [0, 384, 256, 224]      # 0 = tal como se guardaron en la medicion (lado mayor de hasta 512 px)
+
+
+def exportar(df, cfg, destino, vista="recorte", progreso=None, lado=0):
+    """Copia las fotos aceptadas a destino/<particion>/<clase>/. vista: 'recorte' (del sujeto) o 'completa'.
+    lado: 0 copia el archivo tal cual (lado mayor de hasta 512 px); otro valor reduce la imagen para que su
+    lado mayor mida eso (un recorte, que es cuadrado, queda de lado x lado). Nunca se amplia ni se deforma."""
     destino = Path(destino).expanduser()
     d = df[df["curada"]]
     cuenta = {p: 0 for p in PARTICIONES}
@@ -145,12 +150,17 @@ def exportar(df, cfg, destino, vista="recorte", progreso=None):
         origen = Path(ruta_vista(f, vista, cfg["data_out"]))
         dst = destino / f["particion"] / f["clase"] / origen.name
         dst.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(origen, dst)
+        img = ext.leer_imagen(str(origen)) if lado else None
+        if img is not None and max(img.shape[:2]) > lado:
+            ext.guardar_jpg(dst, ext.reducir(img, lado))
+        else:
+            shutil.copy2(origen, dst)
         cuenta[f["particion"]] += 1
         if progreso and (i % 50 == 0 or i == len(d)):
             progreso(i, len(d))
     df.to_csv(destino / "manifiesto_curacion.csv", index=False)
-    (destino / "config_usada.json").write_text(json.dumps(cfg, indent=2, ensure_ascii=False), encoding="utf-8")
+    usada = dict(cfg, exportacion={"vista": vista, "lado_max": lado or cfg[vista]["lado_max"]})
+    (destino / "config_usada.json").write_text(json.dumps(usada, indent=2, ensure_ascii=False), encoding="utf-8")
     return cuenta
 
 

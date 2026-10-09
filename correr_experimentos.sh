@@ -17,3 +17,11 @@ for modelo in $MODELOS; do
   done
 done
 python 04_resumir.py
+
+# Prueba entre fuentes (opcional; MobileNetV3-Large con cinco semillas, las otras con tres)
+if [ "${FUENTES:-0}" = "1" ]; then
+  python 10_prueba_fuentes.py --modelos mobilenet_v3_large --semillas 0 1 2 3 4
+  python 10_prueba_fuentes.py --modelos efficientnet_b0 convnext_tiny
+  python 11_evaluar_con_recortes.py
+  python 12_explicabilidad_fuentes.py
+fi

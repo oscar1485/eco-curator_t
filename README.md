@@ -12,6 +12,9 @@ the study on 19 bird species endemic to Colombia that occur in Tolima.
 
 | Path | Content |
 |---|---|
+| `00b_reconstruir_dataset.py` | Inventory of the original photographs, perceptual-hash check, list of Macaulay Library photographs to download and iNaturalist retrieval |
+| `00c_extraer_clases.py` | Copies the originals of the 19 classes (optionally split in train/val/test) into one folder per class |
+| `00d_empaquetar.py` | Review package (full and cropped images, lists, manifest, SHA-256 sums); restricted access, not published |
 | `01_extraer.py` | Bird detection (YOLOv8m), crop and per-image measurements |
 | `02_filtrar_dividir.py` | Filters, near-duplicate removal and leakage-free 70/15/15 split |
 | `03_entrenar.py`, `correr_experimentos.sh` | Training of the five conditions (3 architectures × 3 seeds) |
@@ -19,6 +22,14 @@ the study on 19 bird species endemic to Colombia that occur in Tolima.
 | `06_explicabilidad.py` | Masking test and Grad-CAM |
 | `07_figuras.py` | Figures of the article |
 | `08_exportar_datasets.py` | Image lists / folders for each condition |
+| `09_figuras_ejemplos.py` | Example figures with openly licensed iNaturalist photographs (pipeline stages, rejection causes) and their credits |
+| `10_prueba_fuentes.py` | Cross-source test: train on Macaulay Library, test on iNaturalist (near-duplicates across sources removed) |
+| `11_evaluar_con_recortes.py` | Evaluates every model of the cross-source test on bird crops (framed input) |
+| `12_explicabilidad_fuentes.py` | Masking test and Grad-CAM in the cross-source test |
+| `verificar_datos.py` | Checks which data each step needs is on disk and records the library versions |
+| `FLUJO_DE_IMAGENES.md` | How each version of an image is generated (original, 512 px, crop, 224 × 224 input), what each filter discards and which images every condition uses |
+| `DATOS.md` | What each step reads and writes, where it lives and whether it is in this repository |
+| `requirements-lock.txt` | Library versions used for the article |
 | `app.py`, `app_nucleo.py`, `app_textos.py` | Graphical application (Streamlit) for the curation steps |
 | `config.json` | All thresholds and paths |
 | `resultados/` | Manifests (`manifiesto.csv`, `splits.csv`), image lists per condition, metrics of the 45 runs and explainability tables |
@@ -86,7 +97,13 @@ bash correr_experimentos.sh            # 45 training runs
 python 04_resumir.py
 python 06_explicabilidad.py --modelo mobilenet_v3_large
 python 07_figuras.py --modelo mobilenet_v3_large --idioma en
+python 10_prueba_fuentes.py --modelos mobilenet_v3_large efficientnet_b0 convnext_tiny   # cross-source test (MobileNetV3: --semillas 0 1 2 3 4)
+python 11_evaluar_con_recortes.py
+python 12_explicabilidad_fuentes.py
+python verificar_datos.py              # which step has its data on disk
 ```
+
+See [DATOS.md](DATOS.md) for what every step reads and writes. Exact library versions: `requirements-lock.txt`.
 
 Steps 02, 04, 07 and 08 run from the published manifests without the images.
 
