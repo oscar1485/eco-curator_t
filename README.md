@@ -26,6 +26,9 @@ the study on 19 bird species endemic to Colombia that occur in Tolima.
 | `10_prueba_fuentes.py` | Cross-source test: train on Macaulay Library, test on iNaturalist (near-duplicates across sources removed) |
 | `11_evaluar_con_recortes.py` | Evaluates every model of the cross-source test on bird crops (framed input) |
 | `12_explicabilidad_fuentes.py` | Masking test and Grad-CAM in the cross-source test |
+| `13_control_area.py` | Peer-review control: every model evaluated with both views (full photo and crop), so the background available is identical across models in the masking test |
+| `14_estadistica_revision.py` | Peer-review statistics from the stored predictions: bootstrap CIs, Holm-corrected McNemar, per-species luminance and cross-source analyses (writes `resultados/revision/`) |
+| `correr_revision.sh` | Runs the peer-review experiments (7 extra MobileNetV3 seeds, masking with 10 seeds, area control) |
 | `verificar_datos.py` | Checks which data each step needs is on disk and records the library versions |
 | `FLUJO_DE_IMAGENES.md` | How each version of an image is generated (original, 512 px, crop, 224 × 224 input), what each filter discards and which images every condition uses |
 | `DATOS.md` | What each step reads and writes, where it lives and whether it is in this repository |

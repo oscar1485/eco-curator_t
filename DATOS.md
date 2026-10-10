@@ -16,6 +16,8 @@ resultados en `resultados/`. Para comprobar que todo esta en su sitio: `python v
 | `06_explicabilidad.py` | Pesos de `data_out/modelos` + imagenes | `resultados/explicabilidad/` | minutos | Tablas |
 | `09_figuras_ejemplos.py` | Fotografias originales de iNaturalist y consulta de licencias (internet) | `resultados/figuras*/`, `creditos_figuras_ejemplos.csv` | minutos | Figuras con licencia abierta |
 | `10_prueba_fuentes.py` | `splits.csv` + imagenes de `data_out` | `data_out/modelos_fuentes/*.pt`, `resultados/prueba_fuentes/` (33 corridas) | 2,0 h en total (suma de las 33 corridas) | Metricas, no los pesos |
+| `13_control_area.py` | Pesos de `data_out/modelos` + imagenes | `explicabilidad/control_area_*.csv(.gz)` | minutos | Si |
+| `14_estadistica_revision.py` | Predicciones guardadas en `resultados/` | `resultados/revision/` (tablas S1-S8) | 1 minuto | Si |
 | `11_evaluar_con_recortes.py` | Pesos de `modelos_fuentes` + `prueba_fuentes/seleccion.csv` | `evaluacion_recortes_*.csv`, `resumen_completo.csv` | minutos | Si |
 | `12_explicabilidad_fuentes.py` | Igual que el 11 | `explicabilidad_fuentes_*.csv` | minutos | Si |
 

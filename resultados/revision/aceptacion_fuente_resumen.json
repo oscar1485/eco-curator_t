@@ -1,0 +1,25 @@
+{
+ "global_%": {
+  "Macaulay": 86.09,
+  "iNaturalist": 68.24
+ },
+ "especies_compartidas": [
+  "ANTHOCEPHALA BERLEPSCHI",
+  "BOLBORHYNCHUS FERRUGINEIFRONS",
+  "CAPITO HYPOLEUCUS",
+  "HAPALOPSITTACA FUERTESI",
+  "MELANERPES PULCHER",
+  "OXYPOGON STUEBELII",
+  "POGONOTRICCUS LANYONI",
+  "SAUCEROTTIA CYANIFRONS",
+  "SCYTALOPUS STILESI"
+ ],
+ "estandarizada_por_especie_%": {
+  "Macaulay": 82.92,
+  "iNaturalist": 56.75
+ },
+ "cruda_en_especies_compartidas_%": {
+  "Macaulay": 82.88,
+  "iNaturalist": 48.46
+ }
+}
