@@ -136,3 +136,28 @@ Fecha de verificación: 2026-10-09. Criterio: OK = todos los campos coinciden co
 - **66 szabolcs2026:** el JATS XML de la revista confirma que el apellido es Szabolcs y el nombre Márton. "Szabolcs, M." es correcto.
 - **72 cunha2023:** también existe como arXiv:2206.12458. La versión v3 enlaza el DOI de la versión publicada en Ecol. Inform., que es la que cita el manuscrito.
 - **Método:** las páginas de doi.org y de la API de Crossref no se pudieron abrir en este entorno (restricción de procedencia de URL). Por eso usé las páginas de las editoriales, repositorios institucionales, DOAJ, RePEc, OpenAlex, DBLP y arXiv.
+
+# Segunda verificación (15 de octubre de 2026)
+
+Se comprobaron de nuevo las 77 referencias de la lista del manuscrito: las 77 se citan en el texto y todas tienen
+enlace. Los 66 DOI se resolvieron contra Crossref (artículos y congresos) o DataCite (arXiv) y coinciden en título,
+año y primer autor.
+
+Cambios en la lista:
+
+| Referencia | Cambio |
+|---|---|
+| Dosovitskiy et al. (2021) | enlace añadido: https://doi.org/10.48550/arXiv.2010.11929 |
+| Recht et al. (2019) | enlace añadido: https://proceedings.mlr.press/v97/recht19a.html |
+| Ghorbani y Zou (2019) | enlace añadido: https://proceedings.mlr.press/v97/ghorbani19c.html |
+| Wah et al. (2011) | enlace añadido: https://doi.org/10.22002/D1.20098 (CaltechDATA) |
+| Holm (1979) | enlace añadido: https://www.jstor.org/stable/4615733 |
+| Ghiasi et al. (2021) | páginas corregidas: 2917–2927 (antes 2918–2928) |
+| Tobin et al. (2017) | páginas añadidas: 23–30 |
+| Sambasivan et al. (2021) | páginas añadidas: 1–15 |
+| Ghosh et al. (2017) | volumen añadido: 31 |
+
+Corrección a la verificación anterior: subedi2026 sí existe (Subedi, A. Mitigating Location Bias for Cross-Location
+Generalization in Camera Trap Wildlife Detection. IEEE Access 2026, 14, 73067–73081,
+https://doi.org/10.1109/ACCESS.2026.3692575; comprobado en Crossref). Se había retirado del manuscrito por no
+encontrarse; sigue fuera de la lista mientras los autores no decidan volver a citarla.
