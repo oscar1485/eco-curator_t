@@ -2,6 +2,7 @@
 import csv
 import hashlib
 import json
+import os
 from pathlib import Path
 
 import numpy as np
@@ -22,15 +23,16 @@ TESTS = ("test_limpio", "test_completo")
 
 
 def cargar_config(ruta=None):
-    ruta = Path(ruta) if ruta else AQUI / "config.json"
+    """config.json de esta carpeta, salvo que se indique otro (argumento --config o variable ECO_CONFIG)."""
+    ruta = Path(ruta or os.environ.get("ECO_CONFIG") or AQUI / "config.json")
+    if not ruta.is_absolute() and not ruta.exists():
+        ruta = AQUI / ruta
     cfg = json.loads(ruta.read_text(encoding="utf-8"))
     cfg["_ruta"] = str(ruta.resolve())
     base = ruta.resolve().parent
-    for clave in ("seleccion_csv", "resultados"):
+    for clave in ("seleccion_csv", "resultados", "raw_root", "data_out"):      # relativas: respecto a config.json
         p = Path(cfg[clave]).expanduser()
         cfg[clave] = str(p if p.is_absolute() else (base / p).resolve())
-    for clave in ("raw_root", "data_out"):
-        cfg[clave] = str(Path(cfg[clave]).expanduser())
     return cfg
 
 

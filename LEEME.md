@@ -1,30 +1,419 @@
-# Fase 1 — Eco-Curator por línea de comandos y línea base
+# Eco-Curator
 
-Ejecutar en WSL, dentro del entorno de conda que tenga PyTorch con GPU y `ultralytics`:
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23165920.svg)](https://doi.org/10.5281/zenodo.23165920)
 
-```bash
-cd /mnt/c/Users/diaz/Documents/aves_proyecto/fase1_ecocurator
-python 00_verificar_entorno.py      # librerías, GPU, rutas, conteo por especie
-python 01_extraer.py                # YOLO + recortes + medidas  -> resultados/manifiesto.csv   (reanudable)
-python 02_filtrar_dividir.py        # filtros, duplicados, splits -> resultados/splits.csv      (segundos)
-python 03_entrenar.py --condicion C_curada --modelo mobilenet_v3_large --seed 0 --prueba
-bash correr_experimentos.sh         # todas las condiciones x modelos x semillas (reanudable)
-python 04_resumir.py                # tabla final -> resultados/tabla_resultados.csv
-```
+Curación reproducible de imágenes de aves de ciencia ciudadana y su efecto sobre lo que aprende un clasificador de
+especies. Este repositorio contiene el código, la configuración, la lista de imágenes y los resultados del estudio
+sobre **19 especies de aves endémicas de Colombia presentes en el Tolima** (13.353 fotografías de iNaturalist y de
+Macaulay Library).
 
-- Las imágenes procesadas y los pesos van a `~/aves_fase1` (disco de WSL).
-- Los manifiestos, splits y métricas van a `resultados/` (carpeta compartida).
-- Todos los umbrales están en `config.json`. Cambiar un umbral solo exige repetir el paso 02.
+*English version: [README.md](README.md).*
 
-## Condiciones
+**Contenido**
+1. [El estudio en una página](#1-el-estudio-en-una-página)
+2. [Mapa del repositorio](#2-mapa-del-repositorio)
+3. [Las fotografías (`datos/`)](#3-las-fotografías-datos)
+4. [Los scripts, en el orden en que se ejecutan](#4-los-scripts-en-el-orden-en-que-se-ejecutan)
+5. [Resultados publicados (`resultados/`) y cómo leerlos](#5-resultados-publicados-resultados-y-cómo-leerlos)
+6. [Replicar el entrenamiento](#6-replicar-el-entrenamiento)
+7. [Regenerar tablas, figuras y estadística sin imágenes](#7-regenerar-tablas-figuras-y-estadística-sin-imágenes)
+8. [Configuración (`config.json`)](#8-configuración-configjson)
+9. [Aplicación gráfica](#9-aplicación-gráfica)
+10. [Lo que no está en el repositorio](#10-lo-que-no-está-en-el-repositorio)
+11. [Autores, artículo, financiación, licencia y cita](#11-autores-artículo-financiación-licencia-y-cita)
+
+---
+
+## 1. El estudio en una página
+
+**Pregunta.** ¿Curar las imágenes (detectar y recortar el ave, quitar fotografías de mala calidad y casi duplicadas)
+cambia lo que aprende un clasificador de especies, y no solo su exactitud?
+
+**Flujo.** Cada fotografía pasa por: detección del ave con YOLOv8m → recorte cuadrado del ave (margen del 10 %) →
+medidas (nitidez, brillo, huella perceptual) → filtros de calidad → agrupación de casi duplicados → partición
+70 / 15 / 15 en entrenamiento / validación / prueba **por grupo de duplicados**, de modo que ninguna ráfaga de fotos
+casi iguales queda repartida entre entrenamiento y prueba.
+
+**Cinco condiciones de entrenamiento** (las mismas imágenes de prueba para todas):
+
 | Condición | Imágenes de entrenamiento | Lo que ve el modelo |
 |---|---|---|
-| A_cruda_completa | todas | foto completa |
-| B_recorte | todas las que tienen ave detectada | recorte del ave |
-| C_curada | las que pasan filtros, una por grupo de duplicados | recorte del ave |
-| D_control_aleatorio | submuestra aleatoria de B del tamaño de C | recorte del ave |
-| E_filtrada_completa | las mismas de C | foto completa |
+| `A_cruda_completa` | todas | foto completa |
+| `B_recorte` | todas las que tienen ave detectada | recorte del ave |
+| `C_curada` (Eco-Curator) | las que pasan los filtros, una por grupo de duplicados | recorte del ave |
+| `D_control_aleatorio` | submuestra aleatoria de B del tamaño de C | recorte del ave |
+| `E_filtrada_completa` | las mismas de C | foto completa |
 
-Todas se evalúan sobre la misma partición de test, en dos versiones: `test_limpio` (solo imágenes
-curadas) y `test_completo` (todas las de la partición). La partición se hace por grupo de
-duplicados, así que ninguna ráfaga queda repartida entre entrenamiento y test.
+D separa el efecto de *cuáles* imágenes se quitan del de *cuántas*; E separa el filtrado del recorte. Todas las
+condiciones reciben el mismo número de pasos de optimización que A.
+
+**Modelos.** MobileNetV3-Large, EfficientNet-B0 y ConvNeXt-Tiny (pesos de ImageNet), entrada de 224 × 224, varias
+semillas.
+
+**Dos conjuntos de prueba**, comunes a todas las condiciones: `test_completo` (las 1.874 fotos de prueba) y
+`test_limpio` (las 1.702 que pasan los filtros de calidad).
+
+**Análisis.** Macro-F1 y exactitud; prueba de enmascarado (original / solo ave / solo fondo) y Grad-CAM dentro de la
+caja del ave, para ver si el modelo usa el ave o el fondo; prueba entre fuentes (entrenar con Macaulay Library,
+probar con iNaturalist); intervalos de confianza por remuestreo y pruebas de McNemar con corrección de Holm.
+
+El recorrido de cada versión de una imagen (original, 512 px, recorte, 224 × 224) y lo que descarta cada filtro está
+en [FLUJO_DE_IMAGENES.md](FLUJO_DE_IMAGENES.md).
+
+---
+
+## 2. Mapa del repositorio
+
+```
+eco-curator/
+├── README.md, LEEME.md           esta guía (inglés / español)
+├── DATOS.md                      qué lee y escribe cada script, y cuánto tarda
+├── FLUJO_DE_IMAGENES.md          cómo se produce cada versión de una imagen y qué condición la usa
+├── APP.md                        guía de la aplicación gráfica
+├── CITATION.cff, LICENSE         cómo citar; licencia MIT del código
+│
+├── datos/                        LA LISTA DE IMÁGENES (sin imágenes)                          → sección 3
+│   ├── imagenes.csv              las 13.353 fotografías: fuente, número, autor, licencia, huella
+│   ├── especies.csv              las 19 especies y sus carpetas
+│   └── macaulay/catalogo_ML.csv  los 8.702 números de catálogo de Macaulay Library a solicitar
+│
+├── 00a … 00d_*.py                obtener y verificar las fotografías                          → sección 4
+├── 00_verificar_entorno.py       librerías, GPU, rutas
+├── 01 … 16_*.py                  flujo, experimentos, análisis y figuras                      → sección 4
+├── replicar.py                   ejecuta todo el estudio con una sola orden                   → sección 6
+├── correr_experimentos.sh        bucle de entrenamientos (condiciones × modelos × semillas), Linux/WSL
+├── correr_revision.sh            experimentos de la revisión (semillas extra, enmascarado, control de área)
+├── verificar_datos.py            qué datos de cada paso están en disco; versiones de las librerías
+├── comun.py, comun_dataset.py    funciones compartidas (rutas, huella perceptual, condiciones)
+│
+├── config.json                   umbrales e hiperparámetros del artículo; salidas a replica/   → sección 8
+├── config_articulo.json          mismos parámetros, apunta a los resultados publicados (resultados/)
+├── requirements.txt              librerías (sin versión fija)
+├── requirements-lock.txt         versiones exactas usadas en el artículo
+│
+├── resultados/                   RESULTADOS PUBLICADOS del artículo (CSV, JSON, figuras)     → sección 5
+│
+├── app.py, app_nucleo.py, app_textos.py, app_info.py, .streamlit/   aplicación gráfica       → sección 9
+├── iniciar_app.bat / .sh, activar_gpu.bat, instalar_torch_gpu.cmd, elegir_cuda.py, requirements_app.txt
+└── Fase1_resultados.ipynb        cuaderno que solo lee resultados/ y muestra tablas y figuras
+```
+
+Carpetas que se crean al ejecutar el código (no se versionan): `originales/` (las fotografías) y `replica/` (su
+réplica: imágenes procesadas, pesos de los modelos, tablas y figuras).
+
+---
+
+## 3. Las fotografías (`datos/`)
+
+Las fotografías pertenecen a sus autores y **no se redistribuyen**: todas las de Macaulay Library y 1.298 de
+iNaturalist tienen «todos los derechos reservados». El repositorio contiene la lista y los scripts para obtenerlas de
+las plataformas de origen.
+
+| Fuente | Fotografías | Cómo se obtienen |
+|---|---:|---|
+| iNaturalist | 4.651 | descarga directa: `python 00b_descargar_inaturalist.py` (~10 min) |
+| Macaulay Library | 8.702 | solicitud gratuita para investigación: `python 00c_macaulay.py --preparar-solicitud`, enviada en <https://support.ebird.org> → *Submit a ticket* → *The Macaulay Library (Media Requests)*; luego `python 00c_macaulay.py --importar CARPETA` |
+
+Macaulay Library no permite descargar desde su web fotografías de otros autores (Términos de uso de Cornell Lab,
+secciones II y III); por eso ningún script las descarga.
+
+### `datos/imagenes.csv` — una fila por fotografía
+
+| Columna | Significado |
+|---|---|
+| `especie`, `carpeta_raw` | especie (clase) y carpeta dentro de `originales/` (`AMAZILIA CYANIFRONS` es una carpeta sinónima que se une a `SAUCEROTTIA CYANIFRONS`) |
+| `archivo` | nombre con el que se guarda: `inat_<N>.jpg` o `ml_<N>.jpg` |
+| `archivo_estudio` | nombre de la fotografía del estudio a la que corresponde la fila, tal como aparece en `resultados/manifiesto.csv` y `splits.csv` |
+| `fuente`, `tipo_id`, `id_origen` | plataforma; tipo de número (`observacion` o `foto` en iNaturalist, `ml_asset` en Macaulay) y el número |
+| `url_referencia`, `observacion`, `foto_id` | página pública de la fotografía y sus identificadores |
+| `autor`, `atribucion`, `licencia` | autor, texto de atribución para citar, licencia |
+| `fecha`, `pais`, `localidad`, `ancho`, `alto` | fecha, lugar y tamaño original (de la plataforma) |
+| `phash_global` | huella perceptual de 64 bits (hexadecimal). Un archivo descargado se acepta como la misma fotografía si la distancia de Hamming es ≤ 6 |
+| `origen` | `estudio` (fotografía del estudio), `estudio (… la misma publicada en iNaturalist)` o `reemplazo (exportacion de Macaulay Library)` |
+| `como_obtener` | descarga directa o solicitud a Macaulay Library |
+
+**Relación con los resultados publicados.** 10.251 filas son fotografías del propio estudio: 4.364 de iNaturalist,
+5.600 de Macaulay Library y 287 de Macaulay Library que el estudio guardó sin número de catálogo y que se encontraron,
+idénticas por huella, publicadas por el mismo autor en iNaturalist (ahora se obtienen de allí). Las otras **3.102
+fotografías del estudio** venían de Macaulay Library sin número de catálogo ni autor recuperables; se
+**reemplazaron** por otras de la misma especie tomadas de la exportación de la búsqueda de Macaulay Library,
+ordenadas por la calificación de la comunidad (no tienen huella en la lista y se aceptan por número de catálogo).
+Una réplica con esta lista se hace, por tanto, sobre un conjunto 77 % idéntico al publicado. `archivo_estudio` enlaza
+cada fila con la fotografía del estudio.
+
+---
+
+## 4. Los scripts, en el orden en que se ejecutan
+
+| Paso | Script | Qué hace | Escribe (en la carpeta `resultados` de la configuración) |
+|---|---|---|---|
+| 0a | `00a_preparar_dataset.py` | crea `originales/<ESPECIE>/` y resume lo que hay que obtener | — |
+| 0b | `00b_descargar_inaturalist.py` | descarga las fotografías de iNaturalist, 8 hilos, reanudable, verificada por huella | `descarga_inaturalist.csv` |
+| 0c | `00c_macaulay.py` | `--preparar-solicitud`: archivo y texto de la solicitud; `--importar`: lo recibido | `solicitud_macaulay/`, `macaulay_importacion.csv` |
+| 0d | `00d_verificar_dataset.py` | comprueba que `originales/` tiene exactamente las 13.353 fotografías | `verificacion_dataset.csv` |
+| 0 | `00_verificar_entorno.py` | librerías, GPU, rutas, fotografías por especie | — |
+| 1 | `01_extraer.py` | detección con YOLOv8m, foto completa ≤ 512 px y recorte del ave; medidas | `manifiesto.csv`, `extraccion_info.json` |
+| 2 | `02_filtrar_dividir.py` | filtros, casi duplicados, partición, condiciones A–E | `splits.csv`, `resumen_*.csv`, `diagnostico.json`, `pares_duplicados.csv` |
+| 3 | `03_entrenar.py` | entrena una condición × modelo × semilla (lo repiten `correr_experimentos.sh` y `replicar.py`) | `entrenamientos/<corrida>/` |
+| 4 | `04_resumir.py` | media y desviación entre semillas; diferencia con A | `tabla_resultados.csv`, `tabla_por_corrida.csv` |
+| 5 | `05_hojas_contacto.py` | hojas de contacto para inspección visual (imágenes de terceros, no se versionan) | `hojas/` |
+| 6 | `06_explicabilidad.py` | enmascarado y Grad-CAM dentro de la caja del ave | `explicabilidad/` |
+| 7 | `07_figuras.py` | figuras del artículo (`--idioma es` / `en`) | `figuras/`, `figuras_en/` |
+| 8 | `08_exportar_datasets.py` | listas (o carpetas) de imágenes de cada condición | `listas/` |
+| 9 | `09_figuras_ejemplos.py` | figuras de ejemplo con fotos de iNaturalist de licencia abierta y sus créditos | `figuras*/` |
+| 10 | `10_prueba_fuentes.py` | prueba entre fuentes: entrenar con Macaulay Library, probar con Macaulay y con iNaturalist | `prueba_fuentes/` |
+| 11 | `11_evaluar_con_recortes.py` | evalúa cada modelo de la prueba entre fuentes con recortes del ave | `prueba_fuentes/evaluacion_recortes_*` |
+| 12 | `12_explicabilidad_fuentes.py` | enmascarado y Grad-CAM en la prueba entre fuentes | `prueba_fuentes/explicabilidad_fuentes_*` |
+| 13 | `13_control_area.py` | revisión: cada modelo evaluado con las dos vistas, para que el fondo disponible sea el mismo | `explicabilidad/control_area_*` |
+| 14 | `14_estadistica_revision.py` | IC por remuestreo, McNemar–Holm, luminancia por especie, fuentes por especie, t de Welch | `revision/` (Tablas S1–S7) |
+| 15 | `15_empaquetar_revision.py` | paquete de acceso restringido para revisores (imágenes, listas, SHA-256); no se publica | fuera del repositorio |
+| 16 | `16_comparar_con_articulo.py` | compara una réplica con las cifras publicadas | `comparacion_*.csv` |
+
+Tiempos, entradas y salidas de cada paso: [DATOS.md](DATOS.md).
+
+---
+
+## 5. Resultados publicados (`resultados/`) y cómo leerlos
+
+Todo lo que hay aquí lo produjeron los scripts anteriores con `config_articulo.json`. Los porcentajes están en escala
+0–100 salvo que se indique otra cosa. Las carpetas de cada corrida se llaman `<condición>__<modelo>__s<semilla>`
+(p. ej. `C_curada__mobilenet_v3_large__s0`). La columna `origen` de varios archivos conserva la ruta absoluta que
+tenía la fotografía en el equipo de los autores (`/home/aves/datasets_shared/aves_tolima/raw/<ESPECIE>/<archivo>`);
+solo importan las dos últimas partes.
+
+### 5.1 Curación (pasos 1, 2 y 8)
+
+| Archivo | Contenido y cómo leerlo |
+|---|---|
+| `manifiesto.csv` (`.jsonl` es lo mismo, un JSON por línea) | una fila por fotografía (13.353): tamaño, confianza de YOLO `conf`, número de aves `n_aves`, caja del ave `x1 y1 x2 y2`, área caja/foto `area_ratio`, `nitidez` (varianza del laplaciano del recorte de 256 px), medidas de brillo (`brillo_*`; `brillo_ave_p90` = percentil 90 dentro de la caja), `phash_global` / `phash_recorte` y las rutas de la foto completa de 512 px y del recorte |
+| `splits.csv` | el manifiesto más la decisión del curador: `con_ave`, `area_pequena`, `borrosa`, `oscura`, `rescatada_melanica` (ave oscura que se conserva porque la confianza de YOLO es ≥ 0,70), `grupo_dup` (grupo de duplicados), `curada` (aceptada), `causa` (`aceptada`, `duplicado`, `sin_ave`, `area_pequena`, `borrosa`, `oscura`), `particion` (`train` 9.593 / `val` 1.886 / `test` 1.874) y `control_D` (entra en el control aleatorio) |
+| `resumen_filtros.csv` | por especie: fotos descartadas por cada causa y tasa de aceptación (total: 10.717 aceptadas, 80,3 %) |
+| `resumen_condiciones.csv` | por especie: imágenes de cada condición en entrenamiento y validación, y de cada conjunto de prueba |
+| `pares_duplicados.csv` | cada casi duplicado descartado con la foto que se conservó (`ref_duplicado`) y las distancias de Hamming |
+| `diagnostico.json` | umbrales usados, conteos por causa, cuantiles de las medidas, tamaño de los grupos y comprobación de que ningún grupo de duplicados cruza particiones (`fuga_entre_particiones`) |
+| `extraccion_info.json` | fecha, tiempo, imágenes por segundo, GPU, versiones y configuración de la extracción |
+| `listas/<condición>_<partición>.csv` | lista exacta de imágenes de cada condición: `imagen` es la ruta relativa a la carpeta de imágenes procesadas (`recorte/…` o `completa/…`); `resumen_listas.csv` cuenta imágenes y clases por lista |
+
+### 5.2 Experimento principal (pasos 3 y 4)
+
+| Archivo | Contenido y cómo leerlo |
+|---|---|
+| `tabla_resultados.csv` | **el resultado principal**: por `modelo`, `test` y `condicion`, media y desviación entre semillas de `accuracy` y `macro_f1` (%), y `delta_f1_vs_A` = diferencia pareada de macro-F1 con la condición A (positiva = mejor que A) |
+| `tabla_por_corrida.csv` | lo mismo por corrida (una fila por modelo × condición × semilla × test), además de `balanced_accuracy` |
+| `entrenamientos/<corrida>/metricas.json` | configuración, mejor época, macro-F1 de validación, parámetros, tiempo de entrenamiento, GPU y, para cada conjunto de prueba: exactitud y macro-F1 (escala 0–1), recall y soporte por clase, matriz de confusión |
+| `entrenamientos/<corrida>/historial.csv` | por época: pérdida de entrenamiento, exactitud y macro-F1 de validación, minutos |
+| `entrenamientos/<corrida>/predicciones_test_*.csv` | por foto de prueba: clase real, clase predicha y confianza (0–1). La estadística de la sección 5.5 se calcula a partir de estos archivos |
+
+Hay 80 corridas: 5 condiciones × 3 arquitecturas × semillas 0–2, más las semillas 3–9 de MobileNetV3-Large añadidas
+en la revisión por pares. `tabla_resultados.csv` promedia todas las semillas disponibles (columna `semillas`: 10 para
+MobileNetV3-Large, 3 para las otras dos).
+
+### 5.3 Qué mira el modelo (paso 6)
+
+`explicabilidad/`, un archivo por arquitectura:
+
+| Archivo | Contenido |
+|---|---|
+| `enmascarado_resumen_<modelo>.csv` | exactitud y macro-F1 (%) por condición para `original`, `solo_ave` (se borra todo lo que está fuera de la caja del ave) y `solo_fondo` (se borra la caja del ave). Una exactitud alta con `solo_fondo` significa que el modelo usa el fondo |
+| `enmascarado_por_corrida_*`, `enmascarado_por_clase_*` | lo mismo por semilla y por especie (recall) |
+| `gradcam_resumen_<modelo>.csv`, `gradcam_por_corrida_*` | `energia_en_caja` (% de la activación de Grad-CAM dentro de la caja del ave), `area_caja` (% de la imagen que ocupa la caja) y `concentracion` = energía / área (> 1: el modelo mira el ave más de lo esperable por azar) |
+| `control_area_por_corrida.csv` (paso 13) | cada modelo evaluado con las dos vistas: `vista_entrenamiento` / `vista_evaluacion`, `variante` (original / solo ave / solo fondo), exactitud, macro-F1 y área de la caja. Comparar modelos con la **misma** `vista_evaluacion` elimina el efecto de cuánto fondo muestra cada vista |
+| `control_area_predicciones.csv.gz` | la predicción de cada imagen detrás del archivo anterior (para pruebas pareadas) |
+
+Los archivos de MobileNetV3-Large cubren las semillas 0–9; los de las otras arquitecturas, las semillas 0–2.
+
+### 5.4 Prueba entre fuentes (pasos 10 a 12)
+
+`prueba_fuentes/`: 6 especies con suficientes fotos en las dos fuentes; modelos entrenados solo con Macaulay Library
+y evaluados con Macaulay (`test_misma_fuente`) y con iNaturalist (`test_otra_fuente`, tras quitar las fotos publicadas
+en las dos plataformas). Condiciones: `completa`, `recorte`, `curada`.
+
+| Archivo | Contenido |
+|---|---|
+| `seleccion.csv` | las 5.298 fotografías consideradas, con `fuente` y `uso` (`train`, `val`, `test_misma_fuente`, `test_otra_fuente`) y `descartada_por_duplicado` |
+| `resumen_por_corrida.csv`, `resumen_completo.csv` | exactitud y macro-F1 por corrida en cada prueba (todas las imágenes / solo curadas) y `caida_f1` = macro-F1 en la misma fuente menos en la otra (la pérdida al generalizar) |
+| `resumen.csv` | media y desviación entre semillas (dos filas de encabezado: métrica, y luego `mean` / `std`) |
+| `evaluacion_recortes_*` | los mismos modelos evaluados con recortes del ave (entrada encuadrada, el uso previsto) |
+| `explicabilidad_fuentes_*` | enmascarado y Grad-CAM en esta prueba |
+| `<corrida>/metricas.json`, `<corrida>/historial.csv` | por corrida, como en 5.2 |
+| `<corrida>/predicciones_test_{misma,otra}_fuente__{todas,curadas}.csv` | por foto de prueba: clase real y predicha, para cada conjunto de prueba |
+
+### 5.5 Estadística de la revisión por pares (paso 14)
+
+`revision/` (las tablas suplementarias S1–S8 del artículo están reunidas en
+`Eco-Curator_Tablas_suplementarias_S1-S8.xlsx` y `Eco-Curator_Supplementary_Tables_S1-S8.xlsx`):
+
+| Archivo | Contenido |
+|---|---|
+| `f1_ic_bootstrap.csv` | macro-F1 con IC del 95 % (2.000 remuestreos de las imágenes de prueba) por test, arquitectura y condición |
+| `diferencias_ic_bootstrap.csv` | diferencias pareadas entre condiciones (`par`, p. ej. `C-A`) con IC, p por remuestreo y p corregido por Holm |
+| `mcnemar_holm.csv` | McNemar exacto por arquitectura, par y semilla: imágenes que solo acierta el primer / el segundo modelo; p y p de Holm |
+| `luminancia_por_especie.csv` | efecto del criterio de oscuridad por especie (percentil 35 de todo el recorte frente a percentil 90 en la caja) |
+| `aceptacion_fuente_por_especie.csv`, `aceptacion_fuente_resumen.json` | tasa de aceptación por fuente dentro de cada especie |
+| `fuentes_f1_ic.csv`, `fuentes_diferencias_ic.csv`, `fuentes_por_especie.csv` | prueba entre fuentes con IC, diferencias pareadas y exactitud por especie |
+| `solo_fondo_pruebas.csv` | exactitud con solo el fondo: prueba t de Welch entre condiciones a través de las semillas, con Holm |
+| `tiempos.csv` | minutos de entrenamiento, mejor época, imágenes y pasos por corrida |
+| `verificacion_referencias.md` | comprobación de cada referencia del manuscrito contra su fuente |
+
+La estadística de esta carpeta se calculó con las semillas 0–2 de cada arquitectura (`14_estadistica_revision.py`
+usa las tres primeras semillas), no con las diez de MobileNetV3-Large.
+
+### 5.6 Figuras y otros archivos
+
+| Ruta | Contenido |
+|---|---|
+| `figuras/` (español, tres arquitecturas), `figuras_en/` (inglés, MobileNetV3) | PNG y PDF: `fig1` curación por especie, `fig2` macro-F1 por condición, `fig3` curvas de validación, `fig4` recall por especie (cada test), `fig5` matrices de confusión, `fig6` prueba de enmascarado, `fig7` Grad-CAM dentro de la caja, `fig8` una fotografía a través de las etapas, `fig9` ejemplos de cada causa de rechazo. `fig1`–`fig7` se dibujaron el 2 y 3 de octubre de 2026 con las semillas 0–2, antes de añadir las semillas de la revisión |
+| `figuras*/creditos_figuras_ejemplos.csv`, `licencias_inat.json` | autor, licencia y atribución de las fotos de iNaturalist con licencia abierta que aparecen en `fig8` y `fig9` (paso 9) |
+| `verificacion_datos.json` | datos presentes de cada paso y versiones de las librerías cuando se produjeron los resultados |
+
+### 5.7 Trazabilidad: cómo se ejecutaron los resultados publicados
+
+| Archivo | Qué registra |
+|---|---|
+| `registros/corrida.log` | salida de consola de la primera tanda de entrenamientos (2 de octubre de 2026): MobileNetV3-Large, semillas 0–2, cada época |
+| `registros/corrida2.log` | EfficientNet-B0 y ConvNeXt-Tiny, semillas 0–2 (2 y 3 de octubre de 2026) |
+| `registros/corrida_revision.log` | tanda de la revisión por pares (9 de octubre de 2026, `correr_revision.sh`): semillas 3–9 de MobileNetV3-Large, enmascarado con 10 semillas, control de área, comprobación de datos |
+| `prueba_fuentes/*.log` | salida de consola de los pasos 10, 11 y 12 |
+| `verificacion_datos.log`, `verificacion_datos.json` | entorno (Python 3.10.21, torch 2.14.0, ultralytics 8.4.164, RTX 4070 Laptop, WSL2) y datos presentes en cada comprobación |
+| `extraccion_info.json` | extracción de las 13.353 fotografías el 2 de octubre de 2026: 285 s, 47 imágenes/s |
+| `entrenamientos/<corrida>/metricas.json` | la configuración completa que usó cada corrida, su GPU y su tiempo de entrenamiento |
+
+No se incluyen, a propósito: las hojas de contacto y los paneles de Grad-CAM (`hojas/`, `explicabilidad/panel_gradcam_*`),
+porque muestran fotografías de terceros; ni los archivos de un intento anterior de reconstruir el dataset
+(`inventario_raw.csv`, `macaulay_para_descargar.csv`, `reconstruccion_inat.csv`), reemplazado por los pasos 00a–00d.
+
+---
+
+## 6. Replicar el entrenamiento
+
+**Necesita:** Python 3.10 o superior, una GPU NVIDIA (probado con una RTX 4070 Laptop de 8 GB) y unos 15 GB libres.
+Unas 15 h de entrenamiento en esa GPU; se puede interrumpir y continuar.
+
+```bash
+# 1) PyTorch según su CUDA, desde https://pytorch.org/get-started/locally/
+#    (el artículo usó torch 2.14.0 y torchvision 0.29.0)
+# 2) el resto, con las versiones exactas del artículo:
+pip install -r requirements-lock.txt
+
+# 3) las fotografías (sección 3)
+python 00a_preparar_dataset.py
+python 00b_descargar_inaturalist.py
+python 00c_macaulay.py --preparar-solicitud      # envíe la solicitud; cuando lleguen los archivos:
+python 00c_macaulay.py --importar CARPETA_RECIBIDA
+python 00d_verificar_dataset.py                  # debe indicar 13.353 de 13.353 verificadas
+
+# 4) todo lo demás, con una sola orden (Windows, Linux, macOS o WSL)
+python replicar.py --prueba                      # comprobación de ~15 min: dataset, GPU, detección, partición, un entrenamiento corto
+python replicar.py                               # todo el estudio; si se detiene: python replicar.py --desde ETAPA
+```
+
+`replicar.py` ejecuta: verificación del dataset (00d) → entorno (00) → detección y recortes (01) → filtros, partición
+y listas (02, 08) → 5 condiciones × 3 arquitecturas × 3 semillas y 7 semillas más de MobileNetV3 (03) → tabla de
+resultados (04) → enmascarado y Grad-CAM (06) → control de área (13) → prueba entre fuentes (10, 11, 12) →
+estadística (14) → figuras (07) → comparación con el artículo (16). Al relanzarlo se saltan los entrenamientos ya
+terminados.
+
+Todo se escribe en `replica/` (`replica/resultados/` y `replica/datos_procesados/`); `resultados/` nunca se
+sobrescribe. Al final, `replica/resultados/comparacion_con_articulo.csv` pone lado a lado la macro-F1 publicada y la
+obtenida.
+
+**Cómo se ve una ejecución.** En el equipo de los autores (RTX 4070 Laptop, WSL2) la extracción tardó 5 min
+(47 imágenes/s) y cada entrenamiento tardó en promedio 6,7 min con MobileNetV3-Large, 10,4 min con EfficientNet-B0 y
+17,1 min con ConvNeXt-Tiny: 12,4 h para las 80 corridas, más unas 2 h de la prueba entre fuentes. En cada corrida la
+consola muestra la pérdida, la exactitud y la macro-F1 de validación de cada época, igual que en
+`resultados/registros/corrida.log`; el entrenamiento se detiene tras 8 épocas sin mejora.
+
+**Qué esperar.** Por las 3.102 fotografías reemplazadas y porque el entrenamiento en GPU no es determinista bit a bit,
+son esperables diferencias de décimas de punto en macro-F1. Lo que debe mantenerse es el orden de las condiciones y el
+signo de las diferencias con la condición A.
+
+Cada paso también puede ejecutarse a mano (`python 01_extraer.py`, `bash correr_experimentos.sh`, …).
+
+---
+
+## 7. Regenerar tablas, figuras y estadística sin imágenes
+
+Los pasos 02, 04, 07, 08 y 14 solo necesitan los CSV de `resultados/`. Para que trabajen sobre los resultados
+publicados, use `ECO_CONFIG`:
+
+```bash
+ECO_CONFIG=config_articulo.json python 04_resumir.py
+ECO_CONFIG=config_articulo.json python 07_figuras.py --modelo mobilenet_v3_large --idioma es
+ECO_CONFIG=config_articulo.json python 14_estadistica_revision.py
+```
+
+(En PowerShell de Windows: `$env:ECO_CONFIG="config_articulo.json"` antes de la orden.) Esto reescribe los archivos de
+`resultados/` con los mismos valores; `git diff` muestra cualquier cambio. `Fase1_resultados.ipynb` muestra las tablas
+y figuras sin recalcular nada.
+
+---
+
+## 8. Configuración (`config.json`)
+
+| Clave | Significado (valor usado en el artículo) |
+|---|---|
+| `raw_root` | carpeta de las fotografías originales (`originales`) |
+| `manifiesto`, `seleccion_csv` | lista de imágenes y de especies (`datos/imagenes.csv`, `datos/especies.csv`) |
+| `data_out` | imágenes procesadas y pesos de los modelos (`replica/datos_procesados`) |
+| `resultados` | tablas y figuras (`replica/resultados`; `resultados` en `config_articulo.json`) |
+| `yolo` | YOLOv8m, clase 14 de COCO (ave), 640 px, confianza de detección 0,10 |
+| `recorte`, `completa` | margen del recorte 10 %, imágenes guardadas a ≤ 512 px, medidas sobre un recorte de 256 px |
+| `filtros` | confianza del ave ≥ 0,25, área de la caja ≥ 1,5 %, nitidez ≥ 60, brillo p90 ≥ 70 (≥ 45 si la confianza es ≥ 0,70), duplicados: Hamming ≤ 10 (foto) / ≤ 6 (recorte), grupos de partición ≤ 12 |
+| `split` | 70 / 15 / 15, semilla 42 |
+| `entrenamiento` | 224 px, lote 64, 30 épocas, paciencia 8, AdamW lr 3e-4, weight decay 0,05, label smoothing 0,1, 2 épocas de calentamiento, los pasos de la condición A para todas |
+
+Las rutas relativas lo son respecto a la carpeta del repositorio; también sirven rutas absolutas (p. ej. un disco de
+WSL). Cada corrida guarda una copia de la configuración que usó. Cambiar un umbral de filtrado solo exige repetir
+desde el paso 02.
+
+---
+
+## 9. Aplicación gráfica
+
+`app.py` ofrece los pasos de curación (medir, filtrar, revisar, exportar) en una interfaz web, en español e inglés,
+en su propio equipo (sus imágenes no se suben a ningún sitio). Usa las mismas funciones que `01_extraer.py` y
+`02_filtrar_dividir.py`. No entrena modelos.
+
+- **Windows:** doble clic en `iniciar_app.bat`. **Linux / macOS / WSL:** `bash iniciar_app.sh`.
+- La primera vez crea un entorno propio e instala lo necesario (varios minutos, 3–6 GB, requiere internet); luego se
+  abre en <http://localhost:8501>.
+- **GPU (opcional):** solo hace falta el controlador de NVIDIA actualizado. Si la barra lateral indica «Sin GPU» y el
+  equipo tiene una tarjeta NVIDIA, cierre la aplicación y ejecute `activar_gpu.bat` una vez.
+
+Detalles: [APP.md](APP.md).
+
+---
+
+## 10. Lo que no está en el repositorio
+
+| No incluido | Por qué / de dónde sale |
+|---|---|
+| Fotografías originales (`originales/`) | derechos de terceros; se obtienen con los pasos 00a–00d |
+| Imágenes procesadas (fotos completas de 512 px y recortes) y hojas de contacto | derivadas de fotografías de terceros; las regenera el paso 01 |
+| Pesos de los modelos (`*.pt`) | tamaño; los regenera el entrenamiento (`replicar.py`) |
+| Su réplica (`replica/`) | se produce en su equipo |
+
+---
+
+## 11. Autores, artículo, financiación, licencia y cita
+
+**Autores**
+- Oscar Augusto Díaz Triana — Universidad Cooperativa de Colombia, Ibagué, Colombia (oscar.diaz@campusucc.edu.co)
+- Fernando Gutiérrez Portela — Universidad Cooperativa de Colombia, Ibagué, Colombia
+- Carlos G. Hidalgo S. — Universidad de San Buenaventura, Cali, Colombia
+- Carlos M. Paredes — Universidad de San Buenaventura, Cali, Colombia
+
+**Artículo.** *Eco-Curator: Reproducible Curation of Citizen-Science Bird Images and Its Effect on What a
+Fine-Grained Classifier Learns.* Manuscrito en preparación.
+
+**Financiación.** Universidad Cooperativa de Colombia, proyecto INV3636, «Desarrollo de un sistema de clasificación
+multiclase con redes neuronales convolucionales para la identificación de aves en Ibagué: fomentando la
+sensibilización ambiental en escuelas municipales».
+
+**Licencia.** Código: MIT (`LICENSE`). La lista de imágenes y los resultados son metadatos; las fotografías conservan
+la licencia de sus autores (columna `licencia` de `datos/imagenes.csv`). El detector se usa a través del paquete
+`ultralytics` (AGPL-3.0), que no se incluye.
+
+**Cómo citar.** Díaz Triana, O.A.; Gutiérrez Portela, F.; Hidalgo S., C.G.; Paredes, C.M. Eco-Curator (v1.0.0), 2026.
+https://doi.org/10.5281/zenodo.23165920 — ver también `CITATION.cff`. Código fuente:
+https://github.com/oscar1485/eco-curator_t

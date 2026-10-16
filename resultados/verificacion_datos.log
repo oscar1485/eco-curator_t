@@ -1,0 +1,30 @@
+
+===== 2026-10-08 17:00:19 =====
+Entorno: {"python": "3.10.21", "sistema": "Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.39", "torch": "2.14.0", "torchvision": "0.29.0", "ultralytics": "8.4.164", "opencv-python": "5.0.0.93", "numpy": "2.2.6", "pandas": "2.3.3", "pillow": "12.3.0", "scikit-learn": "1.7.2", "cuda_disponible": true, "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU"}
+Manifiesto: 13353 fotos, 19 especies (4364 iNaturalist, 8989 Macaulay)
+
+Paso | esperadas | presentes | faltan | necesario para
+OK  01_extraer (fotos originales): 13353/13353 en /home/aves/datasets_shared/aves_tolima/raw  -> 01_extraer.py
+OK  03/10 (fotos reducidas): 13353/13353 en /home/aves/aves_fase1  -> 03_entrenar.py, 05, 09, 10 (salen de 01_extraer.py)
+OK  03/10 (recortes): 12989/12989 en /home/aves/aves_fase1  -> 03_entrenar.py, 10 (salen de 01_extraer.py)
+OK  06/07 (pesos de las 45 corridas): 46/45 en /home/aves/aves_fase1/modelos  -> 06_explicabilidad.py (salen de 03_entrenar.py)
+OK  11/12 (pesos de la prueba entre fuentes): 33/33 en /home/aves/aves_fase1/modelos_fuentes  -> 11 y 12 (salen de 10_prueba_fuentes.py)
+OK  04/07 (metricas de 45 corridas): 45/45 en /mnt/c/Users/diaz/Documents/aves_proyecto/fase1_ecocurator/resultados/entrenamientos  -> 04_resumir.py, 07_figuras.py
+OK  10 (corridas entre fuentes): 33/33 en /mnt/c/Users/diaz/Documents/aves_proyecto/fase1_ecocurator/resultados/prueba_fuentes  -> 11 y 12
+
+Guardado en resultados/verificacion_datos.json
+
+===== 2026-10-09 19:02:32 =====
+Entorno: {"python": "3.10.21", "sistema": "Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.39", "torch": "2.14.0", "torchvision": "0.29.0", "ultralytics": "8.4.164", "opencv-python": "5.0.0.93", "numpy": "2.2.6", "pandas": "2.3.3", "pillow": "12.3.0", "scikit-learn": "1.7.2", "cuda_disponible": true, "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU"}
+Manifiesto: 13353 fotos, 19 especies (4364 iNaturalist, 8989 Macaulay)
+
+Paso | esperadas | presentes | faltan | necesario para
+OK  01_extraer (fotos originales): 13353/13353 en /home/aves/datasets_shared/aves_tolima/raw  -> 01_extraer.py
+OK  03/10 (fotos reducidas): 13353/13353 en /home/aves/aves_fase1  -> 03_entrenar.py, 05, 09, 10 (salen de 01_extraer.py)
+OK  03/10 (recortes): 12989/12989 en /home/aves/aves_fase1  -> 03_entrenar.py, 10 (salen de 01_extraer.py)
+OK  06/07 (pesos de las 45 corridas): 81/45 en /home/aves/aves_fase1/modelos  -> 06_explicabilidad.py (salen de 03_entrenar.py)
+OK  11/12 (pesos de la prueba entre fuentes): 33/33 en /home/aves/aves_fase1/modelos_fuentes  -> 11 y 12 (salen de 10_prueba_fuentes.py)
+OK  04/07 (metricas de 45 corridas): 80/45 en /mnt/c/Users/diaz/Documents/aves_proyecto/fase1_ecocurator/resultados/entrenamientos  -> 04_resumir.py, 07_figuras.py
+OK  10 (corridas entre fuentes): 33/33 en /mnt/c/Users/diaz/Documents/aves_proyecto/fase1_ecocurator/resultados/prueba_fuentes  -> 11 y 12
+
+Guardado en resultados/verificacion_datos.json

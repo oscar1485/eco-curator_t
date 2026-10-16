@@ -1,12 +1,13 @@
 {
-  "_nota": "Configuracion unica de la Fase 1. Cada corrida guarda una copia de este archivo junto a sus resultados.",
+  "_nota": "Configuracion para replicar el estudio: mismos parametros del articulo; las salidas van a replica/ para no sobrescribir los resultados publicados (resultados/). Rutas relativas a esta carpeta (se pueden poner absolutas). Cada corrida guarda una copia de este archivo junto a sus resultados.",
 
-  "raw_root": "/home/aves/datasets_shared/aves_tolima/raw",
-  "seleccion_csv": "../aves_tolima_sensors/data/metadata/especies_endemicas_seleccion.csv",
+  "raw_root": "originales",
+  "manifiesto": "datos/imagenes.csv",
+  "seleccion_csv": "datos/especies.csv",
   "grupos": ["principal"],
 
-  "data_out": "/home/aves/aves_fase1",
-  "resultados": "resultados",
+  "data_out": "replica/datos_procesados",
+  "resultados": "replica/resultados",
 
   "yolo": {
     "pesos": "yolov8m.pt",

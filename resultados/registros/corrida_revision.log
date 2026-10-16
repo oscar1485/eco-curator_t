@@ -1,0 +1,1357 @@
+nohup: ignoring input
+=== 2026-10-09 14:18:18  A_cruda_completa  mobilenet_v3_large  seed=3
+A_cruda_completa__mobilenet_v3_large__s3 | cuda | train=9593 val=1886 | clases=19 | 30 epocas x 150 pasos (referencia: 9593 imagenes)
+   {'epoca': 1, 'loss_train': 1.9283, 'val_accuracy': 0.8945, 'val_macro_f1': 0.7871, 'minutos': 1.2}
+   {'epoca': 2, 'loss_train': 0.7995, 'val_accuracy': 0.948, 'val_macro_f1': 0.9141, 'minutos': 1.5}
+   {'epoca': 3, 'loss_train': 0.7013, 'val_accuracy': 0.9491, 'val_macro_f1': 0.9111, 'minutos': 1.8}
+   {'epoca': 4, 'loss_train': 0.6542, 'val_accuracy': 0.9565, 'val_macro_f1': 0.9334, 'minutos': 2.1}
+   {'epoca': 5, 'loss_train': 0.6441, 'val_accuracy': 0.9608, 'val_macro_f1': 0.9345, 'minutos': 2.3}
+   {'epoca': 6, 'loss_train': 0.6307, 'val_accuracy': 0.9645, 'val_macro_f1': 0.9441, 'minutos': 2.6}
+   {'epoca': 7, 'loss_train': 0.6268, 'val_accuracy': 0.9618, 'val_macro_f1': 0.9376, 'minutos': 2.9}
+   {'epoca': 8, 'loss_train': 0.6185, 'val_accuracy': 0.9655, 'val_macro_f1': 0.9361, 'minutos': 3.1}
+   {'epoca': 9, 'loss_train': 0.6174, 'val_accuracy': 0.9634, 'val_macro_f1': 0.9342, 'minutos': 3.5}
+   {'epoca': 10, 'loss_train': 0.6087, 'val_accuracy': 0.9687, 'val_macro_f1': 0.9509, 'minutos': 3.7}
+   {'epoca': 11, 'loss_train': 0.6088, 'val_accuracy': 0.9666, 'val_macro_f1': 0.9466, 'minutos': 4.0}
+   {'epoca': 12, 'loss_train': 0.6059, 'val_accuracy': 0.9671, 'val_macro_f1': 0.9458, 'minutos': 4.3}
+   {'epoca': 13, 'loss_train': 0.6064, 'val_accuracy': 0.9634, 'val_macro_f1': 0.9386, 'minutos': 4.6}
+   {'epoca': 14, 'loss_train': 0.6005, 'val_accuracy': 0.9698, 'val_macro_f1': 0.9537, 'minutos': 4.9}
+   {'epoca': 15, 'loss_train': 0.6011, 'val_accuracy': 0.9692, 'val_macro_f1': 0.9557, 'minutos': 5.2}
+   {'epoca': 16, 'loss_train': 0.6012, 'val_accuracy': 0.9661, 'val_macro_f1': 0.9564, 'minutos': 5.4}
+   {'epoca': 17, 'loss_train': 0.6, 'val_accuracy': 0.9682, 'val_macro_f1': 0.9503, 'minutos': 5.8}
+   {'epoca': 18, 'loss_train': 0.5976, 'val_accuracy': 0.9751, 'val_macro_f1': 0.9653, 'minutos': 6.0}
+   {'epoca': 19, 'loss_train': 0.5966, 'val_accuracy': 0.9724, 'val_macro_f1': 0.9633, 'minutos': 6.3}
+   {'epoca': 20, 'loss_train': 0.5993, 'val_accuracy': 0.9703, 'val_macro_f1': 0.9597, 'minutos': 6.6}
+   {'epoca': 21, 'loss_train': 0.5955, 'val_accuracy': 0.9724, 'val_macro_f1': 0.9586, 'minutos': 6.9}
+   {'epoca': 22, 'loss_train': 0.5951, 'val_accuracy': 0.974, 'val_macro_f1': 0.9637, 'minutos': 7.2}
+   {'epoca': 23, 'loss_train': 0.5937, 'val_accuracy': 0.973, 'val_macro_f1': 0.9628, 'minutos': 7.5}
+   {'epoca': 24, 'loss_train': 0.5949, 'val_accuracy': 0.9735, 'val_macro_f1': 0.9595, 'minutos': 7.8}
+   {'epoca': 25, 'loss_train': 0.5945, 'val_accuracy': 0.974, 'val_macro_f1': 0.9609, 'minutos': 8.1}
+   {'epoca': 26, 'loss_train': 0.5941, 'val_accuracy': 0.9745, 'val_macro_f1': 0.9627, 'minutos': 8.3}
+   parada temprana (sin mejora desde la epoca 18)
+   test_limpio: n=1702 accuracy=0.9847 macro-F1=0.9698
+   test_completo: n=1874 accuracy=0.9744 macro-F1=0.9562
+Listo: /mnt/c/Users/diaz/Documents/aves_proyecto/fase1_ecocurator/resultados/entrenamientos/A_cruda_completa__mobilenet_v3_large__s3/metricas.json | pesos en /home/aves/aves_fase1/modelos/A_cruda_completa__mobilenet_v3_large__s3.pt
+=== 2026-10-09 14:26:59  B_recorte  mobilenet_v3_large  seed=3
+B_recorte__mobilenet_v3_large__s3 | cuda | train=9195 val=1799 | clases=19 | 30 epocas x 150 pasos (referencia: 9593 imagenes)
+   {'epoca': 1, 'loss_train': 1.8018, 'val_accuracy': 0.9422, 'val_macro_f1': 0.879, 'minutos': 1.2}
+   {'epoca': 2, 'loss_train': 0.7278, 'val_accuracy': 0.9744, 'val_macro_f1': 0.9509, 'minutos': 1.4}
+   {'epoca': 3, 'loss_train': 0.6584, 'val_accuracy': 0.9783, 'val_macro_f1': 0.9654, 'minutos': 1.8}
+   {'epoca': 4, 'loss_train': 0.6318, 'val_accuracy': 0.9778, 'val_macro_f1': 0.9671, 'minutos': 2.0}
+   {'epoca': 5, 'loss_train': 0.6205, 'val_accuracy': 0.9767, 'val_macro_f1': 0.9573, 'minutos': 2.3}
+   {'epoca': 6, 'loss_train': 0.6144, 'val_accuracy': 0.9778, 'val_macro_f1': 0.9568, 'minutos': 2.6}
+   {'epoca': 7, 'loss_train': 0.6069, 'val_accuracy': 0.9783, 'val_macro_f1': 0.9611, 'minutos': 2.9}
+   {'epoca': 8, 'loss_train': 0.6069, 'val_accuracy': 0.9794, 'val_macro_f1': 0.961, 'minutos': 3.2}
+   {'epoca': 9, 'loss_train': 0.6029, 'val_accuracy': 0.98, 'val_macro_f1': 0.9554, 'minutos': 3.5}
+   {'epoca': 10, 'loss_train': 0.6018, 'val_accuracy': 0.9805, 'val_macro_f1': 0.9611, 'minutos': 3.7}
+   {'epoca': 11, 'loss_train': 0.5998, 'val_accuracy': 0.975, 'val_macro_f1': 0.9516, 'minutos': 4.0}
+   {'epoca': 12, 'loss_train': 0.5981, 'val_accuracy': 0.9794, 'val_macro_f1': 0.9591, 'minutos': 4.3}
+   parada temprana (sin mejora desde la epoca 4)
+   test_limpio: n=1702 accuracy=0.9847 macro-F1=0.9693
+   test_completo: n=1874 accuracy=0.9648 macro-F1=0.9403
+Listo: /mnt/c/Users/diaz/Documents/aves_proyecto/fase1_ecocurator/resultados/entrenamientos/B_recorte__mobilenet_v3_large__s3/metricas.json | pesos en /home/aves/aves_fase1/modelos/B_recorte__mobilenet_v3_large__s3.pt
+=== 2026-10-09 14:31:37  C_curada  mobilenet_v3_large  seed=3
+C_curada__mobilenet_v3_large__s3 | cuda | train=7327 val=1688 | clases=19 | 30 epocas x 150 pasos (referencia: 9593 imagenes)
+   {'epoca': 1, 'loss_train': 1.7721, 'val_accuracy': 0.9265, 'val_macro_f1': 0.816, 'minutos': 1.2}
+   {'epoca': 2, 'loss_train': 0.7123, 'val_accuracy': 0.9751, 'val_macro_f1': 0.9494, 'minutos': 1.4}
+   {'epoca': 3, 'loss_train': 0.6473, 'val_accuracy': 0.9799, 'val_macro_f1': 0.9631, 'minutos': 1.7}
+   {'epoca': 4, 'loss_train': 0.6225, 'val_accuracy': 0.9822, 'val_macro_f1': 0.9634, 'minutos': 2.0}
+   {'epoca': 5, 'loss_train': 0.615, 'val_accuracy': 0.9805, 'val_macro_f1': 0.969, 'minutos': 2.3}
+   {'epoca': 6, 'loss_train': 0.6083, 'val_accuracy': 0.9822, 'val_macro_f1': 0.967, 'minutos': 2.6}
+   {'epoca': 7, 'loss_train': 0.6045, 'val_accuracy': 0.981, 'val_macro_f1': 0.9617, 'minutos': 2.9}
+   {'epoca': 8, 'loss_train': 0.6047, 'val_accuracy': 0.9799, 'val_macro_f1': 0.9624, 'minutos': 3.1}
+   {'epoca': 9, 'loss_train': 0.6037, 'val_accuracy': 0.984, 'val_macro_f1': 0.9729, 'minutos': 3.4}
+   {'epoca': 10, 'loss_train': 0.5978, 'val_accuracy': 0.9864, 'val_macro_f1': 0.9736, 'minutos': 3.7}
+   {'epoca': 11, 'loss_train': 0.5983, 'val_accuracy': 0.9858, 'val_macro_f1': 0.974, 'minutos': 4.0}
+   {'epoca': 12, 'loss_train': 0.5966, 'val_accuracy': 0.9876, 'val_macro_f1': 0.9751, 'minutos': 4.3}
+   {'epoca': 13, 'loss_train': 0.5955, 'val_accuracy': 0.9852, 'val_macro_f1': 0.9724, 'minutos': 4.6}
+   {'epoca': 14, 'loss_train': 0.5957, 'val_accuracy': 0.9887, 'val_macro_f1': 0.9759, 'minutos': 4.8}
+   {'epoca': 15, 'loss_train': 0.594, 'val_accuracy': 0.9858, 'val_macro_f1': 0.9706, 'minutos': 5.1}
+   {'epoca': 16, 'loss_train': 0.5937, 'val_accuracy': 0.9864, 'val_macro_f1': 0.9707, 'minutos': 5.4}
+   {'epoca': 17, 'loss_train': 0.5927, 'val_accuracy': 0.9882, 'val_macro_f1': 0.9751, 'minutos': 5.7}
+   {'epoca': 18, 'loss_train': 0.593, 'val_accuracy': 0.9828, 'val_macro_f1': 0.9691, 'minutos': 6.0}
+   {'epoca': 19, 'loss_train': 0.5926, 'val_accuracy': 0.9834, 'val_macro_f1': 0.9675, 'minutos': 6.3}
+   {'epoca': 20, 'loss_train': 0.5918, 'val_accuracy': 0.9828, 'val_macro_f1': 0.9689, 'minutos': 6.5}
+   {'epoca': 21, 'loss_train': 0.5921, 'val_accuracy': 0.9846, 'val_macro_f1': 0.9697, 'minutos': 6.8}
+   {'epoca': 22, 'loss_train': 0.5912, 'val_accuracy': 0.9834, 'val_macro_f1': 0.9699, 'minutos': 7.1}
+   parada temprana (sin mejora desde la epoca 14)
+   test_limpio: n=1702 accuracy=0.9853 macro-F1=0.9684
+   test_completo: n=1874 accuracy=0.9632 macro-F1=0.9374
+Listo: /mnt/c/Users/diaz/Documents/aves_proyecto/fase1_ecocurator/resultados/entrenamientos/C_curada__mobilenet_v3_large__s3/metricas.json | pesos en /home/aves/aves_fase1/modelos/C_curada__mobilenet_v3_large__s3.pt
+=== 2026-10-09 14:39:00  D_control_aleatorio  mobilenet_v3_large  seed=3
+D_control_aleatorio__mobilenet_v3_large__s3 | cuda | train=7327 val=1688 | clases=19 | 30 epocas x 150 pasos (referencia: 9593 imagenes)
+   {'epoca': 1, 'loss_train': 1.792, 'val_accuracy': 0.9259, 'val_macro_f1': 0.8037, 'minutos': 1.1}
+   {'epoca': 2, 'loss_train': 0.7119, 'val_accuracy': 0.9662, 'val_macro_f1': 0.935, 'minutos': 1.4}
+   {'epoca': 3, 'loss_train': 0.6485, 'val_accuracy': 0.9757, 'val_macro_f1': 0.9557, 'minutos': 1.7}
+   {'epoca': 4, 'loss_train': 0.6272, 'val_accuracy': 0.9745, 'val_macro_f1': 0.9503, 'minutos': 2.0}
+   {'epoca': 5, 'loss_train': 0.6138, 'val_accuracy': 0.9763, 'val_macro_f1': 0.959, 'minutos': 2.2}
+   {'epoca': 6, 'loss_train': 0.6083, 'val_accuracy': 0.9769, 'val_macro_f1': 0.9554, 'minutos': 2.5}
+   {'epoca': 7, 'loss_train': 0.6041, 'val_accuracy': 0.9775, 'val_macro_f1': 0.9577, 'minutos': 2.8}
+   {'epoca': 8, 'loss_train': 0.6022, 'val_accuracy': 0.9793, 'val_macro_f1': 0.9617, 'minutos': 3.1}
+   {'epoca': 9, 'loss_train': 0.6034, 'val_accuracy': 0.9745, 'val_macro_f1': 0.9548, 'minutos': 3.4}
+   {'epoca': 10, 'loss_train': 0.6007, 'val_accuracy': 0.9722, 'val_macro_f1': 0.9507, 'minutos': 3.7}
+   {'epoca': 11, 'loss_train': 0.6012, 'val_accuracy': 0.9799, 'val_macro_f1': 0.9653, 'minutos': 3.9}
+   {'epoca': 12, 'loss_train': 0.6002, 'val_accuracy': 0.9763, 'val_macro_f1': 0.957, 'minutos': 4.2}
+   {'epoca': 13, 'loss_train': 0.5965, 'val_accuracy': 0.9787, 'val_macro_f1': 0.9616, 'minutos': 4.5}
+   {'epoca': 14, 'loss_train': 0.5958, 'val_accuracy': 0.9793, 'val_macro_f1': 0.9595, 'minutos': 4.8}
+   {'epoca': 15, 'loss_train': 0.595, 'val_accuracy': 0.9799, 'val_macro_f1': 0.9616, 'minutos': 5.0}
+   {'epoca': 16, 'loss_train': 0.5955, 'val_accuracy': 0.9793, 'val_macro_f1': 0.9612, 'minutos': 5.4}
+   {'epoca': 17, 'loss_train': 0.5938, 'val_accuracy': 0.981, 'val_macro_f1': 0.964, 'minutos': 5.6}
+   {'epoca': 18, 'loss_train': 0.5923, 'val_accuracy': 0.9816, 'val_macro_f1': 0.9645, 'minutos': 5.9}
+   {'epoca': 19, 'loss_train': 0.5916, 'val_accuracy': 0.9816, 'val_macro_f1': 0.963, 'minutos': 6.2}
+   parada temprana (sin mejora desde la epoca 11)
+   test_limpio: n=1702 accuracy=0.9818 macro-F1=0.9532
+   test_completo: n=1874 accuracy=0.9600 macro-F1=0.9246
+Listo: /mnt/c/Users/diaz/Documents/aves_proyecto/fase1_ecocurator/resultados/entrenamientos/D_control_aleatorio__mobilenet_v3_large__s3/metricas.json | pesos en /home/aves/aves_fase1/modelos/D_control_aleatorio__mobilenet_v3_large__s3.pt
+=== 2026-10-09 14:45:31  E_filtrada_completa  mobilenet_v3_large  seed=3
+E_filtrada_completa__mobilenet_v3_large__s3 | cuda | train=7327 val=1688 | clases=19 | 30 epocas x 150 pasos (referencia: 9593 imagenes)
+   {'epoca': 1, 'loss_train': 1.8572, 'val_accuracy': 0.9123, 'val_macro_f1': 0.7807, 'minutos': 1.2}
+   {'epoca': 2, 'loss_train': 0.7598, 'val_accuracy': 0.9526, 'val_macro_f1': 0.9035, 'minutos': 1.4}
+   {'epoca': 3, 'loss_train': 0.6784, 'val_accuracy': 0.9716, 'val_macro_f1': 0.9389, 'minutos': 1.7}
+   {'epoca': 4, 'loss_train': 0.6432, 'val_accuracy': 0.9745, 'val_macro_f1': 0.951, 'minutos': 2.0}
+   {'epoca': 5, 'loss_train': 0.6267, 'val_accuracy': 0.9781, 'val_macro_f1': 0.9579, 'minutos': 2.3}
+   {'epoca': 6, 'loss_train': 0.6191, 'val_accuracy': 0.9745, 'val_macro_f1': 0.9364, 'minutos': 2.6}
+   {'epoca': 7, 'loss_train': 0.6127, 'val_accuracy': 0.9781, 'val_macro_f1': 0.9507, 'minutos': 2.8}
+   {'epoca': 8, 'loss_train': 0.6099, 'val_accuracy': 0.984, 'val_macro_f1': 0.9689, 'minutos': 3.1}
+   {'epoca': 9, 'loss_train': 0.6087, 'val_accuracy': 0.981, 'val_macro_f1': 0.96, 'minutos': 3.4}
+   {'epoca': 10, 'loss_train': 0.6054, 'val_accuracy': 0.9828, 'val_macro_f1': 0.9658, 'minutos': 3.7}
+   {'epoca': 11, 'loss_train': 0.6037, 'val_accuracy': 0.9781, 'val_macro_f1': 0.9536, 'minutos': 4.0}
+   {'epoca': 12, 'loss_train': 0.6037, 'val_accuracy': 0.981, 'val_macro_f1': 0.963, 'minutos': 4.3}
+   {'epoca': 13, 'loss_train': 0.6026, 'val_accuracy': 0.9834, 'val_macro_f1': 0.9642, 'minutos': 4.5}
+   {'epoca': 14, 'loss_train': 0.5984, 'val_accuracy': 0.9864, 'val_macro_f1': 0.9713, 'minutos': 4.8}
+   {'epoca': 15, 'loss_train': 0.5995, 'val_accuracy': 0.9799, 'val_macro_f1': 0.966, 'minutos': 5.1}
+   {'epoca': 16, 'loss_train': 0.599, 'val_accuracy': 0.9822, 'val_macro_f1': 0.9667, 'minutos': 5.4}
+   {'epoca': 17, 'loss_train': 0.5959, 'val_accuracy': 0.9834, 'val_macro_f1': 0.966, 'minutos': 5.6}
+   {'epoca': 18, 'loss_train': 0.5963, 'val_accuracy': 0.9822, 'val_macro_f1': 0.9596, 'minutos': 6.0}
+   {'epoca': 19, 'loss_train': 0.5948, 'val_accuracy': 0.9816, 'val_macro_f1': 0.9589, 'minutos': 6.3}
+   {'epoca': 20, 'loss_train': 0.5944, 'val_accuracy': 0.9828, 'val_macro_f1': 0.9616, 'minutos': 6.5}
+   {'epoca': 21, 'loss_train': 0.5943, 'val_accuracy': 0.9846, 'val_macro_f1': 0.9631, 'minutos': 6.8}
+   {'epoca': 22, 'loss_train': 0.5945, 'val_accuracy': 0.9876, 'val_macro_f1': 0.9693, 'minutos': 7.1}
+   parada temprana (sin mejora desde la epoca 14)
+   test_limpio: n=1702 accuracy=0.9835 macro-F1=0.9640
+   test_completo: n=1874 accuracy=0.9691 macro-F1=0.9465
+Listo: /mnt/c/Users/diaz/Documents/aves_proyecto/fase1_ecocurator/resultados/entrenamientos/E_filtrada_completa__mobilenet_v3_large__s3/metricas.json | pesos en /home/aves/aves_fase1/modelos/E_filtrada_completa__mobilenet_v3_large__s3.pt
+=== 2026-10-09 14:52:59  A_cruda_completa  mobilenet_v3_large  seed=4
+A_cruda_completa__mobilenet_v3_large__s4 | cuda | train=9593 val=1886 | clases=19 | 30 epocas x 150 pasos (referencia: 9593 imagenes)
+   {'epoca': 1, 'loss_train': 1.9599, 'val_accuracy': 0.8876, 'val_macro_f1': 0.7839, 'minutos': 1.2}
+   {'epoca': 2, 'loss_train': 0.8078, 'val_accuracy': 0.9401, 'val_macro_f1': 0.9008, 'minutos': 1.5}
+   {'epoca': 3, 'loss_train': 0.6985, 'val_accuracy': 0.9602, 'val_macro_f1': 0.9362, 'minutos': 1.7}
+   {'epoca': 4, 'loss_train': 0.6614, 'val_accuracy': 0.9549, 'val_macro_f1': 0.9203, 'minutos': 2.0}
+   {'epoca': 5, 'loss_train': 0.6397, 'val_accuracy': 0.9613, 'val_macro_f1': 0.938, 'minutos': 2.3}
+   {'epoca': 6, 'loss_train': 0.6296, 'val_accuracy': 0.9645, 'val_macro_f1': 0.9416, 'minutos': 2.6}
+   {'epoca': 7, 'loss_train': 0.6232, 'val_accuracy': 0.9661, 'val_macro_f1': 0.9378, 'minutos': 2.9}
+   {'epoca': 8, 'loss_train': 0.6198, 'val_accuracy': 0.9639, 'val_macro_f1': 0.9418, 'minutos': 3.2}
+   {'epoca': 9, 'loss_train': 0.6131, 'val_accuracy': 0.9655, 'val_macro_f1': 0.9403, 'minutos': 3.4}
+   {'epoca': 10, 'loss_train': 0.6111, 'val_accuracy': 0.9661, 'val_macro_f1': 0.9379, 'minutos': 3.7}
+   {'epoca': 11, 'loss_train': 0.6086, 'val_accuracy': 0.9671, 'val_macro_f1': 0.946, 'minutos': 4.0}
+   {'epoca': 12, 'loss_train': 0.6087, 'val_accuracy': 0.965, 'val_macro_f1': 0.9454, 'minutos': 4.3}
+   {'epoca': 13, 'loss_train': 0.6047, 'val_accuracy': 0.973, 'val_macro_f1': 0.9611, 'minutos': 4.6}
+   {'epoca': 14, 'loss_train': 0.6052, 'val_accuracy': 0.9719, 'val_macro_f1': 0.9555, 'minutos': 4.9}
+   {'epoca': 15, 'loss_train': 0.6031, 'val_accuracy': 0.9708, 'val_macro_f1': 0.9569, 'minutos': 5.1}
+   {'epoca': 16, 'loss_train': 0.6011, 'val_accuracy': 0.9687, 'val_macro_f1': 0.9525, 'minutos': 5.4}
+   {'epoca': 17, 'loss_train': 0.6008, 'val_accuracy': 0.9719, 'val_macro_f1': 0.9593, 'minutos': 5.7}
+   {'epoca': 18, 'loss_train': 0.5991, 'val_accuracy': 0.974, 'val_macro_f1': 0.9571, 'minutos': 6.0}
+   {'epoca': 19, 'loss_train': 0.5973, 'val_accuracy': 0.9751, 'val_macro_f1': 0.9616, 'minutos': 6.3}
+   {'epoca': 20, 'loss_train': 0.5955, 'val_accuracy': 0.974, 'val_macro_f1': 0.9556, 'minutos': 6.6}
+   {'epoca': 21, 'loss_train': 0.5966, 'val_accuracy': 0.9745, 'val_macro_f1': 0.9599, 'minutos': 6.8}
+   {'epoca': 22, 'loss_train': 0.5954, 'val_accuracy': 0.9756, 'val_macro_f1': 0.9622, 'minutos': 7.1}
+   {'epoca': 23, 'loss_train': 0.594, 'val_accuracy': 0.9751, 'val_macro_f1': 0.9621, 'minutos': 7.4}
+   {'epoca': 24, 'loss_train': 0.5949, 'val_accuracy': 0.9761, 'val_macro_f1': 0.9603, 'minutos': 7.7}
+   {'epoca': 25, 'loss_train': 0.5937, 'val_accuracy': 0.9756, 'val_macro_f1': 0.9603, 'minutos': 7.9}
+   {'epoca': 26, 'loss_train': 0.5937, 'val_accuracy': 0.9745, 'val_macro_f1': 0.9593, 'minutos': 8.2}
+   {'epoca': 27, 'loss_train': 0.5932, 'val_accuracy': 0.9745, 'val_macro_f1': 0.9585, 'minutos': 8.5}
+   {'epoca': 28, 'loss_train': 0.5936, 'val_accuracy': 0.9745, 'val_macro_f1': 0.9584, 'minutos': 8.8}
+   {'epoca': 29, 'loss_train': 0.5935, 'val_accuracy': 0.9761, 'val_macro_f1': 0.9634, 'minutos': 9.1}
+   {'epoca': 30, 'loss_train': 0.5947, 'val_accuracy': 0.9751, 'val_macro_f1': 0.9593, 'minutos': 9.4}
+   test_limpio: n=1702 accuracy=0.9871 macro-F1=0.9651
+   test_completo: n=1874 accuracy=0.9771 macro-F1=0.9511
+Listo: /mnt/c/Users/diaz/Documents/aves_proyecto/fase1_ecocurator/resultados/entrenamientos/A_cruda_completa__mobilenet_v3_large__s4/metricas.json | pesos en /home/aves/aves_fase1/modelos/A_cruda_completa__mobilenet_v3_large__s4.pt
+=== 2026-10-09 15:02:40  B_recorte  mobilenet_v3_large  seed=4
+B_recorte__mobilenet_v3_large__s4 | cuda | train=9195 val=1799 | clases=19 | 30 epocas x 150 pasos (referencia: 9593 imagenes)
+   {'epoca': 1, 'loss_train': 1.8383, 'val_accuracy': 0.9477, 'val_macro_f1': 0.8823, 'minutos': 1.2}
+   {'epoca': 2, 'loss_train': 0.7266, 'val_accuracy': 0.9717, 'val_macro_f1': 0.9469, 'minutos': 1.4}
+   {'epoca': 3, 'loss_train': 0.6568, 'val_accuracy': 0.9789, 'val_macro_f1': 0.961, 'minutos': 1.7}
+   {'epoca': 4, 'loss_train': 0.6311, 'val_accuracy': 0.9817, 'val_macro_f1': 0.9729, 'minutos': 2.0}
+   {'epoca': 5, 'loss_train': 0.6175, 'val_accuracy': 0.9783, 'val_macro_f1': 0.9627, 'minutos': 2.3}
+   {'epoca': 6, 'loss_train': 0.6107, 'val_accuracy': 0.9789, 'val_macro_f1': 0.9659, 'minutos': 2.6}
+   {'epoca': 7, 'loss_train': 0.6078, 'val_accuracy': 0.9861, 'val_macro_f1': 0.9776, 'minutos': 2.8}
+   {'epoca': 8, 'loss_train': 0.6061, 'val_accuracy': 0.9817, 'val_macro_f1': 0.9678, 'minutos': 3.2}
+   {'epoca': 9, 'loss_train': 0.6021, 'val_accuracy': 0.9839, 'val_macro_f1': 0.9692, 'minutos': 3.4}
+   {'epoca': 10, 'loss_train': 0.5992, 'val_accuracy': 0.985, 'val_macro_f1': 0.9728, 'minutos': 3.7}
+   {'epoca': 11, 'loss_train': 0.5981, 'val_accuracy': 0.9844, 'val_macro_f1': 0.9754, 'minutos': 4.0}
+   {'epoca': 12, 'loss_train': 0.5973, 'val_accuracy': 0.9833, 'val_macro_f1': 0.9751, 'minutos': 4.3}
+   {'epoca': 13, 'loss_train': 0.5983, 'val_accuracy': 0.9783, 'val_macro_f1': 0.959, 'minutos': 4.5}
+   {'epoca': 14, 'loss_train': 0.5983, 'val_accuracy': 0.9839, 'val_macro_f1': 0.9732, 'minutos': 4.8}
+   {'epoca': 15, 'loss_train': 0.5967, 'val_accuracy': 0.9833, 'val_macro_f1': 0.9695, 'minutos': 5.1}
+   parada temprana (sin mejora desde la epoca 7)
+   test_limpio: n=1702 accuracy=0.9847 macro-F1=0.9664
+   test_completo: n=1874 accuracy=0.9610 macro-F1=0.9326
+Listo: /mnt/c/Users/diaz/Documents/aves_proyecto/fase1_ecocurator/resultados/entrenamientos/B_recorte__mobilenet_v3_large__s4/metricas.json | pesos en /home/aves/aves_fase1/modelos/B_recorte__mobilenet_v3_large__s4.pt
+=== 2026-10-09 15:08:05  C_curada  mobilenet_v3_large  seed=4
+C_curada__mobilenet_v3_large__s4 | cuda | train=7327 val=1688 | clases=19 | 30 epocas x 150 pasos (referencia: 9593 imagenes)
+   {'epoca': 1, 'loss_train': 1.8013, 'val_accuracy': 0.9431, 'val_macro_f1': 0.8437, 'minutos': 1.1}
+   {'epoca': 2, 'loss_train': 0.7155, 'val_accuracy': 0.9727, 'val_macro_f1': 0.9454, 'minutos': 1.4}
+   {'epoca': 3, 'loss_train': 0.6511, 'val_accuracy': 0.981, 'val_macro_f1': 0.9648, 'minutos': 1.7}
+   {'epoca': 4, 'loss_train': 0.6233, 'val_accuracy': 0.9816, 'val_macro_f1': 0.9648, 'minutos': 2.0}
+   {'epoca': 5, 'loss_train': 0.6135, 'val_accuracy': 0.9799, 'val_macro_f1': 0.9651, 'minutos': 2.3}
+   {'epoca': 6, 'loss_train': 0.6083, 'val_accuracy': 0.9864, 'val_macro_f1': 0.9772, 'minutos': 2.5}
+   {'epoca': 7, 'loss_train': 0.6055, 'val_accuracy': 0.9846, 'val_macro_f1': 0.9698, 'minutos': 2.8}
+   {'epoca': 8, 'loss_train': 0.603, 'val_accuracy': 0.984, 'val_macro_f1': 0.9751, 'minutos': 3.1}
+   {'epoca': 9, 'loss_train': 0.6002, 'val_accuracy': 0.984, 'val_macro_f1': 0.9731, 'minutos': 3.3}
+   {'epoca': 10, 'loss_train': 0.6009, 'val_accuracy': 0.9822, 'val_macro_f1': 0.9667, 'minutos': 3.7}
+   {'epoca': 11, 'loss_train': 0.5977, 'val_accuracy': 0.9858, 'val_macro_f1': 0.9686, 'minutos': 3.9}
+   {'epoca': 12, 'loss_train': 0.5972, 'val_accuracy': 0.9876, 'val_macro_f1': 0.9764, 'minutos': 4.2}
+   {'epoca': 13, 'loss_train': 0.5954, 'val_accuracy': 0.9858, 'val_macro_f1': 0.977, 'minutos': 4.5}
+   {'epoca': 14, 'loss_train': 0.5948, 'val_accuracy': 0.9852, 'val_macro_f1': 0.9757, 'minutos': 4.8}
+   parada temprana (sin mejora desde la epoca 6)
+   test_limpio: n=1702 accuracy=0.9853 macro-F1=0.9622
+   test_completo: n=1874 accuracy=0.9653 macro-F1=0.9347
+Listo: /mnt/c/Users/diaz/Documents/aves_proyecto/fase1_ecocurator/resultados/entrenamientos/C_curada__mobilenet_v3_large__s4/metricas.json | pesos en /home/aves/aves_fase1/modelos/C_curada__mobilenet_v3_large__s4.pt
+=== 2026-10-09 15:13:11  D_control_aleatorio  mobilenet_v3_large  seed=4
+D_control_aleatorio__mobilenet_v3_large__s4 | cuda | train=7327 val=1688 | clases=19 | 30 epocas x 150 pasos (referencia: 9593 imagenes)
+   {'epoca': 1, 'loss_train': 1.8089, 'val_accuracy': 0.9319, 'val_macro_f1': 0.8238, 'minutos': 1.1}
+   {'epoca': 2, 'loss_train': 0.7223, 'val_accuracy': 0.9692, 'val_macro_f1': 0.9415, 'minutos': 1.4}
+   {'epoca': 3, 'loss_train': 0.6525, 'val_accuracy': 0.9722, 'val_macro_f1': 0.9499, 'minutos': 1.7}
+   {'epoca': 4, 'loss_train': 0.6215, 'val_accuracy': 0.9805, 'val_macro_f1': 0.9687, 'minutos': 2.0}
+   {'epoca': 5, 'loss_train': 0.6132, 'val_accuracy': 0.9775, 'val_macro_f1': 0.9628, 'minutos': 2.3}
+   {'epoca': 6, 'loss_train': 0.6092, 'val_accuracy': 0.9834, 'val_macro_f1': 0.9716, 'minutos': 2.6}
+   {'epoca': 7, 'loss_train': 0.6052, 'val_accuracy': 0.9864, 'val_macro_f1': 0.9762, 'minutos': 2.8}
+   {'epoca': 8, 'loss_train': 0.6038, 'val_accuracy': 0.9799, 'val_macro_f1': 0.9658, 'minutos': 3.1}
+   {'epoca': 9, 'loss_train': 0.6019, 'val_accuracy': 0.9769, 'val_macro_f1': 0.9574, 'minutos': 3.4}
+   {'epoca': 10, 'loss_train': 0.6013, 'val_accuracy': 0.9805, 'val_macro_f1': 0.9643, 'minutos': 3.7}
+   {'epoca': 11, 'loss_train': 0.599, 'val_accuracy': 0.9822, 'val_macro_f1': 0.9686, 'minutos': 4.0}
+   {'epoca': 12, 'loss_train': 0.5974, 'val_accuracy': 0.9816, 'val_macro_f1': 0.9679, 'minutos': 4.3}
+   {'epoca': 13, 'loss_train': 0.5958, 'val_accuracy': 0.9805, 'val_macro_f1': 0.9685, 'minutos': 4.5}
+   {'epoca': 14, 'loss_train': 0.5968, 'val_accuracy': 0.9716, 'val_macro_f1': 0.9515, 'minutos': 4.8}
+   {'epoca': 15, 'loss_train': 0.5947, 'val_accuracy': 0.9799, 'val_macro_f1': 0.966, 'minutos': 5.1}
+   parada temprana (sin mejora desde la epoca 7)
+   test_limpio: n=1702 accuracy=0.9841 macro-F1=0.9642
+   test_completo: n=1874 accuracy=0.9637 macro-F1=0.9337
+Listo: /mnt/c/Users/diaz/Documents/aves_proyecto/fase1_ecocurator/resultados/entrenamientos/D_control_aleatorio__mobilenet_v3_large__s4/metricas.json | pesos en /home/aves/aves_fase1/modelos/D_control_aleatorio__mobilenet_v3_large__s4.pt
+=== 2026-10-09 15:18:38  E_filtrada_completa  mobilenet_v3_large  seed=4
+E_filtrada_completa__mobilenet_v3_large__s4 | cuda | train=7327 val=1688 | clases=19 | 30 epocas x 150 pasos (referencia: 9593 imagenes)
+   {'epoca': 1, 'loss_train': 1.8981, 'val_accuracy': 0.9011, 'val_macro_f1': 0.7611, 'minutos': 1.2}
+   {'epoca': 2, 'loss_train': 0.7638, 'val_accuracy': 0.9674, 'val_macro_f1': 0.9334, 'minutos': 1.4}
+   {'epoca': 3, 'loss_train': 0.6781, 'val_accuracy': 0.9698, 'val_macro_f1': 0.9298, 'minutos': 1.7}
+   {'epoca': 4, 'loss_train': 0.6384, 'val_accuracy': 0.9769, 'val_macro_f1': 0.9447, 'minutos': 2.0}
+   {'epoca': 5, 'loss_train': 0.629, 'val_accuracy': 0.9781, 'val_macro_f1': 0.9535, 'minutos': 2.3}
+   {'epoca': 6, 'loss_train': 0.6201, 'val_accuracy': 0.9822, 'val_macro_f1': 0.9644, 'minutos': 2.5}
+   {'epoca': 7, 'loss_train': 0.6162, 'val_accuracy': 0.9793, 'val_macro_f1': 0.9596, 'minutos': 2.8}
+   {'epoca': 8, 'loss_train': 0.6117, 'val_accuracy': 0.981, 'val_macro_f1': 0.9608, 'minutos': 3.1}
+   {'epoca': 9, 'loss_train': 0.606, 'val_accuracy': 0.9828, 'val_macro_f1': 0.9601, 'minutos': 3.4}
+   {'epoca': 10, 'loss_train': 0.6038, 'val_accuracy': 0.9805, 'val_macro_f1': 0.9566, 'minutos': 3.7}
+   {'epoca': 11, 'loss_train': 0.6035, 'val_accuracy': 0.981, 'val_macro_f1': 0.9575, 'minutos': 4.0}
+   {'epoca': 12, 'loss_train': 0.6047, 'val_accuracy': 0.9775, 'val_macro_f1': 0.9533, 'minutos': 4.2}
+   {'epoca': 13, 'loss_train': 0.605, 'val_accuracy': 0.9763, 'val_macro_f1': 0.9492, 'minutos': 4.5}
+   {'epoca': 14, 'loss_train': 0.5992, 'val_accuracy': 0.9787, 'val_macro_f1': 0.9547, 'minutos': 4.8}
+   parada temprana (sin mejora desde la epoca 6)
+   test_limpio: n=1702 accuracy=0.9788 macro-F1=0.9577
+   test_completo: n=1874 accuracy=0.9642 macro-F1=0.9385
+Listo: /mnt/c/Users/diaz/Documents/aves_proyecto/fase1_ecocurator/resultados/entrenamientos/E_filtrada_completa__mobilenet_v3_large__s4/metricas.json | pesos en /home/aves/aves_fase1/modelos/E_filtrada_completa__mobilenet_v3_large__s4.pt
+=== 2026-10-09 15:23:44  A_cruda_completa  mobilenet_v3_large  seed=5
+A_cruda_completa__mobilenet_v3_large__s5 | cuda | train=9593 val=1886 | clases=19 | 30 epocas x 150 pasos (referencia: 9593 imagenes)
+   {'epoca': 1, 'loss_train': 1.9411, 'val_accuracy': 0.877, 'val_macro_f1': 0.7375, 'minutos': 1.2}
+   {'epoca': 2, 'loss_train': 0.8069, 'val_accuracy': 0.9411, 'val_macro_f1': 0.9159, 'minutos': 1.4}
+   {'epoca': 3, 'loss_train': 0.7034, 'val_accuracy': 0.9517, 'val_macro_f1': 0.9206, 'minutos': 1.7}
+   {'epoca': 4, 'loss_train': 0.6624, 'val_accuracy': 0.9581, 'val_macro_f1': 0.9269, 'minutos': 2.0}
+   {'epoca': 5, 'loss_train': 0.6411, 'val_accuracy': 0.9586, 'val_macro_f1': 0.9343, 'minutos': 2.3}
+   {'epoca': 6, 'loss_train': 0.6267, 'val_accuracy': 0.9671, 'val_macro_f1': 0.954, 'minutos': 2.6}
+   {'epoca': 7, 'loss_train': 0.6215, 'val_accuracy': 0.9592, 'val_macro_f1': 0.9352, 'minutos': 2.8}
+   {'epoca': 8, 'loss_train': 0.6208, 'val_accuracy': 0.9645, 'val_macro_f1': 0.943, 'minutos': 3.1}
+   {'epoca': 9, 'loss_train': 0.6162, 'val_accuracy': 0.9624, 'val_macro_f1': 0.9425, 'minutos': 3.4}
+   {'epoca': 10, 'loss_train': 0.6147, 'val_accuracy': 0.9655, 'val_macro_f1': 0.9452, 'minutos': 3.7}
+   {'epoca': 11, 'loss_train': 0.6073, 'val_accuracy': 0.9671, 'val_macro_f1': 0.9442, 'minutos': 4.0}
+   {'epoca': 12, 'loss_train': 0.6097, 'val_accuracy': 0.9703, 'val_macro_f1': 0.9443, 'minutos': 4.3}
+   {'epoca': 13, 'loss_train': 0.6037, 'val_accuracy': 0.9666, 'val_macro_f1': 0.9407, 'minutos': 4.5}
+   {'epoca': 14, 'loss_train': 0.6014, 'val_accuracy': 0.9724, 'val_macro_f1': 0.9536, 'minutos': 4.8}
+   parada temprana (sin mejora desde la epoca 6)
+   test_limpio: n=1702 accuracy=0.9788 macro-F1=0.9623
+   test_completo: n=1874 accuracy=0.9680 macro-F1=0.9511
+Listo: /mnt/c/Users/diaz/Documents/aves_proyecto/fase1_ecocurator/resultados/entrenamientos/A_cruda_completa__mobilenet_v3_large__s5/metricas.json | pesos en /home/aves/aves_fase1/modelos/A_cruda_completa__mobilenet_v3_large__s5.pt
+=== 2026-10-09 15:28:55  B_recorte  mobilenet_v3_large  seed=5
+B_recorte__mobilenet_v3_large__s5 | cuda | train=9195 val=1799 | clases=19 | 30 epocas x 150 pasos (referencia: 9593 imagenes)
+   {'epoca': 1, 'loss_train': 1.8035, 'val_accuracy': 0.9461, 'val_macro_f1': 0.8767, 'minutos': 1.1}
+   {'epoca': 2, 'loss_train': 0.7246, 'val_accuracy': 0.9744, 'val_macro_f1': 0.9554, 'minutos': 1.5}
+   {'epoca': 3, 'loss_train': 0.6597, 'val_accuracy': 0.9783, 'val_macro_f1': 0.9641, 'minutos': 1.7}
+   {'epoca': 4, 'loss_train': 0.6311, 'val_accuracy': 0.9789, 'val_macro_f1': 0.9609, 'minutos': 2.0}
+   {'epoca': 5, 'loss_train': 0.6169, 'val_accuracy': 0.98, 'val_macro_f1': 0.9629, 'minutos': 2.3}
+   {'epoca': 6, 'loss_train': 0.6105, 'val_accuracy': 0.9811, 'val_macro_f1': 0.9647, 'minutos': 2.6}
+   {'epoca': 7, 'loss_train': 0.6107, 'val_accuracy': 0.9761, 'val_macro_f1': 0.9556, 'minutos': 2.8}
+   {'epoca': 8, 'loss_train': 0.6056, 'val_accuracy': 0.9822, 'val_macro_f1': 0.9667, 'minutos': 3.1}
+   {'epoca': 9, 'loss_train': 0.6021, 'val_accuracy': 0.9817, 'val_macro_f1': 0.9664, 'minutos': 3.4}
+   {'epoca': 10, 'loss_train': 0.6, 'val_accuracy': 0.9789, 'val_macro_f1': 0.9636, 'minutos': 3.7}
+   {'epoca': 11, 'loss_train': 0.5985, 'val_accuracy': 0.9805, 'val_macro_f1': 0.965, 'minutos': 4.0}
+   {'epoca': 12, 'loss_train': 0.6007, 'val_accuracy': 0.9822, 'val_macro_f1': 0.9715, 'minutos': 4.3}
+   {'epoca': 13, 'loss_train': 0.5978, 'val_accuracy': 0.9783, 'val_macro_f1': 0.9653, 'minutos': 4.5}
+   {'epoca': 14, 'loss_train': 0.5984, 'val_accuracy': 0.9805, 'val_macro_f1': 0.964, 'minutos': 4.8}
+   {'epoca': 15, 'loss_train': 0.5957, 'val_accuracy': 0.9822, 'val_macro_f1': 0.9636, 'minutos': 5.1}
+   {'epoca': 16, 'loss_train': 0.5939, 'val_accuracy': 0.9833, 'val_macro_f1': 0.9667, 'minutos': 5.4}
+   {'epoca': 17, 'loss_train': 0.5935, 'val_accuracy': 0.9828, 'val_macro_f1': 0.967, 'minutos': 5.6}
+   {'epoca': 18, 'loss_train': 0.5928, 'val_accuracy': 0.9817, 'val_macro_f1': 0.9641, 'minutos': 5.9}
+   {'epoca': 19, 'loss_train': 0.5937, 'val_accuracy': 0.9844, 'val_macro_f1': 0.9682, 'minutos': 6.2}
+   {'epoca': 20, 'loss_train': 0.5935, 'val_accuracy': 0.985, 'val_macro_f1': 0.9674, 'minutos': 6.4}
+   parada temprana (sin mejora desde la epoca 12)
+   test_limpio: n=1702 accuracy=0.9865 macro-F1=0.9780
+   test_completo: n=1874 accuracy=0.9648 macro-F1=0.9466
+Listo: /mnt/c/Users/diaz/Documents/aves_proyecto/fase1_ecocurator/resultados/entrenamientos/B_recorte__mobilenet_v3_large__s5/metricas.json | pesos en /home/aves/aves_fase1/modelos/B_recorte__mobilenet_v3_large__s5.pt
+=== 2026-10-09 15:35:44  C_curada  mobilenet_v3_large  seed=5
+C_curada__mobilenet_v3_large__s5 | cuda | train=7327 val=1688 | clases=19 | 30 epocas x 150 pasos (referencia: 9593 imagenes)
+   {'epoca': 1, 'loss_train': 1.7765, 'val_accuracy': 0.9514, 'val_macro_f1': 0.8786, 'minutos': 1.2}
+   {'epoca': 2, 'loss_train': 0.7083, 'val_accuracy': 0.9775, 'val_macro_f1': 0.9517, 'minutos': 1.4}
+   {'epoca': 3, 'loss_train': 0.6501, 'val_accuracy': 0.9864, 'val_macro_f1': 0.9729, 'minutos': 1.8}
+   {'epoca': 4, 'loss_train': 0.6203, 'val_accuracy': 0.9816, 'val_macro_f1': 0.9654, 'minutos': 2.1}
+   {'epoca': 5, 'loss_train': 0.6101, 'val_accuracy': 0.9834, 'val_macro_f1': 0.9667, 'minutos': 2.4}
+   {'epoca': 6, 'loss_train': 0.6062, 'val_accuracy': 0.9887, 'val_macro_f1': 0.9793, 'minutos': 2.6}
+   {'epoca': 7, 'loss_train': 0.6049, 'val_accuracy': 0.9816, 'val_macro_f1': 0.9692, 'minutos': 3.0}
+   {'epoca': 8, 'loss_train': 0.6025, 'val_accuracy': 0.9852, 'val_macro_f1': 0.9705, 'minutos': 3.2}
+   {'epoca': 9, 'loss_train': 0.6, 'val_accuracy': 0.9887, 'val_macro_f1': 0.98, 'minutos': 3.5}
+   {'epoca': 10, 'loss_train': 0.5986, 'val_accuracy': 0.987, 'val_macro_f1': 0.9773, 'minutos': 3.8}
+   {'epoca': 11, 'loss_train': 0.6008, 'val_accuracy': 0.9834, 'val_macro_f1': 0.9686, 'minutos': 4.1}
+   {'epoca': 12, 'loss_train': 0.5973, 'val_accuracy': 0.9834, 'val_macro_f1': 0.9707, 'minutos': 4.4}
+   {'epoca': 13, 'loss_train': 0.5957, 'val_accuracy': 0.9846, 'val_macro_f1': 0.9724, 'minutos': 4.6}
+   {'epoca': 14, 'loss_train': 0.5957, 'val_accuracy': 0.9858, 'val_macro_f1': 0.9763, 'minutos': 4.9}
+   {'epoca': 15, 'loss_train': 0.593, 'val_accuracy': 0.9876, 'val_macro_f1': 0.9788, 'minutos': 5.2}
+   {'epoca': 16, 'loss_train': 0.5929, 'val_accuracy': 0.9882, 'val_macro_f1': 0.9808, 'minutos': 5.5}
+   {'epoca': 17, 'loss_train': 0.5934, 'val_accuracy': 0.9882, 'val_macro_f1': 0.9777, 'minutos': 5.8}
+   {'epoca': 18, 'loss_train': 0.592, 'val_accuracy': 0.9876, 'val_macro_f1': 0.9802, 'minutos': 6.1}
+   {'epoca': 19, 'loss_train': 0.592, 'val_accuracy': 0.9882, 'val_macro_f1': 0.9798, 'minutos': 6.3}
+   {'epoca': 20, 'loss_train': 0.591, 'val_accuracy': 0.9887, 'val_macro_f1': 0.981, 'minutos': 6.6}
+   {'epoca': 21, 'loss_train': 0.5912, 'val_accuracy': 0.9887, 'val_macro_f1': 0.9805, 'minutos': 6.9}
+   {'epoca': 22, 'loss_train': 0.591, 'val_accuracy': 0.9887, 'val_macro_f1': 0.9802, 'minutos': 7.1}
+   {'epoca': 23, 'loss_train': 0.5909, 'val_accuracy': 0.9882, 'val_macro_f1': 0.9794, 'minutos': 7.4}
+   {'epoca': 24, 'loss_train': 0.5906, 'val_accuracy': 0.9893, 'val_macro_f1': 0.9809, 'minutos': 7.7}
+   {'epoca': 25, 'loss_train': 0.5903, 'val_accuracy': 0.9893, 'val_macro_f1': 0.9817, 'minutos': 8.0}
+   {'epoca': 26, 'loss_train': 0.5906, 'val_accuracy': 0.9882, 'val_macro_f1': 0.9808, 'minutos': 8.3}
+   {'epoca': 27, 'loss_train': 0.5902, 'val_accuracy': 0.9887, 'val_macro_f1': 0.9812, 'minutos': 8.5}
+   {'epoca': 28, 'loss_train': 0.5903, 'val_accuracy': 0.9882, 'val_macro_f1': 0.9808, 'minutos': 8.8}
+   {'epoca': 29, 'loss_train': 0.5905, 'val_accuracy': 0.9887, 'val_macro_f1': 0.9812, 'minutos': 9.1}
+   {'epoca': 30, 'loss_train': 0.5901, 'val_accuracy': 0.9887, 'val_macro_f1': 0.9812, 'minutos': 9.4}
+   test_limpio: n=1702 accuracy=0.9877 macro-F1=0.9706
+   test_completo: n=1874 accuracy=0.9658 macro-F1=0.9439
+Listo: /mnt/c/Users/diaz/Documents/aves_proyecto/fase1_ecocurator/resultados/entrenamientos/C_curada__mobilenet_v3_large__s5/metricas.json | pesos en /home/aves/aves_fase1/modelos/C_curada__mobilenet_v3_large__s5.pt
+=== 2026-10-09 15:45:28  D_control_aleatorio  mobilenet_v3_large  seed=5
+D_control_aleatorio__mobilenet_v3_large__s5 | cuda | train=7327 val=1688 | clases=19 | 30 epocas x 150 pasos (referencia: 9593 imagenes)
+   {'epoca': 1, 'loss_train': 1.791, 'val_accuracy': 0.9431, 'val_macro_f1': 0.8468, 'minutos': 1.2}
+   {'epoca': 2, 'loss_train': 0.7135, 'val_accuracy': 0.971, 'val_macro_f1': 0.9435, 'minutos': 1.4}
+   {'epoca': 3, 'loss_train': 0.6529, 'val_accuracy': 0.9727, 'val_macro_f1': 0.9584, 'minutos': 1.7}
+   {'epoca': 4, 'loss_train': 0.6245, 'val_accuracy': 0.9757, 'val_macro_f1': 0.954, 'minutos': 2.0}
+   {'epoca': 5, 'loss_train': 0.6118, 'val_accuracy': 0.981, 'val_macro_f1': 0.9657, 'minutos': 2.3}
+   {'epoca': 6, 'loss_train': 0.6068, 'val_accuracy': 0.9799, 'val_macro_f1': 0.9574, 'minutos': 2.5}
+   {'epoca': 7, 'loss_train': 0.6065, 'val_accuracy': 0.9793, 'val_macro_f1': 0.9581, 'minutos': 2.9}
+   {'epoca': 8, 'loss_train': 0.6029, 'val_accuracy': 0.9787, 'val_macro_f1': 0.9624, 'minutos': 3.1}
+   {'epoca': 9, 'loss_train': 0.6018, 'val_accuracy': 0.9745, 'val_macro_f1': 0.9569, 'minutos': 3.4}
+   {'epoca': 10, 'loss_train': 0.6004, 'val_accuracy': 0.9799, 'val_macro_f1': 0.964, 'minutos': 3.7}
+   {'epoca': 11, 'loss_train': 0.5992, 'val_accuracy': 0.9763, 'val_macro_f1': 0.9562, 'minutos': 4.0}
+   {'epoca': 12, 'loss_train': 0.5979, 'val_accuracy': 0.9816, 'val_macro_f1': 0.9654, 'minutos': 4.2}
+   {'epoca': 13, 'loss_train': 0.5965, 'val_accuracy': 0.9834, 'val_macro_f1': 0.9658, 'minutos': 4.6}
+   {'epoca': 14, 'loss_train': 0.5946, 'val_accuracy': 0.9834, 'val_macro_f1': 0.9674, 'minutos': 4.8}
+   {'epoca': 15, 'loss_train': 0.5947, 'val_accuracy': 0.9822, 'val_macro_f1': 0.9656, 'minutos': 5.1}
+   {'epoca': 16, 'loss_train': 0.5928, 'val_accuracy': 0.9781, 'val_macro_f1': 0.961, 'minutos': 5.4}
+   {'epoca': 17, 'loss_train': 0.5932, 'val_accuracy': 0.981, 'val_macro_f1': 0.9652, 'minutos': 5.7}
+   {'epoca': 18, 'loss_train': 0.5924, 'val_accuracy': 0.9828, 'val_macro_f1': 0.968, 'minutos': 5.9}
+   {'epoca': 19, 'loss_train': 0.5917, 'val_accuracy': 0.9805, 'val_macro_f1': 0.9639, 'minutos': 6.2}
+   {'epoca': 20, 'loss_train': 0.5916, 'val_accuracy': 0.984, 'val_macro_f1': 0.9701, 'minutos': 6.5}
+   {'epoca': 21, 'loss_train': 0.5912, 'val_accuracy': 0.9834, 'val_macro_f1': 0.9698, 'minutos': 6.8}
+   {'epoca': 22, 'loss_train': 0.5909, 'val_accuracy': 0.984, 'val_macro_f1': 0.9704, 'minutos': 7.1}
+   {'epoca': 23, 'loss_train': 0.5908, 'val_accuracy': 0.9852, 'val_macro_f1': 0.9717, 'minutos': 7.4}
+   {'epoca': 24, 'loss_train': 0.591, 'val_accuracy': 0.9852, 'val_macro_f1': 0.9718, 'minutos': 7.6}
+   {'epoca': 25, 'loss_train': 0.5908, 'val_accuracy': 0.9858, 'val_macro_f1': 0.973, 'minutos': 7.9}
+   {'epoca': 26, 'loss_train': 0.5906, 'val_accuracy': 0.9864, 'val_macro_f1': 0.9746, 'minutos': 8.2}
+   {'epoca': 27, 'loss_train': 0.5906, 'val_accuracy': 0.9858, 'val_macro_f1': 0.9724, 'minutos': 8.5}
+   {'epoca': 28, 'loss_train': 0.5903, 'val_accuracy': 0.9846, 'val_macro_f1': 0.9705, 'minutos': 8.7}
+   {'epoca': 29, 'loss_train': 0.5901, 'val_accuracy': 0.9852, 'val_macro_f1': 0.9718, 'minutos': 9.0}
+   {'epoca': 30, 'loss_train': 0.5908, 'val_accuracy': 0.9852, 'val_macro_f1': 0.9718, 'minutos': 9.3}
+   test_limpio: n=1702 accuracy=0.9894 macro-F1=0.9774
+   test_completo: n=1874 accuracy=0.9691 macro-F1=0.9484
+Listo: /mnt/c/Users/diaz/Documents/aves_proyecto/fase1_ecocurator/resultados/entrenamientos/D_control_aleatorio__mobilenet_v3_large__s5/metricas.json | pesos en /home/aves/aves_fase1/modelos/D_control_aleatorio__mobilenet_v3_large__s5.pt
+=== 2026-10-09 15:55:04  E_filtrada_completa  mobilenet_v3_large  seed=5
+E_filtrada_completa__mobilenet_v3_large__s5 | cuda | train=7327 val=1688 | clases=19 | 30 epocas x 150 pasos (referencia: 9593 imagenes)
+   {'epoca': 1, 'loss_train': 1.8796, 'val_accuracy': 0.92, 'val_macro_f1': 0.7668, 'minutos': 1.2}
+   {'epoca': 2, 'loss_train': 0.767, 'val_accuracy': 0.9585, 'val_macro_f1': 0.9147, 'minutos': 1.4}
+   {'epoca': 3, 'loss_train': 0.6805, 'val_accuracy': 0.9763, 'val_macro_f1': 0.95, 'minutos': 1.7}
+   {'epoca': 4, 'loss_train': 0.6404, 'val_accuracy': 0.9751, 'val_macro_f1': 0.9501, 'minutos': 2.0}
+   {'epoca': 5, 'loss_train': 0.6305, 'val_accuracy': 0.9775, 'val_macro_f1': 0.9452, 'minutos': 2.2}
+   {'epoca': 6, 'loss_train': 0.616, 'val_accuracy': 0.9781, 'val_macro_f1': 0.9583, 'minutos': 2.5}
+   {'epoca': 7, 'loss_train': 0.6145, 'val_accuracy': 0.9781, 'val_macro_f1': 0.9533, 'minutos': 2.8}
+   {'epoca': 8, 'loss_train': 0.6104, 'val_accuracy': 0.9787, 'val_macro_f1': 0.9617, 'minutos': 3.1}
+   {'epoca': 9, 'loss_train': 0.6101, 'val_accuracy': 0.9822, 'val_macro_f1': 0.9686, 'minutos': 3.4}
+   {'epoca': 10, 'loss_train': 0.6042, 'val_accuracy': 0.9816, 'val_macro_f1': 0.964, 'minutos': 3.7}
+   {'epoca': 11, 'loss_train': 0.6062, 'val_accuracy': 0.9816, 'val_macro_f1': 0.9684, 'minutos': 4.0}
+   {'epoca': 12, 'loss_train': 0.6015, 'val_accuracy': 0.984, 'val_macro_f1': 0.9757, 'minutos': 4.3}
+   {'epoca': 13, 'loss_train': 0.5995, 'val_accuracy': 0.9822, 'val_macro_f1': 0.9667, 'minutos': 4.5}
+   {'epoca': 14, 'loss_train': 0.5982, 'val_accuracy': 0.984, 'val_macro_f1': 0.9744, 'minutos': 4.8}
+   {'epoca': 15, 'loss_train': 0.5991, 'val_accuracy': 0.984, 'val_macro_f1': 0.9736, 'minutos': 5.1}
+   {'epoca': 16, 'loss_train': 0.5974, 'val_accuracy': 0.987, 'val_macro_f1': 0.9766, 'minutos': 5.4}
+   {'epoca': 17, 'loss_train': 0.5971, 'val_accuracy': 0.9858, 'val_macro_f1': 0.9761, 'minutos': 5.7}
+   {'epoca': 18, 'loss_train': 0.5961, 'val_accuracy': 0.987, 'val_macro_f1': 0.9721, 'minutos': 6.0}
+   {'epoca': 19, 'loss_train': 0.5946, 'val_accuracy': 0.9858, 'val_macro_f1': 0.9742, 'minutos': 6.2}
+   {'epoca': 20, 'loss_train': 0.5945, 'val_accuracy': 0.9852, 'val_macro_f1': 0.9713, 'minutos': 6.5}
+   {'epoca': 21, 'loss_train': 0.5937, 'val_accuracy': 0.987, 'val_macro_f1': 0.9763, 'minutos': 6.8}
+   {'epoca': 22, 'loss_train': 0.5941, 'val_accuracy': 0.987, 'val_macro_f1': 0.9751, 'minutos': 7.1}
+   {'epoca': 23, 'loss_train': 0.5934, 'val_accuracy': 0.987, 'val_macro_f1': 0.9739, 'minutos': 7.3}
+   {'epoca': 24, 'loss_train': 0.5937, 'val_accuracy': 0.9893, 'val_macro_f1': 0.9781, 'minutos': 7.6}
+   {'epoca': 25, 'loss_train': 0.593, 'val_accuracy': 0.9887, 'val_macro_f1': 0.9796, 'minutos': 7.9}
+   {'epoca': 26, 'loss_train': 0.5925, 'val_accuracy': 0.9887, 'val_macro_f1': 0.9793, 'minutos': 8.2}
+   {'epoca': 27, 'loss_train': 0.5919, 'val_accuracy': 0.9876, 'val_macro_f1': 0.9772, 'minutos': 8.5}
+   {'epoca': 28, 'loss_train': 0.5923, 'val_accuracy': 0.9893, 'val_macro_f1': 0.9797, 'minutos': 8.8}
+   {'epoca': 29, 'loss_train': 0.5917, 'val_accuracy': 0.9887, 'val_macro_f1': 0.9788, 'minutos': 9.0}
+   {'epoca': 30, 'loss_train': 0.5919, 'val_accuracy': 0.9893, 'val_macro_f1': 0.9797, 'minutos': 9.4}
+   test_limpio: n=1702 accuracy=0.9812 macro-F1=0.9561
+   test_completo: n=1874 accuracy=0.9696 macro-F1=0.9436
+Listo: /mnt/c/Users/diaz/Documents/aves_proyecto/fase1_ecocurator/resultados/entrenamientos/E_filtrada_completa__mobilenet_v3_large__s5/metricas.json | pesos en /home/aves/aves_fase1/modelos/E_filtrada_completa__mobilenet_v3_large__s5.pt
+=== 2026-10-09 16:04:46  A_cruda_completa  mobilenet_v3_large  seed=6
+A_cruda_completa__mobilenet_v3_large__s6 | cuda | train=9593 val=1886 | clases=19 | 30 epocas x 150 pasos (referencia: 9593 imagenes)
+   {'epoca': 1, 'loss_train': 1.9453, 'val_accuracy': 0.8982, 'val_macro_f1': 0.8356, 'minutos': 1.2}
+   {'epoca': 2, 'loss_train': 0.8078, 'val_accuracy': 0.9422, 'val_macro_f1': 0.8877, 'minutos': 1.5}
+   {'epoca': 3, 'loss_train': 0.6999, 'val_accuracy': 0.9496, 'val_macro_f1': 0.9183, 'minutos': 1.8}
+   {'epoca': 4, 'loss_train': 0.6568, 'val_accuracy': 0.965, 'val_macro_f1': 0.9359, 'minutos': 2.1}
+   {'epoca': 5, 'loss_train': 0.6455, 'val_accuracy': 0.9629, 'val_macro_f1': 0.9336, 'minutos': 2.4}
+   {'epoca': 6, 'loss_train': 0.6338, 'val_accuracy': 0.9687, 'val_macro_f1': 0.9485, 'minutos': 2.7}
+   {'epoca': 7, 'loss_train': 0.62, 'val_accuracy': 0.965, 'val_macro_f1': 0.9383, 'minutos': 3.0}
+   {'epoca': 8, 'loss_train': 0.6164, 'val_accuracy': 0.9661, 'val_macro_f1': 0.9418, 'minutos': 3.3}
+   {'epoca': 9, 'loss_train': 0.6124, 'val_accuracy': 0.9682, 'val_macro_f1': 0.9449, 'minutos': 3.5}
+   {'epoca': 10, 'loss_train': 0.6096, 'val_accuracy': 0.974, 'val_macro_f1': 0.9547, 'minutos': 3.9}
+   {'epoca': 11, 'loss_train': 0.6099, 'val_accuracy': 0.9666, 'val_macro_f1': 0.9418, 'minutos': 4.1}
+   {'epoca': 12, 'loss_train': 0.6067, 'val_accuracy': 0.9666, 'val_macro_f1': 0.9414, 'minutos': 4.4}
+   {'epoca': 13, 'loss_train': 0.6037, 'val_accuracy': 0.9687, 'val_macro_f1': 0.948, 'minutos': 4.7}
+   {'epoca': 14, 'loss_train': 0.6036, 'val_accuracy': 0.9677, 'val_macro_f1': 0.9402, 'minutos': 5.0}
+   {'epoca': 15, 'loss_train': 0.6028, 'val_accuracy': 0.9671, 'val_macro_f1': 0.9476, 'minutos': 5.3}
+   {'epoca': 16, 'loss_train': 0.6013, 'val_accuracy': 0.9714, 'val_macro_f1': 0.9447, 'minutos': 5.6}
+   {'epoca': 17, 'loss_train': 0.5994, 'val_accuracy': 0.9698, 'val_macro_f1': 0.9459, 'minutos': 5.9}
+   {'epoca': 18, 'loss_train': 0.5992, 'val_accuracy': 0.9719, 'val_macro_f1': 0.9515, 'minutos': 6.2}
+   parada temprana (sin mejora desde la epoca 10)
+   test_limpio: n=1702 accuracy=0.9824 macro-F1=0.9588
+   test_completo: n=1874 accuracy=0.9712 macro-F1=0.9450
+Listo: /mnt/c/Users/diaz/Documents/aves_proyecto/fase1_ecocurator/resultados/entrenamientos/A_cruda_completa__mobilenet_v3_large__s6/metricas.json | pesos en /home/aves/aves_fase1/modelos/A_cruda_completa__mobilenet_v3_large__s6.pt
+=== 2026-10-09 16:11:17  B_recorte  mobilenet_v3_large  seed=6
+B_recorte__mobilenet_v3_large__s6 | cuda | train=9195 val=1799 | clases=19 | 30 epocas x 150 pasos (referencia: 9593 imagenes)
+   {'epoca': 1, 'loss_train': 1.8257, 'val_accuracy': 0.9261, 'val_macro_f1': 0.8446, 'minutos': 1.2}
+   {'epoca': 2, 'loss_train': 0.7255, 'val_accuracy': 0.9733, 'val_macro_f1': 0.9415, 'minutos': 1.5}
+   {'epoca': 3, 'loss_train': 0.6582, 'val_accuracy': 0.975, 'val_macro_f1': 0.9494, 'minutos': 1.7}
+   {'epoca': 4, 'loss_train': 0.6276, 'val_accuracy': 0.9783, 'val_macro_f1': 0.9636, 'minutos': 2.1}
+   {'epoca': 5, 'loss_train': 0.6199, 'val_accuracy': 0.9794, 'val_macro_f1': 0.9586, 'minutos': 2.3}
+   {'epoca': 6, 'loss_train': 0.611, 'val_accuracy': 0.9789, 'val_macro_f1': 0.9642, 'minutos': 2.6}
+   {'epoca': 7, 'loss_train': 0.6055, 'val_accuracy': 0.98, 'val_macro_f1': 0.9657, 'minutos': 2.9}
+   {'epoca': 8, 'loss_train': 0.6063, 'val_accuracy': 0.9811, 'val_macro_f1': 0.9613, 'minutos': 3.2}
+   {'epoca': 9, 'loss_train': 0.6017, 'val_accuracy': 0.9789, 'val_macro_f1': 0.9595, 'minutos': 3.4}
+   {'epoca': 10, 'loss_train': 0.6018, 'val_accuracy': 0.98, 'val_macro_f1': 0.9656, 'minutos': 3.7}
+   {'epoca': 11, 'loss_train': 0.6016, 'val_accuracy': 0.9783, 'val_macro_f1': 0.9603, 'minutos': 4.0}
+   {'epoca': 12, 'loss_train': 0.6008, 'val_accuracy': 0.9778, 'val_macro_f1': 0.9603, 'minutos': 4.3}
+   {'epoca': 13, 'loss_train': 0.5978, 'val_accuracy': 0.98, 'val_macro_f1': 0.965, 'minutos': 4.5}
+   {'epoca': 14, 'loss_train': 0.5961, 'val_accuracy': 0.9833, 'val_macro_f1': 0.9686, 'minutos': 4.8}
+   {'epoca': 15, 'loss_train': 0.5959, 'val_accuracy': 0.9839, 'val_macro_f1': 0.9673, 'minutos': 5.1}
+   {'epoca': 16, 'loss_train': 0.5948, 'val_accuracy': 0.9828, 'val_macro_f1': 0.9678, 'minutos': 5.3}
+   {'epoca': 17, 'loss_train': 0.5941, 'val_accuracy': 0.9805, 'val_macro_f1': 0.9543, 'minutos': 5.7}
+   {'epoca': 18, 'loss_train': 0.5929, 'val_accuracy': 0.9833, 'val_macro_f1': 0.971, 'minutos': 5.9}
+   {'epoca': 19, 'loss_train': 0.5935, 'val_accuracy': 0.9817, 'val_macro_f1': 0.9703, 'minutos': 6.2}
+   {'epoca': 20, 'loss_train': 0.5925, 'val_accuracy': 0.9822, 'val_macro_f1': 0.9676, 'minutos': 6.5}
+   {'epoca': 21, 'loss_train': 0.5928, 'val_accuracy': 0.9844, 'val_macro_f1': 0.9713, 'minutos': 6.8}
+   {'epoca': 22, 'loss_train': 0.5918, 'val_accuracy': 0.9833, 'val_macro_f1': 0.9715, 'minutos': 7.0}
+   {'epoca': 23, 'loss_train': 0.5918, 'val_accuracy': 0.9839, 'val_macro_f1': 0.9717, 'minutos': 7.3}
+   {'epoca': 24, 'loss_train': 0.5909, 'val_accuracy': 0.9844, 'val_macro_f1': 0.9724, 'minutos': 7.6}
+   {'epoca': 25, 'loss_train': 0.5909, 'val_accuracy': 0.985, 'val_macro_f1': 0.9747, 'minutos': 7.9}
+   {'epoca': 26, 'loss_train': 0.5908, 'val_accuracy': 0.985, 'val_macro_f1': 0.9744, 'minutos': 8.2}
+   {'epoca': 27, 'loss_train': 0.5909, 'val_accuracy': 0.9844, 'val_macro_f1': 0.9731, 'minutos': 8.5}
+   {'epoca': 28, 'loss_train': 0.5909, 'val_accuracy': 0.9833, 'val_macro_f1': 0.9716, 'minutos': 8.7}
+   {'epoca': 29, 'loss_train': 0.5905, 'val_accuracy': 0.985, 'val_macro_f1': 0.9744, 'minutos': 9.0}
+   {'epoca': 30, 'loss_train': 0.5908, 'val_accuracy': 0.9844, 'val_macro_f1': 0.9731, 'minutos': 9.3}
+   test_limpio: n=1702 accuracy=0.9894 macro-F1=0.9685
+   test_completo: n=1874 accuracy=0.9691 macro-F1=0.9419
+Listo: /mnt/c/Users/diaz/Documents/aves_proyecto/fase1_ecocurator/resultados/entrenamientos/B_recorte__mobilenet_v3_large__s6/metricas.json | pesos en /home/aves/aves_fase1/modelos/B_recorte__mobilenet_v3_large__s6.pt
+=== 2026-10-09 16:20:55  C_curada  mobilenet_v3_large  seed=6
+C_curada__mobilenet_v3_large__s6 | cuda | train=7327 val=1688 | clases=19 | 30 epocas x 150 pasos (referencia: 9593 imagenes)
+   {'epoca': 1, 'loss_train': 1.793, 'val_accuracy': 0.9396, 'val_macro_f1': 0.811, 'minutos': 1.2}
+   {'epoca': 2, 'loss_train': 0.7138, 'val_accuracy': 0.9769, 'val_macro_f1': 0.9397, 'minutos': 1.4}
+   {'epoca': 3, 'loss_train': 0.6458, 'val_accuracy': 0.981, 'val_macro_f1': 0.9639, 'minutos': 1.7}
+   {'epoca': 4, 'loss_train': 0.6248, 'val_accuracy': 0.9822, 'val_macro_f1': 0.9607, 'minutos': 2.0}
+   {'epoca': 5, 'loss_train': 0.6101, 'val_accuracy': 0.9858, 'val_macro_f1': 0.9735, 'minutos': 2.3}
+   {'epoca': 6, 'loss_train': 0.6085, 'val_accuracy': 0.9805, 'val_macro_f1': 0.9618, 'minutos': 2.5}
+   {'epoca': 7, 'loss_train': 0.6056, 'val_accuracy': 0.9846, 'val_macro_f1': 0.9762, 'minutos': 2.9}
+   {'epoca': 8, 'loss_train': 0.6035, 'val_accuracy': 0.9822, 'val_macro_f1': 0.9713, 'minutos': 3.1}
+   {'epoca': 9, 'loss_train': 0.5994, 'val_accuracy': 0.9846, 'val_macro_f1': 0.9652, 'minutos': 3.4}
+   {'epoca': 10, 'loss_train': 0.5981, 'val_accuracy': 0.9852, 'val_macro_f1': 0.978, 'minutos': 3.7}
+   {'epoca': 11, 'loss_train': 0.5981, 'val_accuracy': 0.9805, 'val_macro_f1': 0.9677, 'minutos': 3.9}
+   {'epoca': 12, 'loss_train': 0.5992, 'val_accuracy': 0.9816, 'val_macro_f1': 0.9646, 'minutos': 4.2}
+   {'epoca': 13, 'loss_train': 0.5974, 'val_accuracy': 0.9822, 'val_macro_f1': 0.9749, 'minutos': 4.5}
+   {'epoca': 14, 'loss_train': 0.5976, 'val_accuracy': 0.9822, 'val_macro_f1': 0.9648, 'minutos': 4.8}
+   {'epoca': 15, 'loss_train': 0.5958, 'val_accuracy': 0.9876, 'val_macro_f1': 0.9715, 'minutos': 5.1}
+   {'epoca': 16, 'loss_train': 0.5943, 'val_accuracy': 0.987, 'val_macro_f1': 0.9767, 'minutos': 5.4}
+   {'epoca': 17, 'loss_train': 0.5932, 'val_accuracy': 0.9864, 'val_macro_f1': 0.9752, 'minutos': 5.6}
+   {'epoca': 18, 'loss_train': 0.5918, 'val_accuracy': 0.9858, 'val_macro_f1': 0.9757, 'minutos': 5.9}
+   parada temprana (sin mejora desde la epoca 10)
+   test_limpio: n=1702 accuracy=0.9877 macro-F1=0.9731
+   test_completo: n=1874 accuracy=0.9658 macro-F1=0.9479
+Listo: /mnt/c/Users/diaz/Documents/aves_proyecto/fase1_ecocurator/resultados/entrenamientos/C_curada__mobilenet_v3_large__s6/metricas.json | pesos en /home/aves/aves_fase1/modelos/C_curada__mobilenet_v3_large__s6.pt
+=== 2026-10-09 16:27:08  D_control_aleatorio  mobilenet_v3_large  seed=6
+D_control_aleatorio__mobilenet_v3_large__s6 | cuda | train=7327 val=1688 | clases=19 | 30 epocas x 150 pasos (referencia: 9593 imagenes)
+   {'epoca': 1, 'loss_train': 1.7957, 'val_accuracy': 0.9307, 'val_macro_f1': 0.8294, 'minutos': 1.2}
+   {'epoca': 2, 'loss_train': 0.7175, 'val_accuracy': 0.9733, 'val_macro_f1': 0.9423, 'minutos': 1.5}
+   {'epoca': 3, 'loss_train': 0.65, 'val_accuracy': 0.9757, 'val_macro_f1': 0.9538, 'minutos': 1.7}
+   {'epoca': 4, 'loss_train': 0.6239, 'val_accuracy': 0.9739, 'val_macro_f1': 0.9537, 'minutos': 2.0}
+   {'epoca': 5, 'loss_train': 0.612, 'val_accuracy': 0.9787, 'val_macro_f1': 0.9632, 'minutos': 2.3}
+   {'epoca': 6, 'loss_train': 0.609, 'val_accuracy': 0.9775, 'val_macro_f1': 0.9614, 'minutos': 2.6}
+   {'epoca': 7, 'loss_train': 0.6095, 'val_accuracy': 0.9769, 'val_macro_f1': 0.9629, 'minutos': 2.8}
+   {'epoca': 8, 'loss_train': 0.6051, 'val_accuracy': 0.9787, 'val_macro_f1': 0.9671, 'minutos': 3.2}
+   {'epoca': 9, 'loss_train': 0.5991, 'val_accuracy': 0.9805, 'val_macro_f1': 0.967, 'minutos': 3.4}
+   {'epoca': 10, 'loss_train': 0.5991, 'val_accuracy': 0.9805, 'val_macro_f1': 0.9704, 'minutos': 3.7}
+   {'epoca': 11, 'loss_train': 0.5971, 'val_accuracy': 0.981, 'val_macro_f1': 0.9675, 'minutos': 4.0}
+   {'epoca': 12, 'loss_train': 0.5959, 'val_accuracy': 0.9816, 'val_macro_f1': 0.9703, 'minutos': 4.3}
+   {'epoca': 13, 'loss_train': 0.5954, 'val_accuracy': 0.9822, 'val_macro_f1': 0.9681, 'minutos': 4.5}
+   {'epoca': 14, 'loss_train': 0.5959, 'val_accuracy': 0.9799, 'val_macro_f1': 0.9693, 'minutos': 4.9}
+   {'epoca': 15, 'loss_train': 0.5947, 'val_accuracy': 0.9751, 'val_macro_f1': 0.9592, 'minutos': 5.1}
+   {'epoca': 16, 'loss_train': 0.5936, 'val_accuracy': 0.981, 'val_macro_f1': 0.9703, 'minutos': 5.4}
+   {'epoca': 17, 'loss_train': 0.593, 'val_accuracy': 0.984, 'val_macro_f1': 0.9735, 'minutos': 5.7}
+   {'epoca': 18, 'loss_train': 0.5929, 'val_accuracy': 0.9805, 'val_macro_f1': 0.9662, 'minutos': 6.0}
+   {'epoca': 19, 'loss_train': 0.5931, 'val_accuracy': 0.9816, 'val_macro_f1': 0.9655, 'minutos': 6.2}
+   {'epoca': 20, 'loss_train': 0.5918, 'val_accuracy': 0.9793, 'val_macro_f1': 0.9616, 'minutos': 6.5}
+   {'epoca': 21, 'loss_train': 0.5914, 'val_accuracy': 0.9799, 'val_macro_f1': 0.9631, 'minutos': 6.8}
+   {'epoca': 22, 'loss_train': 0.5907, 'val_accuracy': 0.9805, 'val_macro_f1': 0.9636, 'minutos': 7.0}
+   {'epoca': 23, 'loss_train': 0.5907, 'val_accuracy': 0.9822, 'val_macro_f1': 0.9675, 'minutos': 7.4}
+   {'epoca': 24, 'loss_train': 0.591, 'val_accuracy': 0.9828, 'val_macro_f1': 0.969, 'minutos': 7.6}
+   {'epoca': 25, 'loss_train': 0.5913, 'val_accuracy': 0.9822, 'val_macro_f1': 0.9677, 'minutos': 7.9}
+   parada temprana (sin mejora desde la epoca 17)
+   test_limpio: n=1702 accuracy=0.9900 macro-F1=0.9745
+   test_completo: n=1874 accuracy=0.9685 macro-F1=0.9420
+Listo: /mnt/c/Users/diaz/Documents/aves_proyecto/fase1_ecocurator/resultados/entrenamientos/D_control_aleatorio__mobilenet_v3_large__s6/metricas.json | pesos en /home/aves/aves_fase1/modelos/D_control_aleatorio__mobilenet_v3_large__s6.pt
+=== 2026-10-09 16:35:21  E_filtrada_completa  mobilenet_v3_large  seed=6
+E_filtrada_completa__mobilenet_v3_large__s6 | cuda | train=7327 val=1688 | clases=19 | 30 epocas x 150 pasos (referencia: 9593 imagenes)
+   {'epoca': 1, 'loss_train': 1.8784, 'val_accuracy': 0.9171, 'val_macro_f1': 0.7772, 'minutos': 1.2}
+   {'epoca': 2, 'loss_train': 0.7601, 'val_accuracy': 0.9621, 'val_macro_f1': 0.8967, 'minutos': 1.5}
+   {'epoca': 3, 'loss_train': 0.6775, 'val_accuracy': 0.9727, 'val_macro_f1': 0.9366, 'minutos': 1.7}
+   {'epoca': 4, 'loss_train': 0.6391, 'val_accuracy': 0.9722, 'val_macro_f1': 0.9384, 'minutos': 2.0}
+   {'epoca': 5, 'loss_train': 0.6261, 'val_accuracy': 0.9834, 'val_macro_f1': 0.9642, 'minutos': 2.3}
+   {'epoca': 6, 'loss_train': 0.6213, 'val_accuracy': 0.9769, 'val_macro_f1': 0.941, 'minutos': 2.6}
+   {'epoca': 7, 'loss_train': 0.6173, 'val_accuracy': 0.9745, 'val_macro_f1': 0.9376, 'minutos': 2.8}
+   {'epoca': 8, 'loss_train': 0.612, 'val_accuracy': 0.9781, 'val_macro_f1': 0.9553, 'minutos': 3.2}
+   {'epoca': 9, 'loss_train': 0.6069, 'val_accuracy': 0.9805, 'val_macro_f1': 0.9553, 'minutos': 3.4}
+   {'epoca': 10, 'loss_train': 0.6078, 'val_accuracy': 0.9757, 'val_macro_f1': 0.9437, 'minutos': 3.7}
+   {'epoca': 11, 'loss_train': 0.6075, 'val_accuracy': 0.9775, 'val_macro_f1': 0.9497, 'minutos': 4.0}
+   {'epoca': 12, 'loss_train': 0.6023, 'val_accuracy': 0.9816, 'val_macro_f1': 0.9586, 'minutos': 4.3}
+   {'epoca': 13, 'loss_train': 0.603, 'val_accuracy': 0.984, 'val_macro_f1': 0.964, 'minutos': 4.5}
+   parada temprana (sin mejora desde la epoca 5)
+   test_limpio: n=1702 accuracy=0.9741 macro-F1=0.9527
+   test_completo: n=1874 accuracy=0.9632 macro-F1=0.9389
+Listo: /mnt/c/Users/diaz/Documents/aves_proyecto/fase1_ecocurator/resultados/entrenamientos/E_filtrada_completa__mobilenet_v3_large__s6/metricas.json | pesos en /home/aves/aves_fase1/modelos/E_filtrada_completa__mobilenet_v3_large__s6.pt
+=== 2026-10-09 16:40:14  A_cruda_completa  mobilenet_v3_large  seed=7
+A_cruda_completa__mobilenet_v3_large__s7 | cuda | train=9593 val=1886 | clases=19 | 30 epocas x 150 pasos (referencia: 9593 imagenes)
+   {'epoca': 1, 'loss_train': 1.9311, 'val_accuracy': 0.8918, 'val_macro_f1': 0.7948, 'minutos': 1.2}
+   {'epoca': 2, 'loss_train': 0.808, 'val_accuracy': 0.9401, 'val_macro_f1': 0.8992, 'minutos': 1.4}
+   {'epoca': 3, 'loss_train': 0.7078, 'val_accuracy': 0.965, 'val_macro_f1': 0.9476, 'minutos': 1.7}
+   {'epoca': 4, 'loss_train': 0.6599, 'val_accuracy': 0.9634, 'val_macro_f1': 0.9426, 'minutos': 2.0}
+   {'epoca': 5, 'loss_train': 0.6443, 'val_accuracy': 0.9608, 'val_macro_f1': 0.9373, 'minutos': 2.3}
+   {'epoca': 6, 'loss_train': 0.6347, 'val_accuracy': 0.9639, 'val_macro_f1': 0.9394, 'minutos': 2.6}
+   {'epoca': 7, 'loss_train': 0.6267, 'val_accuracy': 0.9655, 'val_macro_f1': 0.9431, 'minutos': 2.9}
+   {'epoca': 8, 'loss_train': 0.6175, 'val_accuracy': 0.9703, 'val_macro_f1': 0.9509, 'minutos': 3.1}
+   {'epoca': 9, 'loss_train': 0.6144, 'val_accuracy': 0.9677, 'val_macro_f1': 0.9365, 'minutos': 3.4}
+   {'epoca': 10, 'loss_train': 0.6128, 'val_accuracy': 0.965, 'val_macro_f1': 0.9446, 'minutos': 3.7}
+   {'epoca': 11, 'loss_train': 0.6114, 'val_accuracy': 0.9666, 'val_macro_f1': 0.9358, 'minutos': 3.9}
+   {'epoca': 12, 'loss_train': 0.6055, 'val_accuracy': 0.9687, 'val_macro_f1': 0.941, 'minutos': 4.3}
+   {'epoca': 13, 'loss_train': 0.6038, 'val_accuracy': 0.9714, 'val_macro_f1': 0.9448, 'minutos': 4.5}
+   {'epoca': 14, 'loss_train': 0.6044, 'val_accuracy': 0.9639, 'val_macro_f1': 0.9304, 'minutos': 4.8}
+   {'epoca': 15, 'loss_train': 0.6019, 'val_accuracy': 0.9661, 'val_macro_f1': 0.9375, 'minutos': 5.1}
+   {'epoca': 16, 'loss_train': 0.6045, 'val_accuracy': 0.974, 'val_macro_f1': 0.9547, 'minutos': 5.4}
+   {'epoca': 17, 'loss_train': 0.599, 'val_accuracy': 0.9677, 'val_macro_f1': 0.9362, 'minutos': 5.7}
+   {'epoca': 18, 'loss_train': 0.5994, 'val_accuracy': 0.9708, 'val_macro_f1': 0.9479, 'minutos': 6.0}
+   {'epoca': 19, 'loss_train': 0.5976, 'val_accuracy': 0.9708, 'val_macro_f1': 0.951, 'minutos': 6.2}
+   {'epoca': 20, 'loss_train': 0.5959, 'val_accuracy': 0.973, 'val_macro_f1': 0.95, 'minutos': 6.5}
+   {'epoca': 21, 'loss_train': 0.5959, 'val_accuracy': 0.9724, 'val_macro_f1': 0.9499, 'minutos': 6.8}
+   {'epoca': 22, 'loss_train': 0.5958, 'val_accuracy': 0.9708, 'val_macro_f1': 0.9499, 'minutos': 7.1}
+   {'epoca': 23, 'loss_train': 0.5951, 'val_accuracy': 0.9719, 'val_macro_f1': 0.9518, 'minutos': 7.4}
+   {'epoca': 24, 'loss_train': 0.5943, 'val_accuracy': 0.9735, 'val_macro_f1': 0.953, 'minutos': 7.7}
+   parada temprana (sin mejora desde la epoca 16)
+   test_limpio: n=1702 accuracy=0.9800 macro-F1=0.9564
+   test_completo: n=1874 accuracy=0.9685 macro-F1=0.9450
+Listo: /mnt/c/Users/diaz/Documents/aves_proyecto/fase1_ecocurator/resultados/entrenamientos/A_cruda_completa__mobilenet_v3_large__s7/metricas.json | pesos en /home/aves/aves_fase1/modelos/A_cruda_completa__mobilenet_v3_large__s7.pt
+=== 2026-10-09 16:48:12  B_recorte  mobilenet_v3_large  seed=7
+B_recorte__mobilenet_v3_large__s7 | cuda | train=9195 val=1799 | clases=19 | 30 epocas x 150 pasos (referencia: 9593 imagenes)
+   {'epoca': 1, 'loss_train': 1.8195, 'val_accuracy': 0.9439, 'val_macro_f1': 0.8706, 'minutos': 1.2}
+   {'epoca': 2, 'loss_train': 0.7301, 'val_accuracy': 0.9722, 'val_macro_f1': 0.9454, 'minutos': 1.5}
+   {'epoca': 3, 'loss_train': 0.6585, 'val_accuracy': 0.98, 'val_macro_f1': 0.9641, 'minutos': 1.7}
+   {'epoca': 4, 'loss_train': 0.6305, 'val_accuracy': 0.9778, 'val_macro_f1': 0.9622, 'minutos': 2.0}
+   {'epoca': 5, 'loss_train': 0.62, 'val_accuracy': 0.9789, 'val_macro_f1': 0.9624, 'minutos': 2.3}
+   {'epoca': 6, 'loss_train': 0.6121, 'val_accuracy': 0.98, 'val_macro_f1': 0.9653, 'minutos': 2.6}
+   {'epoca': 7, 'loss_train': 0.6094, 'val_accuracy': 0.98, 'val_macro_f1': 0.9684, 'minutos': 2.9}
+   {'epoca': 8, 'loss_train': 0.6063, 'val_accuracy': 0.9794, 'val_macro_f1': 0.9625, 'minutos': 3.2}
+   {'epoca': 9, 'loss_train': 0.6033, 'val_accuracy': 0.9783, 'val_macro_f1': 0.9604, 'minutos': 3.4}
+   {'epoca': 10, 'loss_train': 0.6032, 'val_accuracy': 0.9817, 'val_macro_f1': 0.9705, 'minutos': 3.7}
+   {'epoca': 11, 'loss_train': 0.6005, 'val_accuracy': 0.9794, 'val_macro_f1': 0.966, 'minutos': 4.0}
+   {'epoca': 12, 'loss_train': 0.6003, 'val_accuracy': 0.9828, 'val_macro_f1': 0.973, 'minutos': 4.3}
+   {'epoca': 13, 'loss_train': 0.5992, 'val_accuracy': 0.9811, 'val_macro_f1': 0.9667, 'minutos': 4.5}
+   {'epoca': 14, 'loss_train': 0.5991, 'val_accuracy': 0.98, 'val_macro_f1': 0.9653, 'minutos': 4.9}
+   {'epoca': 15, 'loss_train': 0.5964, 'val_accuracy': 0.9811, 'val_macro_f1': 0.9665, 'minutos': 5.1}
+   {'epoca': 16, 'loss_train': 0.5943, 'val_accuracy': 0.9805, 'val_macro_f1': 0.9654, 'minutos': 5.4}
+   {'epoca': 17, 'loss_train': 0.5929, 'val_accuracy': 0.9811, 'val_macro_f1': 0.9676, 'minutos': 5.7}
+   {'epoca': 18, 'loss_train': 0.5929, 'val_accuracy': 0.98, 'val_macro_f1': 0.9658, 'minutos': 6.0}
+   {'epoca': 19, 'loss_train': 0.5925, 'val_accuracy': 0.9822, 'val_macro_f1': 0.9709, 'minutos': 6.2}
+   {'epoca': 20, 'loss_train': 0.5927, 'val_accuracy': 0.985, 'val_macro_f1': 0.9719, 'minutos': 6.5}
+   parada temprana (sin mejora desde la epoca 12)
+   test_limpio: n=1702 accuracy=0.9871 macro-F1=0.9757
+   test_completo: n=1874 accuracy=0.9685 macro-F1=0.9486
+Listo: /mnt/c/Users/diaz/Documents/aves_proyecto/fase1_ecocurator/resultados/entrenamientos/B_recorte__mobilenet_v3_large__s7/metricas.json | pesos en /home/aves/aves_fase1/modelos/B_recorte__mobilenet_v3_large__s7.pt
+=== 2026-10-09 16:55:01  C_curada  mobilenet_v3_large  seed=7
+C_curada__mobilenet_v3_large__s7 | cuda | train=7327 val=1688 | clases=19 | 30 epocas x 150 pasos (referencia: 9593 imagenes)
+   {'epoca': 1, 'loss_train': 1.7803, 'val_accuracy': 0.9402, 'val_macro_f1': 0.8525, 'minutos': 1.2}
+   {'epoca': 2, 'loss_train': 0.7166, 'val_accuracy': 0.9633, 'val_macro_f1': 0.9277, 'minutos': 1.4}
+   {'epoca': 3, 'loss_train': 0.6463, 'val_accuracy': 0.9793, 'val_macro_f1': 0.9497, 'minutos': 1.7}
+   {'epoca': 4, 'loss_train': 0.6234, 'val_accuracy': 0.9828, 'val_macro_f1': 0.9679, 'minutos': 2.0}
+   {'epoca': 5, 'loss_train': 0.6148, 'val_accuracy': 0.9816, 'val_macro_f1': 0.9673, 'minutos': 2.3}
+   {'epoca': 6, 'loss_train': 0.6069, 'val_accuracy': 0.984, 'val_macro_f1': 0.9721, 'minutos': 2.5}
+   {'epoca': 7, 'loss_train': 0.6062, 'val_accuracy': 0.9799, 'val_macro_f1': 0.9589, 'minutos': 2.8}
+   {'epoca': 8, 'loss_train': 0.6029, 'val_accuracy': 0.9822, 'val_macro_f1': 0.9579, 'minutos': 3.1}
+   {'epoca': 9, 'loss_train': 0.6036, 'val_accuracy': 0.9828, 'val_macro_f1': 0.9651, 'minutos': 3.4}
+   {'epoca': 10, 'loss_train': 0.6013, 'val_accuracy': 0.9805, 'val_macro_f1': 0.9652, 'minutos': 3.6}
+   {'epoca': 11, 'loss_train': 0.5971, 'val_accuracy': 0.9852, 'val_macro_f1': 0.9637, 'minutos': 4.0}
+   {'epoca': 12, 'loss_train': 0.5976, 'val_accuracy': 0.984, 'val_macro_f1': 0.9672, 'minutos': 4.2}
+   {'epoca': 13, 'loss_train': 0.5956, 'val_accuracy': 0.9846, 'val_macro_f1': 0.9689, 'minutos': 4.5}
+   {'epoca': 14, 'loss_train': 0.5952, 'val_accuracy': 0.9828, 'val_macro_f1': 0.9691, 'minutos': 4.8}
+   parada temprana (sin mejora desde la epoca 6)
+   test_limpio: n=1702 accuracy=0.9859 macro-F1=0.9733
+   test_completo: n=1874 accuracy=0.9626 macro-F1=0.9416
+Listo: /mnt/c/Users/diaz/Documents/aves_proyecto/fase1_ecocurator/resultados/entrenamientos/C_curada__mobilenet_v3_large__s7/metricas.json | pesos en /home/aves/aves_fase1/modelos/C_curada__mobilenet_v3_large__s7.pt
+=== 2026-10-09 17:00:09  D_control_aleatorio  mobilenet_v3_large  seed=7
+D_control_aleatorio__mobilenet_v3_large__s7 | cuda | train=7327 val=1688 | clases=19 | 30 epocas x 150 pasos (referencia: 9593 imagenes)
+   {'epoca': 1, 'loss_train': 1.7896, 'val_accuracy': 0.9242, 'val_macro_f1': 0.8167, 'minutos': 1.2}
+   {'epoca': 2, 'loss_train': 0.7192, 'val_accuracy': 0.9656, 'val_macro_f1': 0.9405, 'minutos': 1.4}
+   {'epoca': 3, 'loss_train': 0.6521, 'val_accuracy': 0.9793, 'val_macro_f1': 0.9638, 'minutos': 1.7}
+   {'epoca': 4, 'loss_train': 0.6239, 'val_accuracy': 0.9781, 'val_macro_f1': 0.9619, 'minutos': 2.0}
+   {'epoca': 5, 'loss_train': 0.6162, 'val_accuracy': 0.9781, 'val_macro_f1': 0.9593, 'minutos': 2.3}
+   {'epoca': 6, 'loss_train': 0.6099, 'val_accuracy': 0.981, 'val_macro_f1': 0.962, 'minutos': 2.5}
+   {'epoca': 7, 'loss_train': 0.6055, 'val_accuracy': 0.9727, 'val_macro_f1': 0.9533, 'minutos': 2.8}
+   {'epoca': 8, 'loss_train': 0.6046, 'val_accuracy': 0.9763, 'val_macro_f1': 0.9624, 'minutos': 3.1}
+   {'epoca': 9, 'loss_train': 0.6043, 'val_accuracy': 0.9787, 'val_macro_f1': 0.9632, 'minutos': 3.3}
+   {'epoca': 10, 'loss_train': 0.6012, 'val_accuracy': 0.9781, 'val_macro_f1': 0.9591, 'minutos': 3.6}
+   {'epoca': 11, 'loss_train': 0.5989, 'val_accuracy': 0.9763, 'val_macro_f1': 0.9541, 'minutos': 3.9}
+   parada temprana (sin mejora desde la epoca 3)
+   test_limpio: n=1702 accuracy=0.9759 macro-F1=0.9470
+   test_completo: n=1874 accuracy=0.9568 macro-F1=0.9250
+Listo: /mnt/c/Users/diaz/Documents/aves_proyecto/fase1_ecocurator/resultados/entrenamientos/D_control_aleatorio__mobilenet_v3_large__s7/metricas.json | pesos en /home/aves/aves_fase1/modelos/D_control_aleatorio__mobilenet_v3_large__s7.pt
+=== 2026-10-09 17:04:24  E_filtrada_completa  mobilenet_v3_large  seed=7
+E_filtrada_completa__mobilenet_v3_large__s7 | cuda | train=7327 val=1688 | clases=19 | 30 epocas x 150 pasos (referencia: 9593 imagenes)
+   {'epoca': 1, 'loss_train': 1.8643, 'val_accuracy': 0.9123, 'val_macro_f1': 0.7914, 'minutos': 1.2}
+   {'epoca': 2, 'loss_train': 0.7676, 'val_accuracy': 0.9668, 'val_macro_f1': 0.9384, 'minutos': 1.4}
+   {'epoca': 3, 'loss_train': 0.6744, 'val_accuracy': 0.9793, 'val_macro_f1': 0.9622, 'minutos': 1.7}
+   {'epoca': 4, 'loss_train': 0.6441, 'val_accuracy': 0.9781, 'val_macro_f1': 0.9592, 'minutos': 2.0}
+   {'epoca': 5, 'loss_train': 0.628, 'val_accuracy': 0.9775, 'val_macro_f1': 0.9635, 'minutos': 2.3}
+   {'epoca': 6, 'loss_train': 0.62, 'val_accuracy': 0.9757, 'val_macro_f1': 0.9493, 'minutos': 2.6}
+   {'epoca': 7, 'loss_train': 0.6148, 'val_accuracy': 0.9805, 'val_macro_f1': 0.9582, 'minutos': 2.9}
+   {'epoca': 8, 'loss_train': 0.6109, 'val_accuracy': 0.9822, 'val_macro_f1': 0.9571, 'minutos': 3.1}
+   {'epoca': 9, 'loss_train': 0.6107, 'val_accuracy': 0.9793, 'val_macro_f1': 0.9551, 'minutos': 3.4}
+   {'epoca': 10, 'loss_train': 0.6076, 'val_accuracy': 0.9751, 'val_macro_f1': 0.9422, 'minutos': 3.7}
+   {'epoca': 11, 'loss_train': 0.6061, 'val_accuracy': 0.9781, 'val_macro_f1': 0.9532, 'minutos': 4.0}
+   {'epoca': 12, 'loss_train': 0.6025, 'val_accuracy': 0.984, 'val_macro_f1': 0.9671, 'minutos': 4.3}
+   {'epoca': 13, 'loss_train': 0.6036, 'val_accuracy': 0.9793, 'val_macro_f1': 0.9561, 'minutos': 4.6}
+   {'epoca': 14, 'loss_train': 0.5999, 'val_accuracy': 0.9816, 'val_macro_f1': 0.9597, 'minutos': 4.9}
+   {'epoca': 15, 'loss_train': 0.5971, 'val_accuracy': 0.9828, 'val_macro_f1': 0.9672, 'minutos': 5.2}
+   {'epoca': 16, 'loss_train': 0.5969, 'val_accuracy': 0.9858, 'val_macro_f1': 0.9647, 'minutos': 5.4}
+   {'epoca': 17, 'loss_train': 0.5964, 'val_accuracy': 0.9846, 'val_macro_f1': 0.965, 'minutos': 5.7}
+   {'epoca': 18, 'loss_train': 0.5957, 'val_accuracy': 0.984, 'val_macro_f1': 0.9666, 'minutos': 6.0}
+   {'epoca': 19, 'loss_train': 0.594, 'val_accuracy': 0.9852, 'val_macro_f1': 0.9686, 'minutos': 6.3}
+   {'epoca': 20, 'loss_train': 0.5939, 'val_accuracy': 0.9864, 'val_macro_f1': 0.9686, 'minutos': 6.6}
+   {'epoca': 21, 'loss_train': 0.5926, 'val_accuracy': 0.9876, 'val_macro_f1': 0.9729, 'minutos': 6.9}
+   {'epoca': 22, 'loss_train': 0.5939, 'val_accuracy': 0.9864, 'val_macro_f1': 0.9728, 'minutos': 7.1}
+   {'epoca': 23, 'loss_train': 0.5931, 'val_accuracy': 0.9852, 'val_macro_f1': 0.9673, 'minutos': 7.4}
+   {'epoca': 24, 'loss_train': 0.5927, 'val_accuracy': 0.9858, 'val_macro_f1': 0.9672, 'minutos': 7.7}
+   {'epoca': 25, 'loss_train': 0.5941, 'val_accuracy': 0.987, 'val_macro_f1': 0.9732, 'minutos': 8.0}
+   {'epoca': 26, 'loss_train': 0.5933, 'val_accuracy': 0.987, 'val_macro_f1': 0.9732, 'minutos': 8.3}
+   {'epoca': 27, 'loss_train': 0.5922, 'val_accuracy': 0.987, 'val_macro_f1': 0.9732, 'minutos': 8.6}
+   {'epoca': 28, 'loss_train': 0.5917, 'val_accuracy': 0.9864, 'val_macro_f1': 0.969, 'minutos': 8.8}
+   {'epoca': 29, 'loss_train': 0.5918, 'val_accuracy': 0.987, 'val_macro_f1': 0.973, 'minutos': 9.2}
+   {'epoca': 30, 'loss_train': 0.5917, 'val_accuracy': 0.9864, 'val_macro_f1': 0.9688, 'minutos': 9.4}
+   test_limpio: n=1702 accuracy=0.9847 macro-F1=0.9649
+   test_completo: n=1874 accuracy=0.9744 macro-F1=0.9522
+Listo: /mnt/c/Users/diaz/Documents/aves_proyecto/fase1_ecocurator/resultados/entrenamientos/E_filtrada_completa__mobilenet_v3_large__s7/metricas.json | pesos en /home/aves/aves_fase1/modelos/E_filtrada_completa__mobilenet_v3_large__s7.pt
+=== 2026-10-09 17:14:06  A_cruda_completa  mobilenet_v3_large  seed=8
+A_cruda_completa__mobilenet_v3_large__s8 | cuda | train=9593 val=1886 | clases=19 | 30 epocas x 150 pasos (referencia: 9593 imagenes)
+   {'epoca': 1, 'loss_train': 1.9366, 'val_accuracy': 0.895, 'val_macro_f1': 0.7899, 'minutos': 1.2}
+   {'epoca': 2, 'loss_train': 0.8013, 'val_accuracy': 0.9369, 'val_macro_f1': 0.9035, 'minutos': 1.4}
+   {'epoca': 3, 'loss_train': 0.6974, 'val_accuracy': 0.9592, 'val_macro_f1': 0.9273, 'minutos': 1.7}
+   {'epoca': 4, 'loss_train': 0.6621, 'val_accuracy': 0.9602, 'val_macro_f1': 0.93, 'minutos': 2.0}
+   {'epoca': 5, 'loss_train': 0.6429, 'val_accuracy': 0.9592, 'val_macro_f1': 0.9319, 'minutos': 2.3}
+   {'epoca': 6, 'loss_train': 0.6303, 'val_accuracy': 0.9645, 'val_macro_f1': 0.9406, 'minutos': 2.6}
+   {'epoca': 7, 'loss_train': 0.6251, 'val_accuracy': 0.9671, 'val_macro_f1': 0.9387, 'minutos': 2.8}
+   {'epoca': 8, 'loss_train': 0.6154, 'val_accuracy': 0.9671, 'val_macro_f1': 0.9418, 'minutos': 3.1}
+   {'epoca': 9, 'loss_train': 0.6135, 'val_accuracy': 0.9677, 'val_macro_f1': 0.9474, 'minutos': 3.4}
+   {'epoca': 10, 'loss_train': 0.6132, 'val_accuracy': 0.9645, 'val_macro_f1': 0.941, 'minutos': 3.7}
+   {'epoca': 11, 'loss_train': 0.6098, 'val_accuracy': 0.9698, 'val_macro_f1': 0.9471, 'minutos': 3.9}
+   {'epoca': 12, 'loss_train': 0.6099, 'val_accuracy': 0.9671, 'val_macro_f1': 0.9492, 'minutos': 4.3}
+   {'epoca': 13, 'loss_train': 0.6039, 'val_accuracy': 0.9677, 'val_macro_f1': 0.9478, 'minutos': 4.5}
+   {'epoca': 14, 'loss_train': 0.6037, 'val_accuracy': 0.9666, 'val_macro_f1': 0.9527, 'minutos': 4.8}
+   {'epoca': 15, 'loss_train': 0.6007, 'val_accuracy': 0.9639, 'val_macro_f1': 0.9457, 'minutos': 5.1}
+   {'epoca': 16, 'loss_train': 0.5986, 'val_accuracy': 0.9735, 'val_macro_f1': 0.9578, 'minutos': 5.4}
+   {'epoca': 17, 'loss_train': 0.5983, 'val_accuracy': 0.9682, 'val_macro_f1': 0.9536, 'minutos': 5.7}
+   {'epoca': 18, 'loss_train': 0.5994, 'val_accuracy': 0.9698, 'val_macro_f1': 0.9578, 'minutos': 6.0}
+   {'epoca': 19, 'loss_train': 0.5968, 'val_accuracy': 0.9687, 'val_macro_f1': 0.9536, 'minutos': 6.3}
+   {'epoca': 20, 'loss_train': 0.5975, 'val_accuracy': 0.9714, 'val_macro_f1': 0.961, 'minutos': 6.6}
+   {'epoca': 21, 'loss_train': 0.5975, 'val_accuracy': 0.9698, 'val_macro_f1': 0.9573, 'minutos': 6.8}
+   {'epoca': 22, 'loss_train': 0.5974, 'val_accuracy': 0.9682, 'val_macro_f1': 0.948, 'minutos': 7.2}
+   {'epoca': 23, 'loss_train': 0.5957, 'val_accuracy': 0.9692, 'val_macro_f1': 0.9498, 'minutos': 7.4}
+   {'epoca': 24, 'loss_train': 0.5934, 'val_accuracy': 0.9719, 'val_macro_f1': 0.9551, 'minutos': 7.7}
+   {'epoca': 25, 'loss_train': 0.5944, 'val_accuracy': 0.9745, 'val_macro_f1': 0.961, 'minutos': 8.0}
+   {'epoca': 26, 'loss_train': 0.5934, 'val_accuracy': 0.9724, 'val_macro_f1': 0.9572, 'minutos': 8.3}
+   {'epoca': 27, 'loss_train': 0.5946, 'val_accuracy': 0.9735, 'val_macro_f1': 0.9604, 'minutos': 8.6}
+   {'epoca': 28, 'loss_train': 0.5937, 'val_accuracy': 0.9735, 'val_macro_f1': 0.9604, 'minutos': 8.9}
+   parada temprana (sin mejora desde la epoca 20)
+   test_limpio: n=1702 accuracy=0.9835 macro-F1=0.9682
+   test_completo: n=1874 accuracy=0.9744 macro-F1=0.9581
+Listo: /mnt/c/Users/diaz/Documents/aves_proyecto/fase1_ecocurator/resultados/entrenamientos/A_cruda_completa__mobilenet_v3_large__s8/metricas.json | pesos en /home/aves/aves_fase1/modelos/A_cruda_completa__mobilenet_v3_large__s8.pt
+=== 2026-10-09 17:23:19  B_recorte  mobilenet_v3_large  seed=8
+B_recorte__mobilenet_v3_large__s8 | cuda | train=9195 val=1799 | clases=19 | 30 epocas x 150 pasos (referencia: 9593 imagenes)
+   {'epoca': 1, 'loss_train': 1.8251, 'val_accuracy': 0.9455, 'val_macro_f1': 0.8808, 'minutos': 1.2}
+   {'epoca': 2, 'loss_train': 0.732, 'val_accuracy': 0.9778, 'val_macro_f1': 0.9589, 'minutos': 1.5}
+   {'epoca': 3, 'loss_train': 0.6578, 'val_accuracy': 0.9817, 'val_macro_f1': 0.9689, 'minutos': 1.7}
+   {'epoca': 4, 'loss_train': 0.6314, 'val_accuracy': 0.9811, 'val_macro_f1': 0.9698, 'minutos': 2.0}
+   {'epoca': 5, 'loss_train': 0.6177, 'val_accuracy': 0.9828, 'val_macro_f1': 0.9726, 'minutos': 2.3}
+   {'epoca': 6, 'loss_train': 0.6139, 'val_accuracy': 0.9844, 'val_macro_f1': 0.9731, 'minutos': 2.6}
+   {'epoca': 7, 'loss_train': 0.6091, 'val_accuracy': 0.98, 'val_macro_f1': 0.9656, 'minutos': 2.8}
+   {'epoca': 8, 'loss_train': 0.608, 'val_accuracy': 0.9855, 'val_macro_f1': 0.9759, 'minutos': 3.1}
+   {'epoca': 9, 'loss_train': 0.6021, 'val_accuracy': 0.9828, 'val_macro_f1': 0.9623, 'minutos': 3.4}
+   {'epoca': 10, 'loss_train': 0.6024, 'val_accuracy': 0.9861, 'val_macro_f1': 0.9753, 'minutos': 3.7}
+   {'epoca': 11, 'loss_train': 0.5995, 'val_accuracy': 0.9828, 'val_macro_f1': 0.9721, 'minutos': 4.0}
+   {'epoca': 12, 'loss_train': 0.5977, 'val_accuracy': 0.9817, 'val_macro_f1': 0.9646, 'minutos': 4.2}
+   {'epoca': 13, 'loss_train': 0.5952, 'val_accuracy': 0.9844, 'val_macro_f1': 0.9759, 'minutos': 4.5}
+   {'epoca': 14, 'loss_train': 0.5957, 'val_accuracy': 0.9833, 'val_macro_f1': 0.9726, 'minutos': 4.8}
+   {'epoca': 15, 'loss_train': 0.5947, 'val_accuracy': 0.9839, 'val_macro_f1': 0.9741, 'minutos': 5.1}
+   {'epoca': 16, 'loss_train': 0.5966, 'val_accuracy': 0.9789, 'val_macro_f1': 0.9601, 'minutos': 5.4}
+   {'epoca': 17, 'loss_train': 0.5937, 'val_accuracy': 0.9811, 'val_macro_f1': 0.9648, 'minutos': 5.7}
+   {'epoca': 18, 'loss_train': 0.5932, 'val_accuracy': 0.9811, 'val_macro_f1': 0.9699, 'minutos': 5.9}
+   {'epoca': 19, 'loss_train': 0.5927, 'val_accuracy': 0.9828, 'val_macro_f1': 0.969, 'minutos': 6.2}
+   {'epoca': 20, 'loss_train': 0.5923, 'val_accuracy': 0.9822, 'val_macro_f1': 0.9708, 'minutos': 6.5}
+   {'epoca': 21, 'loss_train': 0.592, 'val_accuracy': 0.9839, 'val_macro_f1': 0.9715, 'minutos': 6.8}
+   parada temprana (sin mejora desde la epoca 13)
+   test_limpio: n=1702 accuracy=0.9882 macro-F1=0.9697
+   test_completo: n=1874 accuracy=0.9691 macro-F1=0.9431
+Listo: /mnt/c/Users/diaz/Documents/aves_proyecto/fase1_ecocurator/resultados/entrenamientos/B_recorte__mobilenet_v3_large__s8/metricas.json | pesos en /home/aves/aves_fase1/modelos/B_recorte__mobilenet_v3_large__s8.pt
+=== 2026-10-09 17:30:25  C_curada  mobilenet_v3_large  seed=8
+C_curada__mobilenet_v3_large__s8 | cuda | train=7327 val=1688 | clases=19 | 30 epocas x 150 pasos (referencia: 9593 imagenes)
+   {'epoca': 1, 'loss_train': 1.7924, 'val_accuracy': 0.9502, 'val_macro_f1': 0.8622, 'minutos': 1.2}
+   {'epoca': 2, 'loss_train': 0.7125, 'val_accuracy': 0.9781, 'val_macro_f1': 0.957, 'minutos': 1.5}
+   {'epoca': 3, 'loss_train': 0.6449, 'val_accuracy': 0.9858, 'val_macro_f1': 0.9746, 'minutos': 1.8}
+   {'epoca': 4, 'loss_train': 0.621, 'val_accuracy': 0.984, 'val_macro_f1': 0.9698, 'minutos': 2.1}
+   {'epoca': 5, 'loss_train': 0.6187, 'val_accuracy': 0.984, 'val_macro_f1': 0.9681, 'minutos': 2.3}
+   {'epoca': 6, 'loss_train': 0.6118, 'val_accuracy': 0.9805, 'val_macro_f1': 0.9634, 'minutos': 2.7}
+   {'epoca': 7, 'loss_train': 0.604, 'val_accuracy': 0.9846, 'val_macro_f1': 0.9649, 'minutos': 2.9}
+   {'epoca': 8, 'loss_train': 0.602, 'val_accuracy': 0.9846, 'val_macro_f1': 0.9637, 'minutos': 3.2}
+   {'epoca': 9, 'loss_train': 0.6008, 'val_accuracy': 0.9805, 'val_macro_f1': 0.9574, 'minutos': 3.5}
+   {'epoca': 10, 'loss_train': 0.6017, 'val_accuracy': 0.9816, 'val_macro_f1': 0.9629, 'minutos': 3.8}
+   {'epoca': 11, 'loss_train': 0.599, 'val_accuracy': 0.9864, 'val_macro_f1': 0.9763, 'minutos': 4.1}
+   {'epoca': 12, 'loss_train': 0.5962, 'val_accuracy': 0.9834, 'val_macro_f1': 0.9727, 'minutos': 4.4}
+   {'epoca': 13, 'loss_train': 0.5951, 'val_accuracy': 0.9852, 'val_macro_f1': 0.9735, 'minutos': 4.7}
+   {'epoca': 14, 'loss_train': 0.5943, 'val_accuracy': 0.9858, 'val_macro_f1': 0.9777, 'minutos': 5.0}
+   {'epoca': 15, 'loss_train': 0.5946, 'val_accuracy': 0.9816, 'val_macro_f1': 0.9668, 'minutos': 5.2}
+   {'epoca': 16, 'loss_train': 0.5941, 'val_accuracy': 0.984, 'val_macro_f1': 0.9679, 'minutos': 5.6}
+   {'epoca': 17, 'loss_train': 0.5931, 'val_accuracy': 0.9846, 'val_macro_f1': 0.9729, 'minutos': 5.8}
+   {'epoca': 18, 'loss_train': 0.5921, 'val_accuracy': 0.9852, 'val_macro_f1': 0.973, 'minutos': 6.1}
+   {'epoca': 19, 'loss_train': 0.5918, 'val_accuracy': 0.9864, 'val_macro_f1': 0.9757, 'minutos': 6.4}
+   {'epoca': 20, 'loss_train': 0.5919, 'val_accuracy': 0.9846, 'val_macro_f1': 0.9688, 'minutos': 6.7}
+   {'epoca': 21, 'loss_train': 0.5912, 'val_accuracy': 0.9864, 'val_macro_f1': 0.9729, 'minutos': 7.0}
+   {'epoca': 22, 'loss_train': 0.5907, 'val_accuracy': 0.987, 'val_macro_f1': 0.9755, 'minutos': 7.3}
+   parada temprana (sin mejora desde la epoca 14)
+   test_limpio: n=1702 accuracy=0.9882 macro-F1=0.9718
+   test_completo: n=1874 accuracy=0.9664 macro-F1=0.9450
+Listo: /mnt/c/Users/diaz/Documents/aves_proyecto/fase1_ecocurator/resultados/entrenamientos/C_curada__mobilenet_v3_large__s8/metricas.json | pesos en /home/aves/aves_fase1/modelos/C_curada__mobilenet_v3_large__s8.pt
+=== 2026-10-09 17:38:01  D_control_aleatorio  mobilenet_v3_large  seed=8
+D_control_aleatorio__mobilenet_v3_large__s8 | cuda | train=7327 val=1688 | clases=19 | 30 epocas x 150 pasos (referencia: 9593 imagenes)
+   {'epoca': 1, 'loss_train': 1.8001, 'val_accuracy': 0.9277, 'val_macro_f1': 0.8487, 'minutos': 1.2}
+   {'epoca': 2, 'loss_train': 0.7204, 'val_accuracy': 0.9716, 'val_macro_f1': 0.9462, 'minutos': 1.5}
+   {'epoca': 3, 'loss_train': 0.6545, 'val_accuracy': 0.9733, 'val_macro_f1': 0.95, 'minutos': 1.8}
+   {'epoca': 4, 'loss_train': 0.6253, 'val_accuracy': 0.9763, 'val_macro_f1': 0.9631, 'minutos': 2.1}
+   {'epoca': 5, 'loss_train': 0.616, 'val_accuracy': 0.9757, 'val_macro_f1': 0.9564, 'minutos': 2.4}
+   {'epoca': 6, 'loss_train': 0.6112, 'val_accuracy': 0.9775, 'val_macro_f1': 0.9584, 'minutos': 2.7}
+   {'epoca': 7, 'loss_train': 0.6059, 'val_accuracy': 0.9781, 'val_macro_f1': 0.9495, 'minutos': 2.9}
+   {'epoca': 8, 'loss_train': 0.6039, 'val_accuracy': 0.9793, 'val_macro_f1': 0.9615, 'minutos': 3.3}
+   {'epoca': 9, 'loss_train': 0.6024, 'val_accuracy': 0.981, 'val_macro_f1': 0.966, 'minutos': 3.5}
+   {'epoca': 10, 'loss_train': 0.6003, 'val_accuracy': 0.9739, 'val_macro_f1': 0.9536, 'minutos': 3.8}
+   {'epoca': 11, 'loss_train': 0.5977, 'val_accuracy': 0.9828, 'val_macro_f1': 0.9619, 'minutos': 4.1}
+   {'epoca': 12, 'loss_train': 0.5974, 'val_accuracy': 0.9793, 'val_macro_f1': 0.9551, 'minutos': 4.4}
+   {'epoca': 13, 'loss_train': 0.5976, 'val_accuracy': 0.984, 'val_macro_f1': 0.9684, 'minutos': 4.7}
+   {'epoca': 14, 'loss_train': 0.5942, 'val_accuracy': 0.9816, 'val_macro_f1': 0.966, 'minutos': 5.0}
+   {'epoca': 15, 'loss_train': 0.5944, 'val_accuracy': 0.9781, 'val_macro_f1': 0.9634, 'minutos': 5.3}
+   {'epoca': 16, 'loss_train': 0.5941, 'val_accuracy': 0.9793, 'val_macro_f1': 0.9627, 'minutos': 5.6}
+   {'epoca': 17, 'loss_train': 0.5932, 'val_accuracy': 0.9793, 'val_macro_f1': 0.9651, 'minutos': 5.8}
+   {'epoca': 18, 'loss_train': 0.5924, 'val_accuracy': 0.9834, 'val_macro_f1': 0.9707, 'minutos': 6.2}
+   {'epoca': 19, 'loss_train': 0.5922, 'val_accuracy': 0.9816, 'val_macro_f1': 0.9642, 'minutos': 6.4}
+   {'epoca': 20, 'loss_train': 0.5922, 'val_accuracy': 0.981, 'val_macro_f1': 0.9685, 'minutos': 6.7}
+   {'epoca': 21, 'loss_train': 0.5915, 'val_accuracy': 0.9816, 'val_macro_f1': 0.9682, 'minutos': 7.0}
+   {'epoca': 22, 'loss_train': 0.5909, 'val_accuracy': 0.981, 'val_macro_f1': 0.9655, 'minutos': 7.3}
+   {'epoca': 23, 'loss_train': 0.591, 'val_accuracy': 0.9822, 'val_macro_f1': 0.9664, 'minutos': 7.6}
+   {'epoca': 24, 'loss_train': 0.5912, 'val_accuracy': 0.981, 'val_macro_f1': 0.965, 'minutos': 7.9}
+   {'epoca': 25, 'loss_train': 0.5907, 'val_accuracy': 0.9805, 'val_macro_f1': 0.9634, 'minutos': 8.2}
+   {'epoca': 26, 'loss_train': 0.5907, 'val_accuracy': 0.981, 'val_macro_f1': 0.965, 'minutos': 8.5}
+   parada temprana (sin mejora desde la epoca 18)
+   test_limpio: n=1702 accuracy=0.9841 macro-F1=0.9594
+   test_completo: n=1874 accuracy=0.9621 macro-F1=0.9299
+Listo: /mnt/c/Users/diaz/Documents/aves_proyecto/fase1_ecocurator/resultados/entrenamientos/D_control_aleatorio__mobilenet_v3_large__s8/metricas.json | pesos en /home/aves/aves_fase1/modelos/D_control_aleatorio__mobilenet_v3_large__s8.pt
+=== 2026-10-09 17:46:48  E_filtrada_completa  mobilenet_v3_large  seed=8
+E_filtrada_completa__mobilenet_v3_large__s8 | cuda | train=7327 val=1688 | clases=19 | 30 epocas x 150 pasos (referencia: 9593 imagenes)
+   {'epoca': 1, 'loss_train': 1.8744, 'val_accuracy': 0.9135, 'val_macro_f1': 0.8107, 'minutos': 1.2}
+   {'epoca': 2, 'loss_train': 0.7561, 'val_accuracy': 0.9674, 'val_macro_f1': 0.9403, 'minutos': 1.5}
+   {'epoca': 3, 'loss_train': 0.6735, 'val_accuracy': 0.9745, 'val_macro_f1': 0.9526, 'minutos': 1.8}
+   {'epoca': 4, 'loss_train': 0.6385, 'val_accuracy': 0.9793, 'val_macro_f1': 0.9469, 'minutos': 2.1}
+   {'epoca': 5, 'loss_train': 0.6289, 'val_accuracy': 0.9763, 'val_macro_f1': 0.9485, 'minutos': 2.4}
+   {'epoca': 6, 'loss_train': 0.6214, 'val_accuracy': 0.9769, 'val_macro_f1': 0.947, 'minutos': 2.7}
+   {'epoca': 7, 'loss_train': 0.6141, 'val_accuracy': 0.9775, 'val_macro_f1': 0.9587, 'minutos': 3.0}
+   {'epoca': 8, 'loss_train': 0.6126, 'val_accuracy': 0.9799, 'val_macro_f1': 0.9607, 'minutos': 3.3}
+   {'epoca': 9, 'loss_train': 0.6112, 'val_accuracy': 0.9828, 'val_macro_f1': 0.9699, 'minutos': 3.5}
+   {'epoca': 10, 'loss_train': 0.6059, 'val_accuracy': 0.9781, 'val_macro_f1': 0.958, 'minutos': 3.9}
+   {'epoca': 11, 'loss_train': 0.6061, 'val_accuracy': 0.9816, 'val_macro_f1': 0.9622, 'minutos': 4.1}
+   {'epoca': 12, 'loss_train': 0.6008, 'val_accuracy': 0.984, 'val_macro_f1': 0.959, 'minutos': 4.4}
+   {'epoca': 13, 'loss_train': 0.6014, 'val_accuracy': 0.9822, 'val_macro_f1': 0.9636, 'minutos': 4.7}
+   {'epoca': 14, 'loss_train': 0.6006, 'val_accuracy': 0.9822, 'val_macro_f1': 0.9675, 'minutos': 5.0}
+   {'epoca': 15, 'loss_train': 0.5985, 'val_accuracy': 0.9822, 'val_macro_f1': 0.9584, 'minutos': 5.3}
+   {'epoca': 16, 'loss_train': 0.5973, 'val_accuracy': 0.984, 'val_macro_f1': 0.9648, 'minutos': 5.6}
+   {'epoca': 17, 'loss_train': 0.5966, 'val_accuracy': 0.9858, 'val_macro_f1': 0.965, 'minutos': 5.9}
+   parada temprana (sin mejora desde la epoca 9)
+   test_limpio: n=1702 accuracy=0.9753 macro-F1=0.9537
+   test_completo: n=1874 accuracy=0.9589 macro-F1=0.9323
+Listo: /mnt/c/Users/diaz/Documents/aves_proyecto/fase1_ecocurator/resultados/entrenamientos/E_filtrada_completa__mobilenet_v3_large__s8/metricas.json | pesos en /home/aves/aves_fase1/modelos/E_filtrada_completa__mobilenet_v3_large__s8.pt
+=== 2026-10-09 17:53:01  A_cruda_completa  mobilenet_v3_large  seed=9
+A_cruda_completa__mobilenet_v3_large__s9 | cuda | train=9593 val=1886 | clases=19 | 30 epocas x 150 pasos (referencia: 9593 imagenes)
+   {'epoca': 1, 'loss_train': 1.9368, 'val_accuracy': 0.894, 'val_macro_f1': 0.8019, 'minutos': 1.2}
+   {'epoca': 2, 'loss_train': 0.8077, 'val_accuracy': 0.9427, 'val_macro_f1': 0.8983, 'minutos': 1.5}
+   {'epoca': 3, 'loss_train': 0.7018, 'val_accuracy': 0.9555, 'val_macro_f1': 0.9245, 'minutos': 1.8}
+   {'epoca': 4, 'loss_train': 0.6655, 'val_accuracy': 0.9645, 'val_macro_f1': 0.9411, 'minutos': 2.1}
+   {'epoca': 5, 'loss_train': 0.6377, 'val_accuracy': 0.9571, 'val_macro_f1': 0.9334, 'minutos': 2.4}
+   {'epoca': 6, 'loss_train': 0.6304, 'val_accuracy': 0.9645, 'val_macro_f1': 0.9433, 'minutos': 2.7}
+   {'epoca': 7, 'loss_train': 0.6238, 'val_accuracy': 0.9597, 'val_macro_f1': 0.9329, 'minutos': 3.0}
+   {'epoca': 8, 'loss_train': 0.6194, 'val_accuracy': 0.9618, 'val_macro_f1': 0.9345, 'minutos': 3.2}
+   {'epoca': 9, 'loss_train': 0.6135, 'val_accuracy': 0.9645, 'val_macro_f1': 0.94, 'minutos': 3.5}
+   {'epoca': 10, 'loss_train': 0.6109, 'val_accuracy': 0.9655, 'val_macro_f1': 0.9398, 'minutos': 3.8}
+   {'epoca': 11, 'loss_train': 0.6054, 'val_accuracy': 0.9714, 'val_macro_f1': 0.9489, 'minutos': 4.1}
+   {'epoca': 12, 'loss_train': 0.6072, 'val_accuracy': 0.9677, 'val_macro_f1': 0.9454, 'minutos': 4.4}
+   {'epoca': 13, 'loss_train': 0.6047, 'val_accuracy': 0.9645, 'val_macro_f1': 0.935, 'minutos': 4.7}
+   {'epoca': 14, 'loss_train': 0.6054, 'val_accuracy': 0.9677, 'val_macro_f1': 0.9455, 'minutos': 5.0}
+   {'epoca': 15, 'loss_train': 0.6036, 'val_accuracy': 0.965, 'val_macro_f1': 0.9399, 'minutos': 5.3}
+   {'epoca': 16, 'loss_train': 0.6023, 'val_accuracy': 0.9687, 'val_macro_f1': 0.9472, 'minutos': 5.5}
+   {'epoca': 17, 'loss_train': 0.6018, 'val_accuracy': 0.9703, 'val_macro_f1': 0.9506, 'minutos': 5.9}
+   {'epoca': 18, 'loss_train': 0.5993, 'val_accuracy': 0.9708, 'val_macro_f1': 0.9515, 'minutos': 6.1}
+   {'epoca': 19, 'loss_train': 0.5968, 'val_accuracy': 0.9714, 'val_macro_f1': 0.9544, 'minutos': 6.4}
+   {'epoca': 20, 'loss_train': 0.5965, 'val_accuracy': 0.9735, 'val_macro_f1': 0.9535, 'minutos': 6.7}
+   {'epoca': 21, 'loss_train': 0.5953, 'val_accuracy': 0.973, 'val_macro_f1': 0.9576, 'minutos': 7.0}
+   {'epoca': 22, 'loss_train': 0.5959, 'val_accuracy': 0.9724, 'val_macro_f1': 0.956, 'minutos': 7.3}
+   {'epoca': 23, 'loss_train': 0.5954, 'val_accuracy': 0.9735, 'val_macro_f1': 0.9562, 'minutos': 7.6}
+   {'epoca': 24, 'loss_train': 0.5957, 'val_accuracy': 0.9719, 'val_macro_f1': 0.9589, 'minutos': 7.8}
+   {'epoca': 25, 'loss_train': 0.5944, 'val_accuracy': 0.9719, 'val_macro_f1': 0.9552, 'minutos': 8.1}
+   {'epoca': 26, 'loss_train': 0.595, 'val_accuracy': 0.9714, 'val_macro_f1': 0.9545, 'minutos': 8.4}
+   {'epoca': 27, 'loss_train': 0.5949, 'val_accuracy': 0.9708, 'val_macro_f1': 0.9542, 'minutos': 8.7}
+   {'epoca': 28, 'loss_train': 0.5933, 'val_accuracy': 0.9724, 'val_macro_f1': 0.9595, 'minutos': 9.0}
+   {'epoca': 29, 'loss_train': 0.5943, 'val_accuracy': 0.9719, 'val_macro_f1': 0.9552, 'minutos': 9.3}
+   {'epoca': 30, 'loss_train': 0.5946, 'val_accuracy': 0.9719, 'val_macro_f1': 0.9552, 'minutos': 9.6}
+   test_limpio: n=1702 accuracy=0.9877 macro-F1=0.9761
+   test_completo: n=1874 accuracy=0.9771 macro-F1=0.9652
+Listo: /mnt/c/Users/diaz/Documents/aves_proyecto/fase1_ecocurator/resultados/entrenamientos/A_cruda_completa__mobilenet_v3_large__s9/metricas.json | pesos en /home/aves/aves_fase1/modelos/A_cruda_completa__mobilenet_v3_large__s9.pt
+=== 2026-10-09 18:02:59  B_recorte  mobilenet_v3_large  seed=9
+B_recorte__mobilenet_v3_large__s9 | cuda | train=9195 val=1799 | clases=19 | 30 epocas x 150 pasos (referencia: 9593 imagenes)
+   {'epoca': 1, 'loss_train': 1.7986, 'val_accuracy': 0.9305, 'val_macro_f1': 0.8461, 'minutos': 1.2}
+   {'epoca': 2, 'loss_train': 0.7305, 'val_accuracy': 0.9705, 'val_macro_f1': 0.9456, 'minutos': 1.5}
+   {'epoca': 3, 'loss_train': 0.6582, 'val_accuracy': 0.9755, 'val_macro_f1': 0.9485, 'minutos': 1.8}
+   {'epoca': 4, 'loss_train': 0.6279, 'val_accuracy': 0.9783, 'val_macro_f1': 0.9587, 'minutos': 2.0}
+   {'epoca': 5, 'loss_train': 0.6156, 'val_accuracy': 0.9811, 'val_macro_f1': 0.965, 'minutos': 2.3}
+   {'epoca': 6, 'loss_train': 0.6127, 'val_accuracy': 0.9778, 'val_macro_f1': 0.9595, 'minutos': 2.6}
+   {'epoca': 7, 'loss_train': 0.6107, 'val_accuracy': 0.9794, 'val_macro_f1': 0.9613, 'minutos': 2.9}
+   {'epoca': 8, 'loss_train': 0.6053, 'val_accuracy': 0.9767, 'val_macro_f1': 0.953, 'minutos': 3.2}
+   {'epoca': 9, 'loss_train': 0.6023, 'val_accuracy': 0.9778, 'val_macro_f1': 0.9621, 'minutos': 3.5}
+   {'epoca': 10, 'loss_train': 0.6009, 'val_accuracy': 0.9794, 'val_macro_f1': 0.9608, 'minutos': 3.8}
+   {'epoca': 11, 'loss_train': 0.6004, 'val_accuracy': 0.98, 'val_macro_f1': 0.9614, 'minutos': 4.0}
+   {'epoca': 12, 'loss_train': 0.5994, 'val_accuracy': 0.9822, 'val_macro_f1': 0.9711, 'minutos': 4.3}
+   {'epoca': 13, 'loss_train': 0.5973, 'val_accuracy': 0.9817, 'val_macro_f1': 0.97, 'minutos': 4.6}
+   {'epoca': 14, 'loss_train': 0.5961, 'val_accuracy': 0.9822, 'val_macro_f1': 0.9699, 'minutos': 4.9}
+   {'epoca': 15, 'loss_train': 0.5968, 'val_accuracy': 0.9805, 'val_macro_f1': 0.968, 'minutos': 5.2}
+   {'epoca': 16, 'loss_train': 0.5964, 'val_accuracy': 0.9822, 'val_macro_f1': 0.9696, 'minutos': 5.4}
+   {'epoca': 17, 'loss_train': 0.5932, 'val_accuracy': 0.9822, 'val_macro_f1': 0.9696, 'minutos': 5.7}
+   {'epoca': 18, 'loss_train': 0.593, 'val_accuracy': 0.9805, 'val_macro_f1': 0.9585, 'minutos': 6.0}
+   {'epoca': 19, 'loss_train': 0.5928, 'val_accuracy': 0.9839, 'val_macro_f1': 0.9687, 'minutos': 6.3}
+   {'epoca': 20, 'loss_train': 0.5917, 'val_accuracy': 0.9861, 'val_macro_f1': 0.9738, 'minutos': 6.6}
+   {'epoca': 21, 'loss_train': 0.5921, 'val_accuracy': 0.9833, 'val_macro_f1': 0.9706, 'minutos': 6.9}
+   {'epoca': 22, 'loss_train': 0.5921, 'val_accuracy': 0.9828, 'val_macro_f1': 0.9671, 'minutos': 7.1}
+   {'epoca': 23, 'loss_train': 0.5919, 'val_accuracy': 0.9828, 'val_macro_f1': 0.9681, 'minutos': 7.4}
+   {'epoca': 24, 'loss_train': 0.5922, 'val_accuracy': 0.9855, 'val_macro_f1': 0.9723, 'minutos': 7.7}
+   {'epoca': 25, 'loss_train': 0.5913, 'val_accuracy': 0.9855, 'val_macro_f1': 0.9738, 'minutos': 8.0}
+   {'epoca': 26, 'loss_train': 0.5909, 'val_accuracy': 0.9839, 'val_macro_f1': 0.968, 'minutos': 8.3}
+   {'epoca': 27, 'loss_train': 0.591, 'val_accuracy': 0.9844, 'val_macro_f1': 0.9694, 'minutos': 8.6}
+   {'epoca': 28, 'loss_train': 0.5907, 'val_accuracy': 0.985, 'val_macro_f1': 0.9704, 'minutos': 8.9}
+   parada temprana (sin mejora desde la epoca 20)
+   test_limpio: n=1702 accuracy=0.9882 macro-F1=0.9763
+   test_completo: n=1874 accuracy=0.9691 macro-F1=0.9490
+Listo: /mnt/c/Users/diaz/Documents/aves_proyecto/fase1_ecocurator/resultados/entrenamientos/B_recorte__mobilenet_v3_large__s9/metricas.json | pesos en /home/aves/aves_fase1/modelos/B_recorte__mobilenet_v3_large__s9.pt
+=== 2026-10-09 18:12:08  C_curada  mobilenet_v3_large  seed=9
+C_curada__mobilenet_v3_large__s9 | cuda | train=7327 val=1688 | clases=19 | 30 epocas x 150 pasos (referencia: 9593 imagenes)
+   {'epoca': 1, 'loss_train': 1.7689, 'val_accuracy': 0.9425, 'val_macro_f1': 0.8537, 'minutos': 1.2}
+   {'epoca': 2, 'loss_train': 0.7156, 'val_accuracy': 0.9781, 'val_macro_f1': 0.9512, 'minutos': 1.5}
+   {'epoca': 3, 'loss_train': 0.6432, 'val_accuracy': 0.9787, 'val_macro_f1': 0.961, 'minutos': 1.8}
+   {'epoca': 4, 'loss_train': 0.623, 'val_accuracy': 0.9805, 'val_macro_f1': 0.9671, 'minutos': 2.0}
+   {'epoca': 5, 'loss_train': 0.6133, 'val_accuracy': 0.9834, 'val_macro_f1': 0.9689, 'minutos': 2.3}
+   {'epoca': 6, 'loss_train': 0.608, 'val_accuracy': 0.9828, 'val_macro_f1': 0.9638, 'minutos': 2.6}
+   {'epoca': 7, 'loss_train': 0.6051, 'val_accuracy': 0.984, 'val_macro_f1': 0.9725, 'minutos': 2.9}
+   {'epoca': 8, 'loss_train': 0.6009, 'val_accuracy': 0.9828, 'val_macro_f1': 0.9735, 'minutos': 3.2}
+   {'epoca': 9, 'loss_train': 0.6014, 'val_accuracy': 0.9816, 'val_macro_f1': 0.9636, 'minutos': 3.5}
+   {'epoca': 10, 'loss_train': 0.6017, 'val_accuracy': 0.9799, 'val_macro_f1': 0.9589, 'minutos': 3.8}
+   {'epoca': 11, 'loss_train': 0.6, 'val_accuracy': 0.9846, 'val_macro_f1': 0.9693, 'minutos': 4.1}
+   {'epoca': 12, 'loss_train': 0.5968, 'val_accuracy': 0.9864, 'val_macro_f1': 0.9793, 'minutos': 4.3}
+   {'epoca': 13, 'loss_train': 0.596, 'val_accuracy': 0.9864, 'val_macro_f1': 0.9786, 'minutos': 4.7}
+   {'epoca': 14, 'loss_train': 0.5966, 'val_accuracy': 0.984, 'val_macro_f1': 0.9762, 'minutos': 4.9}
+   {'epoca': 15, 'loss_train': 0.5943, 'val_accuracy': 0.9858, 'val_macro_f1': 0.9761, 'minutos': 5.3}
+   {'epoca': 16, 'loss_train': 0.5935, 'val_accuracy': 0.9852, 'val_macro_f1': 0.9766, 'minutos': 5.5}
+   {'epoca': 17, 'loss_train': 0.5931, 'val_accuracy': 0.9834, 'val_macro_f1': 0.9735, 'minutos': 5.8}
+   {'epoca': 18, 'loss_train': 0.5923, 'val_accuracy': 0.9852, 'val_macro_f1': 0.9719, 'minutos': 6.1}
+   {'epoca': 19, 'loss_train': 0.5935, 'val_accuracy': 0.9828, 'val_macro_f1': 0.9687, 'minutos': 6.4}
+   {'epoca': 20, 'loss_train': 0.5922, 'val_accuracy': 0.9876, 'val_macro_f1': 0.9778, 'minutos': 6.7}
+   parada temprana (sin mejora desde la epoca 12)
+   test_limpio: n=1702 accuracy=0.9894 macro-F1=0.9777
+   test_completo: n=1874 accuracy=0.9648 macro-F1=0.9431
+Listo: /mnt/c/Users/diaz/Documents/aves_proyecto/fase1_ecocurator/resultados/entrenamientos/C_curada__mobilenet_v3_large__s9/metricas.json | pesos en /home/aves/aves_fase1/modelos/C_curada__mobilenet_v3_large__s9.pt
+=== 2026-10-09 18:19:13  D_control_aleatorio  mobilenet_v3_large  seed=9
+D_control_aleatorio__mobilenet_v3_large__s9 | cuda | train=7327 val=1688 | clases=19 | 30 epocas x 150 pasos (referencia: 9593 imagenes)
+   {'epoca': 1, 'loss_train': 1.785, 'val_accuracy': 0.9396, 'val_macro_f1': 0.863, 'minutos': 1.2}
+   {'epoca': 2, 'loss_train': 0.7191, 'val_accuracy': 0.9716, 'val_macro_f1': 0.9383, 'minutos': 1.5}
+   {'epoca': 3, 'loss_train': 0.6496, 'val_accuracy': 0.9751, 'val_macro_f1': 0.9567, 'minutos': 1.8}
+   {'epoca': 4, 'loss_train': 0.6244, 'val_accuracy': 0.9799, 'val_macro_f1': 0.9642, 'minutos': 2.1}
+   {'epoca': 5, 'loss_train': 0.6156, 'val_accuracy': 0.9793, 'val_macro_f1': 0.9607, 'minutos': 2.4}
+   {'epoca': 6, 'loss_train': 0.6069, 'val_accuracy': 0.9793, 'val_macro_f1': 0.9657, 'minutos': 2.7}
+   {'epoca': 7, 'loss_train': 0.607, 'val_accuracy': 0.9787, 'val_macro_f1': 0.9669, 'minutos': 3.0}
+   {'epoca': 8, 'loss_train': 0.6024, 'val_accuracy': 0.9793, 'val_macro_f1': 0.9626, 'minutos': 3.3}
+   {'epoca': 9, 'loss_train': 0.6001, 'val_accuracy': 0.9805, 'val_macro_f1': 0.9674, 'minutos': 3.6}
+   {'epoca': 10, 'loss_train': 0.5992, 'val_accuracy': 0.9799, 'val_macro_f1': 0.9629, 'minutos': 3.9}
+   {'epoca': 11, 'loss_train': 0.5972, 'val_accuracy': 0.984, 'val_macro_f1': 0.9697, 'minutos': 4.2}
+   {'epoca': 12, 'loss_train': 0.5957, 'val_accuracy': 0.9834, 'val_macro_f1': 0.9711, 'minutos': 4.4}
+   {'epoca': 13, 'loss_train': 0.5966, 'val_accuracy': 0.9775, 'val_macro_f1': 0.9612, 'minutos': 4.7}
+   {'epoca': 14, 'loss_train': 0.5949, 'val_accuracy': 0.9769, 'val_macro_f1': 0.9567, 'minutos': 5.0}
+   {'epoca': 15, 'loss_train': 0.5957, 'val_accuracy': 0.9769, 'val_macro_f1': 0.9561, 'minutos': 5.3}
+   {'epoca': 16, 'loss_train': 0.5938, 'val_accuracy': 0.9781, 'val_macro_f1': 0.9612, 'minutos': 5.6}
+   {'epoca': 17, 'loss_train': 0.5937, 'val_accuracy': 0.9775, 'val_macro_f1': 0.9552, 'minutos': 5.9}
+   {'epoca': 18, 'loss_train': 0.5932, 'val_accuracy': 0.9799, 'val_macro_f1': 0.9678, 'minutos': 6.2}
+   {'epoca': 19, 'loss_train': 0.5927, 'val_accuracy': 0.9805, 'val_macro_f1': 0.9666, 'minutos': 6.5}
+   {'epoca': 20, 'loss_train': 0.5918, 'val_accuracy': 0.981, 'val_macro_f1': 0.9686, 'minutos': 6.7}
+   parada temprana (sin mejora desde la epoca 12)
+   test_limpio: n=1702 accuracy=0.9853 macro-F1=0.9623
+   test_completo: n=1874 accuracy=0.9648 macro-F1=0.9314
+Listo: /mnt/c/Users/diaz/Documents/aves_proyecto/fase1_ecocurator/resultados/entrenamientos/D_control_aleatorio__mobilenet_v3_large__s9/metricas.json | pesos en /home/aves/aves_fase1/modelos/D_control_aleatorio__mobilenet_v3_large__s9.pt
+=== 2026-10-09 18:26:18  E_filtrada_completa  mobilenet_v3_large  seed=9
+E_filtrada_completa__mobilenet_v3_large__s9 | cuda | train=7327 val=1688 | clases=19 | 30 epocas x 150 pasos (referencia: 9593 imagenes)
+   {'epoca': 1, 'loss_train': 1.8667, 'val_accuracy': 0.9218, 'val_macro_f1': 0.8138, 'minutos': 1.1}
+   {'epoca': 2, 'loss_train': 0.7681, 'val_accuracy': 0.965, 'val_macro_f1': 0.904, 'minutos': 1.4}
+   {'epoca': 3, 'loss_train': 0.675, 'val_accuracy': 0.9751, 'val_macro_f1': 0.955, 'minutos': 1.7}
+   {'epoca': 4, 'loss_train': 0.6439, 'val_accuracy': 0.9816, 'val_macro_f1': 0.9581, 'minutos': 2.0}
+   {'epoca': 5, 'loss_train': 0.6261, 'val_accuracy': 0.9769, 'val_macro_f1': 0.9526, 'minutos': 2.3}
+   {'epoca': 6, 'loss_train': 0.6198, 'val_accuracy': 0.9799, 'val_macro_f1': 0.9615, 'minutos': 2.5}
+   {'epoca': 7, 'loss_train': 0.6157, 'val_accuracy': 0.9775, 'val_macro_f1': 0.9467, 'minutos': 2.8}
+   {'epoca': 8, 'loss_train': 0.6114, 'val_accuracy': 0.9751, 'val_macro_f1': 0.953, 'minutos': 3.1}
+   {'epoca': 9, 'loss_train': 0.6093, 'val_accuracy': 0.9716, 'val_macro_f1': 0.9429, 'minutos': 3.3}
+   {'epoca': 10, 'loss_train': 0.6056, 'val_accuracy': 0.9834, 'val_macro_f1': 0.9586, 'minutos': 3.7}
+   {'epoca': 11, 'loss_train': 0.6019, 'val_accuracy': 0.9816, 'val_macro_f1': 0.9539, 'minutos': 3.9}
+   {'epoca': 12, 'loss_train': 0.6019, 'val_accuracy': 0.9822, 'val_macro_f1': 0.9591, 'minutos': 4.2}
+   {'epoca': 13, 'loss_train': 0.5992, 'val_accuracy': 0.9834, 'val_macro_f1': 0.9631, 'minutos': 4.5}
+   {'epoca': 14, 'loss_train': 0.5985, 'val_accuracy': 0.9816, 'val_macro_f1': 0.963, 'minutos': 4.8}
+   {'epoca': 15, 'loss_train': 0.5996, 'val_accuracy': 0.9834, 'val_macro_f1': 0.9627, 'minutos': 5.0}
+   {'epoca': 16, 'loss_train': 0.5984, 'val_accuracy': 0.9834, 'val_macro_f1': 0.9599, 'minutos': 5.3}
+   {'epoca': 17, 'loss_train': 0.5984, 'val_accuracy': 0.9816, 'val_macro_f1': 0.9562, 'minutos': 5.6}
+   {'epoca': 18, 'loss_train': 0.5964, 'val_accuracy': 0.9816, 'val_macro_f1': 0.9559, 'minutos': 6.0}
+   {'epoca': 19, 'loss_train': 0.5953, 'val_accuracy': 0.9834, 'val_macro_f1': 0.9572, 'minutos': 6.2}
+   {'epoca': 20, 'loss_train': 0.5945, 'val_accuracy': 0.9852, 'val_macro_f1': 0.9641, 'minutos': 6.6}
+   {'epoca': 21, 'loss_train': 0.5938, 'val_accuracy': 0.9846, 'val_macro_f1': 0.9623, 'minutos': 6.8}
+   {'epoca': 22, 'loss_train': 0.5944, 'val_accuracy': 0.9846, 'val_macro_f1': 0.9658, 'minutos': 7.1}
+   {'epoca': 23, 'loss_train': 0.5939, 'val_accuracy': 0.9852, 'val_macro_f1': 0.966, 'minutos': 7.4}
+   {'epoca': 24, 'loss_train': 0.5924, 'val_accuracy': 0.9852, 'val_macro_f1': 0.966, 'minutos': 7.7}
+   {'epoca': 25, 'loss_train': 0.5944, 'val_accuracy': 0.9858, 'val_macro_f1': 0.969, 'minutos': 8.0}
+   {'epoca': 26, 'loss_train': 0.5925, 'val_accuracy': 0.9846, 'val_macro_f1': 0.9644, 'minutos': 8.3}
+   {'epoca': 27, 'loss_train': 0.5924, 'val_accuracy': 0.9852, 'val_macro_f1': 0.9664, 'minutos': 8.5}
+   {'epoca': 28, 'loss_train': 0.5924, 'val_accuracy': 0.9852, 'val_macro_f1': 0.9648, 'minutos': 8.8}
+   {'epoca': 29, 'loss_train': 0.5926, 'val_accuracy': 0.9852, 'val_macro_f1': 0.9648, 'minutos': 9.1}
+   {'epoca': 30, 'loss_train': 0.5922, 'val_accuracy': 0.9852, 'val_macro_f1': 0.9648, 'minutos': 9.4}
+   test_limpio: n=1702 accuracy=0.9859 macro-F1=0.9751
+   test_completo: n=1874 accuracy=0.9749 macro-F1=0.9618
+Listo: /mnt/c/Users/diaz/Documents/aves_proyecto/fase1_ecocurator/resultados/entrenamientos/E_filtrada_completa__mobilenet_v3_large__s9/metricas.json | pesos en /home/aves/aves_fase1/modelos/E_filtrada_completa__mobilenet_v3_large__s9.pt
+            modelo          test           condicion  semillas  n_train  n_test  accuracy  accuracy_sd  macro_f1  macro_f1_sd  delta_f1_vs_A  delta_f1_sd
+     convnext_tiny test_completo    A_cruda_completa         3     9593    1874     97.69         0.43     95.71         0.82           0.00         0.00
+     convnext_tiny test_completo           B_recorte         3     9195    1874     96.53         0.69     93.85         0.96          -1.86         1.49
+     convnext_tiny test_completo            C_curada         3     7327    1874     97.21         0.13     94.88         0.24          -0.82         0.73
+     convnext_tiny test_completo D_control_aleatorio         3     7327    1874     96.71         1.13     94.64         1.62          -1.07         2.04
+     convnext_tiny test_completo E_filtrada_completa         3     7327    1874     97.33         0.19     94.94         0.66          -0.77         1.48
+     convnext_tiny   test_limpio    A_cruda_completa         3     9593    1702     98.67         0.30     97.05         0.70           0.00         0.00
+     convnext_tiny   test_limpio           B_recorte         3     9195    1702     98.55         0.49     96.52         0.71          -0.52         1.15
+     convnext_tiny   test_limpio            C_curada         3     7327    1702     98.88         0.06     97.38         0.43           0.34         1.07
+     convnext_tiny   test_limpio D_control_aleatorio         3     7327    1702     98.67         0.84     97.52         1.58           0.48         1.76
+     convnext_tiny   test_limpio E_filtrada_completa         3     7327    1702     98.51         0.19     96.31         0.53          -0.74         1.20
+   efficientnet_b0 test_completo    A_cruda_completa         3     9593    1874     97.88         0.06     96.44         0.35           0.00         0.00
+   efficientnet_b0 test_completo           B_recorte         3     9195    1874     97.21         0.08     95.36         0.73          -1.09         1.05
+   efficientnet_b0 test_completo            C_curada         3     7327    1874     96.71         0.16     94.60         0.36          -1.84         0.07
+   efficientnet_b0 test_completo D_control_aleatorio         3     7327    1874     96.62         0.03     94.23         0.50          -2.21         0.59
+   efficientnet_b0 test_completo E_filtrada_completa         3     7327    1874     97.47         0.30     95.68         0.57          -0.76         0.35
+   efficientnet_b0   test_limpio    A_cruda_completa         3     9593    1702     98.67         0.03     97.36         0.24           0.00         0.00
+   efficientnet_b0   test_limpio           B_recorte         3     9195    1702     99.16         0.12     97.93         0.69           0.57         0.92
+   efficientnet_b0   test_limpio            C_curada         3     7327    1702     98.84         0.09     97.39         0.08           0.03         0.20
+   efficientnet_b0   test_limpio D_control_aleatorio         3     7327    1702     98.69         0.12     96.93         0.63          -0.43         0.72
+   efficientnet_b0   test_limpio E_filtrada_completa         3     7327    1702     98.63         0.09     97.32         0.53          -0.05         0.46
+mobilenet_v3_large test_completo    A_cruda_completa        10     9593    1874     97.29         0.34     95.16         0.72           0.00         0.00
+mobilenet_v3_large test_completo           B_recorte        10     9195    1874     96.68         0.27     94.34         0.48          -0.82         0.84
+mobilenet_v3_large test_completo            C_curada        10     7327    1874     96.48         0.15     94.19         0.38          -0.97         0.85
+mobilenet_v3_large test_completo D_control_aleatorio        10     7327    1874     96.32         0.38     93.34         0.73          -1.81         1.08
+mobilenet_v3_large test_completo E_filtrada_completa        10     7327    1874     96.71         0.53     94.25         1.03          -0.91         1.14
+mobilenet_v3_large   test_limpio    A_cruda_completa        10     9593    1702     98.38         0.29     96.44         0.63           0.00         0.00
+mobilenet_v3_large   test_limpio           B_recorte        10     9195    1702     98.75         0.17     97.21         0.38           0.76         0.76
+mobilenet_v3_large   test_limpio            C_curada        10     7327    1702     98.71         0.15     97.11         0.40           0.66         0.73
+mobilenet_v3_large   test_limpio D_control_aleatorio        10     7327    1702     98.41         0.42     96.21         0.92          -0.24         1.09
+mobilenet_v3_large   test_limpio E_filtrada_completa        10     7327    1702     97.97         0.42     95.82         0.87          -0.62         0.91
+
+Guardado en /mnt/c/Users/diaz/Documents/aves_proyecto/fase1_ecocurator/resultados/tabla_resultados.csv
+test_limpio: 1702 imagenes con caja | 19 clases | azar = 5.3 %
+  A_cruda_completa       s0  original  98.2  solo ave  93.4  solo fondo  42.6  | energia en caja  71.4 %  (caja = 35.8 % de la imagen)
+  A_cruda_completa       s1  original  98.6  solo ave  95.0  solo fondo  46.1  | energia en caja  66.7 %  (caja = 35.8 % de la imagen)
+  A_cruda_completa       s2  original  98.5  solo ave  94.2  solo fondo  45.4  | energia en caja  70.0 %  (caja = 35.8 % de la imagen)
+  A_cruda_completa       s3  original  98.5  solo ave  94.0  solo fondo  46.5  | energia en caja  68.2 %  (caja = 35.8 % de la imagen)
+  A_cruda_completa       s4  original  98.7  solo ave  94.9  solo fondo  48.2  | energia en caja  65.2 %  (caja = 35.8 % de la imagen)
+  A_cruda_completa       s5  original  97.9  solo ave  92.5  solo fondo  41.4  | energia en caja  74.8 %  (caja = 35.8 % de la imagen)
+  A_cruda_completa       s6  original  98.2  solo ave  92.4  solo fondo  40.1  | energia en caja  73.8 %  (caja = 35.8 % de la imagen)
+  A_cruda_completa       s7  original  98.0  solo ave  93.9  solo fondo  42.1  | energia en caja  70.0 %  (caja = 35.8 % de la imagen)
+  A_cruda_completa       s8  original  98.4  solo ave  92.7  solo fondo  43.2  | energia en caja  67.6 %  (caja = 35.8 % de la imagen)
+  A_cruda_completa       s9  original  98.8  solo ave  94.4  solo fondo  47.3  | energia en caja  66.0 %  (caja = 35.8 % de la imagen)
+  B_recorte              s0  original  98.8  solo ave  98.5  solo fondo  17.8  | energia en caja  86.2 %  (caja = 58.5 % de la imagen)
+  B_recorte              s1  original  98.9  solo ave  98.6  solo fondo  17.6  | energia en caja  86.5 %  (caja = 58.5 % de la imagen)
+  B_recorte              s2  original  98.9  solo ave  98.5  solo fondo  21.9  | energia en caja  84.5 %  (caja = 58.5 % de la imagen)
+  B_recorte              s3  original  98.5  solo ave  98.0  solo fondo  16.7  | energia en caja  89.3 %  (caja = 58.5 % de la imagen)
+  B_recorte              s4  original  98.5  solo ave  98.1  solo fondo  19.9  | energia en caja  88.7 %  (caja = 58.5 % de la imagen)
+  B_recorte              s5  original  98.6  solo ave  97.8  solo fondo  23.4  | energia en caja  86.5 %  (caja = 58.5 % de la imagen)
+  B_recorte              s6  original  98.9  solo ave  98.9  solo fondo  21.6  | energia en caja  83.3 %  (caja = 58.5 % de la imagen)
+  B_recorte              s7  original  98.7  solo ave  98.5  solo fondo  19.0  | energia en caja  86.0 %  (caja = 58.5 % de la imagen)
+  B_recorte              s8  original  98.8  solo ave  98.4  solo fondo  26.3  | energia en caja  86.6 %  (caja = 58.5 % de la imagen)
+  B_recorte              s9  original  98.8  solo ave  98.8  solo fondo  19.8  | energia en caja  83.8 %  (caja = 58.5 % de la imagen)
+  C_curada               s0  original  98.8  solo ave  98.0  solo fondo  20.2  | energia en caja  89.3 %  (caja = 58.5 % de la imagen)
+  C_curada               s1  original  98.5  solo ave  97.6  solo fondo  25.3  | energia en caja  87.9 %  (caja = 58.5 % de la imagen)
+  C_curada               s2  original  98.8  solo ave  97.5  solo fondo  23.1  | energia en caja  87.6 %  (caja = 58.5 % de la imagen)
+  C_curada               s3  original  98.5  solo ave  98.4  solo fondo  12.5  | energia en caja  86.3 %  (caja = 58.5 % de la imagen)
+  C_curada               s4  original  98.5  solo ave  98.3  solo fondo  21.8  | energia en caja  88.5 %  (caja = 58.5 % de la imagen)
+  C_curada               s5  original  98.8  solo ave  98.6  solo fondo  19.6  | energia en caja  83.2 %  (caja = 58.5 % de la imagen)
+  C_curada               s6  original  98.8  solo ave  98.0  solo fondo  15.4  | energia en caja  87.8 %  (caja = 58.5 % de la imagen)
+  C_curada               s7  original  98.6  solo ave  97.8  solo fondo  15.0  | energia en caja  89.0 %  (caja = 58.5 % de la imagen)
+  C_curada               s8  original  98.8  solo ave  98.4  solo fondo  22.2  | energia en caja  85.7 %  (caja = 58.5 % de la imagen)
+  C_curada               s9  original  98.9  solo ave  97.8  solo fondo  19.6  | energia en caja  86.8 %  (caja = 58.5 % de la imagen)
+  D_control_aleatorio    s0  original  98.1  solo ave  97.5  solo fondo  25.8  | energia en caja  88.5 %  (caja = 58.5 % de la imagen)
+  D_control_aleatorio    s1  original  98.6  solo ave  98.0  solo fondo  21.2  | energia en caja  84.4 %  (caja = 58.5 % de la imagen)
+  D_control_aleatorio    s2  original  98.3  solo ave  97.9  solo fondo  27.6  | energia en caja  86.3 %  (caja = 58.5 % de la imagen)
+  D_control_aleatorio    s3  original  98.2  solo ave  97.5  solo fondo  17.2  | energia en caja  87.3 %  (caja = 58.5 % de la imagen)
+  D_control_aleatorio    s4  original  98.4  solo ave  98.2  solo fondo  20.5  | energia en caja  88.4 %  (caja = 58.5 % de la imagen)
+  D_control_aleatorio    s5  original  98.9  solo ave  98.5  solo fondo  20.8  | energia en caja  83.7 %  (caja = 58.5 % de la imagen)
+  D_control_aleatorio    s6  original  99.0  solo ave  98.5  solo fondo  15.1  | energia en caja  83.8 %  (caja = 58.5 % de la imagen)
+  D_control_aleatorio    s7  original  97.6  solo ave  97.2  solo fondo  19.0  | energia en caja  89.3 %  (caja = 58.5 % de la imagen)
+  D_control_aleatorio    s8  original  98.4  solo ave  98.2  solo fondo  19.0  | energia en caja  84.4 %  (caja = 58.5 % de la imagen)
+  D_control_aleatorio    s9  original  98.6  solo ave  98.5  solo fondo  17.9  | energia en caja  86.8 %  (caja = 58.5 % de la imagen)
+  E_filtrada_completa    s0  original  97.6  solo ave  92.9  solo fondo  46.3  | energia en caja  72.9 %  (caja = 35.8 % de la imagen)
+  E_filtrada_completa    s1  original  97.6  solo ave  92.2  solo fondo  43.7  | energia en caja  74.5 %  (caja = 35.8 % de la imagen)
+  E_filtrada_completa    s2  original  98.1  solo ave  93.2  solo fondo  44.2  | energia en caja  74.9 %  (caja = 35.8 % de la imagen)
+  E_filtrada_completa    s3  original  98.4  solo ave  93.8  solo fondo  46.7  | energia en caja  71.1 %  (caja = 35.8 % de la imagen)
+  E_filtrada_completa    s4  original  97.9  solo ave  93.4  solo fondo  43.0  | energia en caja  74.2 %  (caja = 35.8 % de la imagen)
+  E_filtrada_completa    s5  original  98.1  solo ave  94.2  solo fondo  47.9  | energia en caja  67.9 %  (caja = 35.8 % de la imagen)
+  E_filtrada_completa    s6  original  97.4  solo ave  93.4  solo fondo  39.8  | energia en caja  75.2 %  (caja = 35.8 % de la imagen)
+  E_filtrada_completa    s7  original  98.5  solo ave  94.9  solo fondo  47.4  | energia en caja  66.4 %  (caja = 35.8 % de la imagen)
+  E_filtrada_completa    s8  original  97.5  solo ave  93.8  solo fondo  42.2  | energia en caja  73.8 %  (caja = 35.8 % de la imagen)
+  E_filtrada_completa    s9  original  98.6  solo ave  93.3  solo fondo  46.5  | energia en caja  64.5 %  (caja = 35.8 % de la imagen)
+
+                                accuracy       macro_f1      
+                                   mean   std     mean   std
+condicion           variante                                
+A_cruda_completa    original      98.38  0.30    96.48  0.63
+                    solo_ave      93.73  0.97    89.28  1.54
+                    solo_fondo    44.28  2.76    35.97  2.07
+B_recorte           original      98.75  0.17    97.21  0.38
+                    solo_ave      98.41  0.35    96.86  0.66
+                    solo_fondo    20.40  2.94    17.58  1.87
+C_curada            original      98.71  0.15    97.11  0.40
+                    solo_ave      98.05  0.35    95.83  0.59
+                    solo_fondo    19.47  4.02    16.30  2.38
+D_control_aleatorio original      98.41  0.42    96.21  0.92
+                    solo_ave      98.00  0.46    95.55  1.03
+                    solo_fondo    20.40  3.80    17.39  3.04
+E_filtrada_completa original      97.97  0.44    95.84  0.88
+                    solo_ave      93.52  0.74    88.79  1.44
+                    solo_fondo    44.78  2.63    35.02  2.60 
+
+                     energia_en_caja       area_caja      concentracion      
+                               mean   std      mean  std          mean   std
+condicion                                                                   
+A_cruda_completa              69.37  3.24     35.83  0.0          2.66  0.14
+B_recorte                     86.16  1.93     58.51  0.0          1.56  0.04
+C_curada                      87.22  1.81     58.51  0.0          1.58  0.03
+D_control_aleatorio           86.28  2.12     58.51  0.0          1.56  0.04
+E_filtrada_completa           71.54  3.90     35.83  0.0          2.76  0.16
+
+Panel: /mnt/c/Users/diaz/Documents/aves_proyecto/fase1_ecocurator/resultados/explicabilidad/panel_gradcam_mobilenet_v3_large.png
+Tablas en /mnt/c/Users/diaz/Documents/aves_proyecto/fase1_ecocurator/resultados/explicabilidad
+test_limpio: 1702 imagenes con caja | dispositivo cuda
+  mobilenet_v3_large   A_cruda_completa       s0 | entrada completa | solo fondo  42.6 % (caja = 35.8 % de la entrada)
+  mobilenet_v3_large   A_cruda_completa       s0 | entrada recorte  | solo fondo  33.2 % (caja = 58.5 % de la entrada)
+  mobilenet_v3_large   A_cruda_completa       s1 | entrada completa | solo fondo  46.1 % (caja = 35.8 % de la entrada)
+  mobilenet_v3_large   A_cruda_completa       s1 | entrada recorte  | solo fondo  40.4 % (caja = 58.5 % de la entrada)
+  mobilenet_v3_large   A_cruda_completa       s2 | entrada completa | solo fondo  45.4 % (caja = 35.8 % de la entrada)
+  mobilenet_v3_large   A_cruda_completa       s2 | entrada recorte  | solo fondo  39.3 % (caja = 58.5 % de la entrada)
+  mobilenet_v3_large   A_cruda_completa       s3 | entrada completa | solo fondo  46.5 % (caja = 35.8 % de la entrada)
+  mobilenet_v3_large   A_cruda_completa       s3 | entrada recorte  | solo fondo  40.4 % (caja = 58.5 % de la entrada)
+  mobilenet_v3_large   A_cruda_completa       s4 | entrada completa | solo fondo  48.2 % (caja = 35.8 % de la entrada)
+  mobilenet_v3_large   A_cruda_completa       s4 | entrada recorte  | solo fondo  39.4 % (caja = 58.5 % de la entrada)
+  mobilenet_v3_large   A_cruda_completa       s5 | entrada completa | solo fondo  41.4 % (caja = 35.8 % de la entrada)
+  mobilenet_v3_large   A_cruda_completa       s5 | entrada recorte  | solo fondo  33.8 % (caja = 58.5 % de la entrada)
+  mobilenet_v3_large   A_cruda_completa       s6 | entrada completa | solo fondo  40.1 % (caja = 35.8 % de la entrada)
+  mobilenet_v3_large   A_cruda_completa       s6 | entrada recorte  | solo fondo  33.0 % (caja = 58.5 % de la entrada)
+  mobilenet_v3_large   A_cruda_completa       s7 | entrada completa | solo fondo  42.1 % (caja = 35.8 % de la entrada)
+  mobilenet_v3_large   A_cruda_completa       s7 | entrada recorte  | solo fondo  34.1 % (caja = 58.5 % de la entrada)
+  mobilenet_v3_large   A_cruda_completa       s8 | entrada completa | solo fondo  43.2 % (caja = 35.8 % de la entrada)
+  mobilenet_v3_large   A_cruda_completa       s8 | entrada recorte  | solo fondo  33.6 % (caja = 58.5 % de la entrada)
+  mobilenet_v3_large   A_cruda_completa       s9 | entrada completa | solo fondo  47.3 % (caja = 35.8 % de la entrada)
+  mobilenet_v3_large   A_cruda_completa       s9 | entrada recorte  | solo fondo  39.8 % (caja = 58.5 % de la entrada)
+  mobilenet_v3_large   B_recorte              s0 | entrada completa | solo fondo  22.8 % (caja = 35.8 % de la entrada)
+  mobilenet_v3_large   B_recorte              s0 | entrada recorte  | solo fondo  17.8 % (caja = 58.5 % de la entrada)
+  mobilenet_v3_large   B_recorte              s1 | entrada completa | solo fondo  20.9 % (caja = 35.8 % de la entrada)
+  mobilenet_v3_large   B_recorte              s1 | entrada recorte  | solo fondo  17.6 % (caja = 58.5 % de la entrada)
+  mobilenet_v3_large   B_recorte              s2 | entrada completa | solo fondo  23.1 % (caja = 35.8 % de la entrada)
+  mobilenet_v3_large   B_recorte              s2 | entrada recorte  | solo fondo  21.9 % (caja = 58.5 % de la entrada)
+  mobilenet_v3_large   B_recorte              s3 | entrada completa | solo fondo  20.7 % (caja = 35.8 % de la entrada)
+  mobilenet_v3_large   B_recorte              s3 | entrada recorte  | solo fondo  16.7 % (caja = 58.5 % de la entrada)
+  mobilenet_v3_large   B_recorte              s4 | entrada completa | solo fondo  21.2 % (caja = 35.8 % de la entrada)
+  mobilenet_v3_large   B_recorte              s4 | entrada recorte  | solo fondo  19.9 % (caja = 58.5 % de la entrada)
+  mobilenet_v3_large   B_recorte              s5 | entrada completa | solo fondo  26.2 % (caja = 35.8 % de la entrada)
+  mobilenet_v3_large   B_recorte              s5 | entrada recorte  | solo fondo  23.4 % (caja = 58.5 % de la entrada)
+  mobilenet_v3_large   B_recorte              s6 | entrada completa | solo fondo  25.3 % (caja = 35.8 % de la entrada)
+  mobilenet_v3_large   B_recorte              s6 | entrada recorte  | solo fondo  21.6 % (caja = 58.5 % de la entrada)
+  mobilenet_v3_large   B_recorte              s7 | entrada completa | solo fondo  23.2 % (caja = 35.8 % de la entrada)
+  mobilenet_v3_large   B_recorte              s7 | entrada recorte  | solo fondo  19.0 % (caja = 58.5 % de la entrada)
+  mobilenet_v3_large   B_recorte              s8 | entrada completa | solo fondo  27.1 % (caja = 35.8 % de la entrada)
+  mobilenet_v3_large   B_recorte              s8 | entrada recorte  | solo fondo  26.3 % (caja = 58.5 % de la entrada)
+  mobilenet_v3_large   B_recorte              s9 | entrada completa | solo fondo  21.8 % (caja = 35.8 % de la entrada)
+  mobilenet_v3_large   B_recorte              s9 | entrada recorte  | solo fondo  19.8 % (caja = 58.5 % de la entrada)
+  mobilenet_v3_large   C_curada               s0 | entrada completa | solo fondo  22.0 % (caja = 35.8 % de la entrada)
+  mobilenet_v3_large   C_curada               s0 | entrada recorte  | solo fondo  20.2 % (caja = 58.5 % de la entrada)
+  mobilenet_v3_large   C_curada               s1 | entrada completa | solo fondo  26.4 % (caja = 35.8 % de la entrada)
+  mobilenet_v3_large   C_curada               s1 | entrada recorte  | solo fondo  25.3 % (caja = 58.5 % de la entrada)
+  mobilenet_v3_large   C_curada               s2 | entrada completa | solo fondo  24.4 % (caja = 35.8 % de la entrada)
+  mobilenet_v3_large   C_curada               s2 | entrada recorte  | solo fondo  23.1 % (caja = 58.5 % de la entrada)
+  mobilenet_v3_large   C_curada               s3 | entrada completa | solo fondo  17.7 % (caja = 35.8 % de la entrada)
+  mobilenet_v3_large   C_curada               s3 | entrada recorte  | solo fondo  12.5 % (caja = 58.5 % de la entrada)
+  mobilenet_v3_large   C_curada               s4 | entrada completa | solo fondo  23.1 % (caja = 35.8 % de la entrada)
+  mobilenet_v3_large   C_curada               s4 | entrada recorte  | solo fondo  21.8 % (caja = 58.5 % de la entrada)
+  mobilenet_v3_large   C_curada               s5 | entrada completa | solo fondo  22.1 % (caja = 35.8 % de la entrada)
+  mobilenet_v3_large   C_curada               s5 | entrada recorte  | solo fondo  19.6 % (caja = 58.5 % de la entrada)
+  mobilenet_v3_large   C_curada               s6 | entrada completa | solo fondo  17.7 % (caja = 35.8 % de la entrada)
+  mobilenet_v3_large   C_curada               s6 | entrada recorte  | solo fondo  15.4 % (caja = 58.5 % de la entrada)
+  mobilenet_v3_large   C_curada               s7 | entrada completa | solo fondo  16.3 % (caja = 35.8 % de la entrada)
+  mobilenet_v3_large   C_curada               s7 | entrada recorte  | solo fondo  15.0 % (caja = 58.5 % de la entrada)
+  mobilenet_v3_large   C_curada               s8 | entrada completa | solo fondo  23.4 % (caja = 35.8 % de la entrada)
+  mobilenet_v3_large   C_curada               s8 | entrada recorte  | solo fondo  22.2 % (caja = 58.5 % de la entrada)
+  mobilenet_v3_large   C_curada               s9 | entrada completa | solo fondo  22.6 % (caja = 35.8 % de la entrada)
+  mobilenet_v3_large   C_curada               s9 | entrada recorte  | solo fondo  19.6 % (caja = 58.5 % de la entrada)
+  mobilenet_v3_large   D_control_aleatorio    s0 | entrada completa | solo fondo  27.1 % (caja = 35.8 % de la entrada)
+  mobilenet_v3_large   D_control_aleatorio    s0 | entrada recorte  | solo fondo  25.8 % (caja = 58.5 % de la entrada)
+  mobilenet_v3_large   D_control_aleatorio    s1 | entrada completa | solo fondo  23.6 % (caja = 35.8 % de la entrada)
+  mobilenet_v3_large   D_control_aleatorio    s1 | entrada recorte  | solo fondo  21.2 % (caja = 58.5 % de la entrada)
+  mobilenet_v3_large   D_control_aleatorio    s2 | entrada completa | solo fondo  27.4 % (caja = 35.8 % de la entrada)
+  mobilenet_v3_large   D_control_aleatorio    s2 | entrada recorte  | solo fondo  27.6 % (caja = 58.5 % de la entrada)
+  mobilenet_v3_large   D_control_aleatorio    s3 | entrada completa | solo fondo  20.6 % (caja = 35.8 % de la entrada)
+  mobilenet_v3_large   D_control_aleatorio    s3 | entrada recorte  | solo fondo  17.2 % (caja = 58.5 % de la entrada)
+  mobilenet_v3_large   D_control_aleatorio    s4 | entrada completa | solo fondo  23.7 % (caja = 35.8 % de la entrada)
+  mobilenet_v3_large   D_control_aleatorio    s4 | entrada recorte  | solo fondo  20.5 % (caja = 58.5 % de la entrada)
+  mobilenet_v3_large   D_control_aleatorio    s5 | entrada completa | solo fondo  22.7 % (caja = 35.8 % de la entrada)
+  mobilenet_v3_large   D_control_aleatorio    s5 | entrada recorte  | solo fondo  20.8 % (caja = 58.5 % de la entrada)
+  mobilenet_v3_large   D_control_aleatorio    s6 | entrada completa | solo fondo  18.0 % (caja = 35.8 % de la entrada)
+  mobilenet_v3_large   D_control_aleatorio    s6 | entrada recorte  | solo fondo  15.1 % (caja = 58.5 % de la entrada)
+  mobilenet_v3_large   D_control_aleatorio    s7 | entrada completa | solo fondo  22.4 % (caja = 35.8 % de la entrada)
+  mobilenet_v3_large   D_control_aleatorio    s7 | entrada recorte  | solo fondo  19.0 % (caja = 58.5 % de la entrada)
+  mobilenet_v3_large   D_control_aleatorio    s8 | entrada completa | solo fondo  21.4 % (caja = 35.8 % de la entrada)
+  mobilenet_v3_large   D_control_aleatorio    s8 | entrada recorte  | solo fondo  19.0 % (caja = 58.5 % de la entrada)
+  mobilenet_v3_large   D_control_aleatorio    s9 | entrada completa | solo fondo  21.2 % (caja = 35.8 % de la entrada)
+  mobilenet_v3_large   D_control_aleatorio    s9 | entrada recorte  | solo fondo  17.9 % (caja = 58.5 % de la entrada)
+  mobilenet_v3_large   E_filtrada_completa    s0 | entrada completa | solo fondo  46.3 % (caja = 35.8 % de la entrada)
+  mobilenet_v3_large   E_filtrada_completa    s0 | entrada recorte  | solo fondo  37.7 % (caja = 58.5 % de la entrada)
+  mobilenet_v3_large   E_filtrada_completa    s1 | entrada completa | solo fondo  43.7 % (caja = 35.8 % de la entrada)
+  mobilenet_v3_large   E_filtrada_completa    s1 | entrada recorte  | solo fondo  35.0 % (caja = 58.5 % de la entrada)
+  mobilenet_v3_large   E_filtrada_completa    s2 | entrada completa | solo fondo  44.2 % (caja = 35.8 % de la entrada)
+  mobilenet_v3_large   E_filtrada_completa    s2 | entrada recorte  | solo fondo  37.3 % (caja = 58.5 % de la entrada)
+  mobilenet_v3_large   E_filtrada_completa    s3 | entrada completa | solo fondo  46.7 % (caja = 35.8 % de la entrada)
+  mobilenet_v3_large   E_filtrada_completa    s3 | entrada recorte  | solo fondo  38.1 % (caja = 58.5 % de la entrada)
+  mobilenet_v3_large   E_filtrada_completa    s4 | entrada completa | solo fondo  43.0 % (caja = 35.8 % de la entrada)
+  mobilenet_v3_large   E_filtrada_completa    s4 | entrada recorte  | solo fondo  36.4 % (caja = 58.5 % de la entrada)
+  mobilenet_v3_large   E_filtrada_completa    s5 | entrada completa | solo fondo  47.9 % (caja = 35.8 % de la entrada)
+  mobilenet_v3_large   E_filtrada_completa    s5 | entrada recorte  | solo fondo  39.0 % (caja = 58.5 % de la entrada)
+  mobilenet_v3_large   E_filtrada_completa    s6 | entrada completa | solo fondo  39.8 % (caja = 35.8 % de la entrada)
+  mobilenet_v3_large   E_filtrada_completa    s6 | entrada recorte  | solo fondo  34.4 % (caja = 58.5 % de la entrada)
+  mobilenet_v3_large   E_filtrada_completa    s7 | entrada completa | solo fondo  47.4 % (caja = 35.8 % de la entrada)
+  mobilenet_v3_large   E_filtrada_completa    s7 | entrada recorte  | solo fondo  35.5 % (caja = 58.5 % de la entrada)
+  mobilenet_v3_large   E_filtrada_completa    s8 | entrada completa | solo fondo  42.2 % (caja = 35.8 % de la entrada)
+  mobilenet_v3_large   E_filtrada_completa    s8 | entrada recorte  | solo fondo  35.8 % (caja = 58.5 % de la entrada)
+  mobilenet_v3_large   E_filtrada_completa    s9 | entrada completa | solo fondo  46.5 % (caja = 35.8 % de la entrada)
+  mobilenet_v3_large   E_filtrada_completa    s9 | entrada recorte  | solo fondo  39.4 % (caja = 58.5 % de la entrada)
+  efficientnet_b0      A_cruda_completa       s0 | entrada completa | solo fondo  43.9 % (caja = 35.8 % de la entrada)
+  efficientnet_b0      A_cruda_completa       s0 | entrada recorte  | solo fondo  39.1 % (caja = 58.5 % de la entrada)
+  efficientnet_b0      A_cruda_completa       s1 | entrada completa | solo fondo  40.4 % (caja = 35.8 % de la entrada)
+  efficientnet_b0      A_cruda_completa       s1 | entrada recorte  | solo fondo  32.7 % (caja = 58.5 % de la entrada)
+  efficientnet_b0      A_cruda_completa       s2 | entrada completa | solo fondo  38.1 % (caja = 35.8 % de la entrada)
+  efficientnet_b0      A_cruda_completa       s2 | entrada recorte  | solo fondo  30.0 % (caja = 58.5 % de la entrada)
+  (faltan pesos: A_cruda_completa__efficientnet_b0__s3.pt)
+  (faltan pesos: A_cruda_completa__efficientnet_b0__s4.pt)
+  (faltan pesos: A_cruda_completa__efficientnet_b0__s5.pt)
+  (faltan pesos: A_cruda_completa__efficientnet_b0__s6.pt)
+  (faltan pesos: A_cruda_completa__efficientnet_b0__s7.pt)
+  (faltan pesos: A_cruda_completa__efficientnet_b0__s8.pt)
+  (faltan pesos: A_cruda_completa__efficientnet_b0__s9.pt)
+  efficientnet_b0      B_recorte              s0 | entrada completa | solo fondo  20.5 % (caja = 35.8 % de la entrada)
+  efficientnet_b0      B_recorte              s0 | entrada recorte  | solo fondo  18.9 % (caja = 58.5 % de la entrada)
+  efficientnet_b0      B_recorte              s1 | entrada completa | solo fondo  18.3 % (caja = 35.8 % de la entrada)
+  efficientnet_b0      B_recorte              s1 | entrada recorte  | solo fondo  18.4 % (caja = 58.5 % de la entrada)
+  efficientnet_b0      B_recorte              s2 | entrada completa | solo fondo  20.7 % (caja = 35.8 % de la entrada)
+  efficientnet_b0      B_recorte              s2 | entrada recorte  | solo fondo  18.0 % (caja = 58.5 % de la entrada)
+  (faltan pesos: B_recorte__efficientnet_b0__s3.pt)
+  (faltan pesos: B_recorte__efficientnet_b0__s4.pt)
+  (faltan pesos: B_recorte__efficientnet_b0__s5.pt)
+  (faltan pesos: B_recorte__efficientnet_b0__s6.pt)
+  (faltan pesos: B_recorte__efficientnet_b0__s7.pt)
+  (faltan pesos: B_recorte__efficientnet_b0__s8.pt)
+  (faltan pesos: B_recorte__efficientnet_b0__s9.pt)
+  efficientnet_b0      C_curada               s0 | entrada completa | solo fondo  18.7 % (caja = 35.8 % de la entrada)
+  efficientnet_b0      C_curada               s0 | entrada recorte  | solo fondo  17.4 % (caja = 58.5 % de la entrada)
+  efficientnet_b0      C_curada               s1 | entrada completa | solo fondo  22.2 % (caja = 35.8 % de la entrada)
+  efficientnet_b0      C_curada               s1 | entrada recorte  | solo fondo  20.5 % (caja = 58.5 % de la entrada)
+  efficientnet_b0      C_curada               s2 | entrada completa | solo fondo  17.3 % (caja = 35.8 % de la entrada)
+  efficientnet_b0      C_curada               s2 | entrada recorte  | solo fondo  16.0 % (caja = 58.5 % de la entrada)
+  (faltan pesos: C_curada__efficientnet_b0__s3.pt)
+  (faltan pesos: C_curada__efficientnet_b0__s4.pt)
+  (faltan pesos: C_curada__efficientnet_b0__s5.pt)
+  (faltan pesos: C_curada__efficientnet_b0__s6.pt)
+  (faltan pesos: C_curada__efficientnet_b0__s7.pt)
+  (faltan pesos: C_curada__efficientnet_b0__s8.pt)
+  (faltan pesos: C_curada__efficientnet_b0__s9.pt)
+  efficientnet_b0      D_control_aleatorio    s0 | entrada completa | solo fondo  22.0 % (caja = 35.8 % de la entrada)
+  efficientnet_b0      D_control_aleatorio    s0 | entrada recorte  | solo fondo  20.0 % (caja = 58.5 % de la entrada)
+  efficientnet_b0      D_control_aleatorio    s1 | entrada completa | solo fondo  19.0 % (caja = 35.8 % de la entrada)
+  efficientnet_b0      D_control_aleatorio    s1 | entrada recorte  | solo fondo  17.7 % (caja = 58.5 % de la entrada)
+  efficientnet_b0      D_control_aleatorio    s2 | entrada completa | solo fondo  20.2 % (caja = 35.8 % de la entrada)
+  efficientnet_b0      D_control_aleatorio    s2 | entrada recorte  | solo fondo  17.5 % (caja = 58.5 % de la entrada)
+  (faltan pesos: D_control_aleatorio__efficientnet_b0__s3.pt)
+  (faltan pesos: D_control_aleatorio__efficientnet_b0__s4.pt)
+  (faltan pesos: D_control_aleatorio__efficientnet_b0__s5.pt)
+  (faltan pesos: D_control_aleatorio__efficientnet_b0__s6.pt)
+  (faltan pesos: D_control_aleatorio__efficientnet_b0__s7.pt)
+  (faltan pesos: D_control_aleatorio__efficientnet_b0__s8.pt)
+  (faltan pesos: D_control_aleatorio__efficientnet_b0__s9.pt)
+  efficientnet_b0      E_filtrada_completa    s0 | entrada completa | solo fondo  38.1 % (caja = 35.8 % de la entrada)
+  efficientnet_b0      E_filtrada_completa    s0 | entrada recorte  | solo fondo  31.1 % (caja = 58.5 % de la entrada)
+  efficientnet_b0      E_filtrada_completa    s1 | entrada completa | solo fondo  42.8 % (caja = 35.8 % de la entrada)
+  efficientnet_b0      E_filtrada_completa    s1 | entrada recorte  | solo fondo  36.9 % (caja = 58.5 % de la entrada)
+  efficientnet_b0      E_filtrada_completa    s2 | entrada completa | solo fondo  44.2 % (caja = 35.8 % de la entrada)
+  efficientnet_b0      E_filtrada_completa    s2 | entrada recorte  | solo fondo  37.2 % (caja = 58.5 % de la entrada)
+  (faltan pesos: E_filtrada_completa__efficientnet_b0__s3.pt)
+  (faltan pesos: E_filtrada_completa__efficientnet_b0__s4.pt)
+  (faltan pesos: E_filtrada_completa__efficientnet_b0__s5.pt)
+  (faltan pesos: E_filtrada_completa__efficientnet_b0__s6.pt)
+  (faltan pesos: E_filtrada_completa__efficientnet_b0__s7.pt)
+  (faltan pesos: E_filtrada_completa__efficientnet_b0__s8.pt)
+  (faltan pesos: E_filtrada_completa__efficientnet_b0__s9.pt)
+  convnext_tiny        A_cruda_completa       s0 | entrada completa | solo fondo  33.5 % (caja = 35.8 % de la entrada)
+  convnext_tiny        A_cruda_completa       s0 | entrada recorte  | solo fondo  28.6 % (caja = 58.5 % de la entrada)
+  convnext_tiny        A_cruda_completa       s1 | entrada completa | solo fondo  34.0 % (caja = 35.8 % de la entrada)
+  convnext_tiny        A_cruda_completa       s1 | entrada recorte  | solo fondo  24.8 % (caja = 58.5 % de la entrada)
+  convnext_tiny        A_cruda_completa       s2 | entrada completa | solo fondo  42.2 % (caja = 35.8 % de la entrada)
+  convnext_tiny        A_cruda_completa       s2 | entrada recorte  | solo fondo  31.3 % (caja = 58.5 % de la entrada)
+  (faltan pesos: A_cruda_completa__convnext_tiny__s3.pt)
+  (faltan pesos: A_cruda_completa__convnext_tiny__s4.pt)
+  (faltan pesos: A_cruda_completa__convnext_tiny__s5.pt)
+  (faltan pesos: A_cruda_completa__convnext_tiny__s6.pt)
+  (faltan pesos: A_cruda_completa__convnext_tiny__s7.pt)
+  (faltan pesos: A_cruda_completa__convnext_tiny__s8.pt)
+  (faltan pesos: A_cruda_completa__convnext_tiny__s9.pt)
+  convnext_tiny        B_recorte              s0 | entrada completa | solo fondo  21.9 % (caja = 35.8 % de la entrada)
+  convnext_tiny        B_recorte              s0 | entrada recorte  | solo fondo  21.8 % (caja = 58.5 % de la entrada)
+  convnext_tiny        B_recorte              s1 | entrada completa | solo fondo  24.1 % (caja = 35.8 % de la entrada)
+  convnext_tiny        B_recorte              s1 | entrada recorte  | solo fondo  25.4 % (caja = 58.5 % de la entrada)
+  convnext_tiny        B_recorte              s2 | entrada completa | solo fondo  22.9 % (caja = 35.8 % de la entrada)
+  convnext_tiny        B_recorte              s2 | entrada recorte  | solo fondo  24.0 % (caja = 58.5 % de la entrada)
+  (faltan pesos: B_recorte__convnext_tiny__s3.pt)
+  (faltan pesos: B_recorte__convnext_tiny__s4.pt)
+  (faltan pesos: B_recorte__convnext_tiny__s5.pt)
+  (faltan pesos: B_recorte__convnext_tiny__s6.pt)
+  (faltan pesos: B_recorte__convnext_tiny__s7.pt)
+  (faltan pesos: B_recorte__convnext_tiny__s8.pt)
+  (faltan pesos: B_recorte__convnext_tiny__s9.pt)
+  convnext_tiny        C_curada               s0 | entrada completa | solo fondo  29.8 % (caja = 35.8 % de la entrada)
+  convnext_tiny        C_curada               s0 | entrada recorte  | solo fondo  30.0 % (caja = 58.5 % de la entrada)
+  convnext_tiny        C_curada               s1 | entrada completa | solo fondo  23.1 % (caja = 35.8 % de la entrada)
+  convnext_tiny        C_curada               s1 | entrada recorte  | solo fondo  23.5 % (caja = 58.5 % de la entrada)
+  convnext_tiny        C_curada               s2 | entrada completa | solo fondo  24.3 % (caja = 35.8 % de la entrada)
+  convnext_tiny        C_curada               s2 | entrada recorte  | solo fondo  23.9 % (caja = 58.5 % de la entrada)
+  (faltan pesos: C_curada__convnext_tiny__s3.pt)
+  (faltan pesos: C_curada__convnext_tiny__s4.pt)
+  (faltan pesos: C_curada__convnext_tiny__s5.pt)
+  (faltan pesos: C_curada__convnext_tiny__s6.pt)
+  (faltan pesos: C_curada__convnext_tiny__s7.pt)
+  (faltan pesos: C_curada__convnext_tiny__s8.pt)
+  (faltan pesos: C_curada__convnext_tiny__s9.pt)
+  convnext_tiny        D_control_aleatorio    s0 | entrada completa | solo fondo  25.4 % (caja = 35.8 % de la entrada)
+  convnext_tiny        D_control_aleatorio    s0 | entrada recorte  | solo fondo  20.9 % (caja = 58.5 % de la entrada)
+  convnext_tiny        D_control_aleatorio    s1 | entrada completa | solo fondo  20.7 % (caja = 35.8 % de la entrada)
+  convnext_tiny        D_control_aleatorio    s1 | entrada recorte  | solo fondo  20.9 % (caja = 58.5 % de la entrada)
+  convnext_tiny        D_control_aleatorio    s2 | entrada completa | solo fondo  24.6 % (caja = 35.8 % de la entrada)
+  convnext_tiny        D_control_aleatorio    s2 | entrada recorte  | solo fondo  22.6 % (caja = 58.5 % de la entrada)
+  (faltan pesos: D_control_aleatorio__convnext_tiny__s3.pt)
+  (faltan pesos: D_control_aleatorio__convnext_tiny__s4.pt)
+  (faltan pesos: D_control_aleatorio__convnext_tiny__s5.pt)
+  (faltan pesos: D_control_aleatorio__convnext_tiny__s6.pt)
+  (faltan pesos: D_control_aleatorio__convnext_tiny__s7.pt)
+  (faltan pesos: D_control_aleatorio__convnext_tiny__s8.pt)
+  (faltan pesos: D_control_aleatorio__convnext_tiny__s9.pt)
+  convnext_tiny        E_filtrada_completa    s0 | entrada completa | solo fondo  43.5 % (caja = 35.8 % de la entrada)
+  convnext_tiny        E_filtrada_completa    s0 | entrada recorte  | solo fondo  36.6 % (caja = 58.5 % de la entrada)
+  convnext_tiny        E_filtrada_completa    s1 | entrada completa | solo fondo  36.5 % (caja = 35.8 % de la entrada)
+  convnext_tiny        E_filtrada_completa    s1 | entrada recorte  | solo fondo  32.8 % (caja = 58.5 % de la entrada)
+  convnext_tiny        E_filtrada_completa    s2 | entrada completa | solo fondo  39.9 % (caja = 35.8 % de la entrada)
+  convnext_tiny        E_filtrada_completa    s2 | entrada recorte  | solo fondo  34.4 % (caja = 58.5 % de la entrada)
+  (faltan pesos: E_filtrada_completa__convnext_tiny__s3.pt)
+  (faltan pesos: E_filtrada_completa__convnext_tiny__s4.pt)
+  (faltan pesos: E_filtrada_completa__convnext_tiny__s5.pt)
+  (faltan pesos: E_filtrada_completa__convnext_tiny__s6.pt)
+  (faltan pesos: E_filtrada_completa__convnext_tiny__s7.pt)
+  (faltan pesos: E_filtrada_completa__convnext_tiny__s8.pt)
+  (faltan pesos: E_filtrada_completa__convnext_tiny__s9.pt)
+
+Exactitud con solo el fondo (%), por vista de evaluacion:
+                                                          mean  std  count
+modelo             vista_evaluacion condicion                            
+convnext_tiny      completa         A_cruda_completa     36.6  4.9      3
+                                    B_recorte            23.0  1.1      3
+                                    C_curada             25.8  3.5      3
+                                    D_control_aleatorio  23.5  2.5      3
+                                    E_filtrada_completa  40.0  3.5      3
+                   recorte          A_cruda_completa     28.2  3.3      3
+                                    B_recorte            23.7  1.8      3
+                                    C_curada             25.8  3.6      3
+                                    D_control_aleatorio  21.4  1.0      3
+                                    E_filtrada_completa  34.6  1.9      3
+efficientnet_b0    completa         A_cruda_completa     40.8  2.9      3
+                                    B_recorte            19.8  1.3      3
+                                    C_curada             19.4  2.5      3
+                                    D_control_aleatorio  20.4  1.5      3
+                                    E_filtrada_completa  41.7  3.2      3
+                   recorte          A_cruda_completa     33.9  4.7      3
+                                    B_recorte            18.4  0.4      3
+                                    C_curada             18.0  2.3      3
+                                    D_control_aleatorio  18.4  1.4      3
+                                    E_filtrada_completa  35.1  3.4      3
+mobilenet_v3_large completa         A_cruda_completa     44.3  2.8     10
+                                    B_recorte            23.2  2.3     10
+                                    C_curada             21.6  3.3     10
+                                    D_control_aleatorio  22.8  2.9     10
+                                    E_filtrada_completa  44.8  2.6     10
+                   recorte          A_cruda_completa     36.7  3.4     10
+                                    B_recorte            20.4  2.9     10
+                                    C_curada             19.5  4.0     10
+                                    D_control_aleatorio  20.4  3.8     10
+                                    E_filtrada_completa  36.9  1.7     10
+
+===== 2026-10-09 19:02:32 =====
+Entorno: {"python": "3.10.21", "sistema": "Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.39", "torch": "2.14.0", "torchvision": "0.29.0", "ultralytics": "8.4.164", "opencv-python": "5.0.0.93", "numpy": "2.2.6", "pandas": "2.3.3", "pillow": "12.3.0", "scikit-learn": "1.7.2", "cuda_disponible": true, "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU"}
+Manifiesto: 13353 fotos, 19 especies (4364 iNaturalist, 8989 Macaulay)
+
+Paso | esperadas | presentes | faltan | necesario para
+OK  01_extraer (fotos originales): 13353/13353 en /home/aves/datasets_shared/aves_tolima/raw  -> 01_extraer.py
+OK  03/10 (fotos reducidas): 13353/13353 en /home/aves/aves_fase1  -> 03_entrenar.py, 05, 09, 10 (salen de 01_extraer.py)
+OK  03/10 (recortes): 12989/12989 en /home/aves/aves_fase1  -> 03_entrenar.py, 10 (salen de 01_extraer.py)
+OK  06/07 (pesos de las 45 corridas): 81/45 en /home/aves/aves_fase1/modelos  -> 06_explicabilidad.py (salen de 03_entrenar.py)
+OK  11/12 (pesos de la prueba entre fuentes): 33/33 en /home/aves/aves_fase1/modelos_fuentes  -> 11 y 12 (salen de 10_prueba_fuentes.py)
+OK  04/07 (metricas de 45 corridas): 80/45 en /mnt/c/Users/diaz/Documents/aves_proyecto/fase1_ecocurator/resultados/entrenamientos  -> 04_resumir.py, 07_figuras.py
+OK  10 (corridas entre fuentes): 33/33 en /mnt/c/Users/diaz/Documents/aves_proyecto/fase1_ecocurator/resultados/prueba_fuentes  -> 11 y 12
+
+Guardado en resultados/verificacion_datos.json
+=== 2026-10-09 19:02:37 revision terminada

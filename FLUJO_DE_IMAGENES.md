@@ -8,14 +8,14 @@ versión de la imagen usa cada experimento. Todas las cifras salen de `resultado
 
 | Versión | Qué es | Tamaño | Dónde está | Quién la genera | Cuántas |
 |---|---|---|---|---|---|
-| **Original** | Fotografía tal como se descargó (sin modificar) | variable | `raw_root/<ESPECIE>/<archivo>` | descarga (`00b_reconstruir_dataset.py` la verifica) | 13.353 |
+| **Original** | Fotografía tal como se descargó (sin modificar) | variable | `raw_root/<ESPECIE>/<archivo>` | `00b_descargar_inaturalist.py` y `00c_macaulay.py`; `00d_verificar_dataset.py` la verifica | 13.353 |
 | **Completa reducida** | El original con el lado mayor ≤ 512 px, sin deformar (interpolación INTER_AREA). No se recorta nada | ≤ 512 px | `data_out/completa/<ESPECIE>/<archivo>` | `01_extraer.py` | 13.353 |
 | **Recorte** | Caja del ave detectada por YOLOv8m, ampliada un 10 %, convertida en cuadrado y con el lado ≤ 512 px | ≤ 512 px, cuadrado | `data_out/recorte/<ESPECIE>/<archivo>` | `01_extraer.py` | 12.989 (las demás no tienen caja válida) |
 | **Entrada a la red** | La completa o el recorte llevados a 224 × 224 y normalizados. **No se guarda en disco**, se calcula al cargar cada imagen | 224 × 224 | memoria | `03_entrenar.py` (`transformaciones`) | — |
 
 Existe además una quinta imagen interna, el recorte a 256 × 256, que **solo se usa para medir** nitidez y brillo y se descarta.
 
-`data_out` es `/home/aves/aves_fase1` en la configuración por defecto; `raw_root` es `/home/aves/datasets_shared/aves_tolima/raw`.
+`raw_root` es `originales/` y `data_out` es `datos_procesados/` en la configuración por defecto (rutas relativas a la carpeta del proyecto; en el estudio se usaron `/home/aves/datasets_shared/aves_tolima/raw` y `/home/aves/aves_fase1`).
 
 ## 2. De la descarga a la partición (qué se hace y qué se decide en cada paso)
 
@@ -102,8 +102,12 @@ Consecuencia: en la foto completa el recorte central puede cortar parte del ave 
 | Solo tablas, figuras y estadística | los CSV de `resultados/` | `04_resumir.py`, `07_figuras.py`, `11`/`12` (estos dos también necesitan los pesos) |
 | Cambiar umbrales de filtrado o la partición | `manifiesto.csv` | `02_filtrar_dividir.py` → `08_exportar_datasets.py` |
 | Todo, desde las fotografías | los 13.353 originales | `01_extraer.py` → `02` → `03` (o `correr_experimentos.sh`) → `04`, `06`, `07` → `10`, `11`, `12` |
-| Obtener los originales | `splits.csv` / `manifiesto.csv` | `00b_reconstruir_dataset.py`, `00c_extraer_clases.py` |
+| Obtener los originales | `datos/imagenes.csv` | `00a_preparar_dataset.py` → `00b_descargar_inaturalist.py` → `00c_macaulay.py` (solicitud e importación) → `00d_verificar_dataset.py` |
 | Comprobar que todo está | — | `verificar_datos.py` |
 
 Las fotografías pertenecen a sus autores. Para la evaluación del artículo se puede entregar un paquete de acceso
-restringido (`00d_empaquetar.py`) con las versiones completa reducida y recorte, las listas y las sumas SHA-256; no se publica.
+restringido (`15_empaquetar_revision.py`) con las versiones completa reducida y recorte, las listas y las sumas SHA-256; no se publica.
+
+La lista `datos/imagenes.csv` coincide con la del estudio en 10.251 fotografías; las otras 3.102 (de Macaulay Library,
+sin número de catálogo ni autor recuperables en el estudio) se reemplazaron por otras de la misma especie. Las cifras
+de este documento son las del estudio publicado.

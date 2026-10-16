@@ -35,7 +35,7 @@
     "06/07 (pesos de las 45 corridas)": {
       "ruta": "/home/aves/aves_fase1/modelos",
       "esperadas": 45,
-      "presentes": 46,
+      "presentes": 81,
       "faltan": 0
     },
     "11/12 (pesos de la prueba entre fuentes)": {
@@ -47,7 +47,7 @@
     "04/07 (metricas de 45 corridas)": {
       "ruta": "/mnt/c/Users/diaz/Documents/aves_proyecto/fase1_ecocurator/resultados/entrenamientos",
       "esperadas": 45,
-      "presentes": 45,
+      "presentes": 80,
       "faltan": 0
     },
     "10 (corridas entre fuentes)": {

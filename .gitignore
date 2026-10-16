@@ -9,6 +9,9 @@ datasets/
 # Manuscrito y archivos de trabajo
 articulo/
 *.log
+# ...salvo los registros de los resultados publicados (trazabilidad)
+!resultados/*.log
+!resultados/**/*.log
 nohup.out
 # Python / Jupyter / sistema
 __pycache__/
@@ -23,3 +26,9 @@ __pycache__/
 clases_entrenamiento/
 aves_6especies/
 raw/
+# Dataset obtenido con 00a-00d y salidas del pipeline (no se versionan)
+originales/
+originales_fuera_del_manifiesto/
+datos_procesados/
+replica/
+_to_delete/

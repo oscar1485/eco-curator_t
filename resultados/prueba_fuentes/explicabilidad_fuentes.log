@@ -1,0 +1,103 @@
+
+===== 2026-10-08 16:51:00 =====
+completa__convnext_tiny__s0              test_misma_fuente  energia en caja  62.0 % (caja 30.6 %) | solo fondo  56.9 | solo ave  95.1
+completa__convnext_tiny__s0              test_otra_fuente   energia en caja  56.8 % (caja 26.4 %) | solo fondo  66.6 | solo ave  95.4
+completa__convnext_tiny__s1              test_misma_fuente  energia en caja  66.2 % (caja 30.6 %) | solo fondo  63.5 | solo ave  96.9
+completa__convnext_tiny__s1              test_otra_fuente   energia en caja  59.4 % (caja 26.4 %) | solo fondo  70.8 | solo ave  93.9
+completa__convnext_tiny__s2              test_misma_fuente  energia en caja  61.4 % (caja 30.6 %) | solo fondo  58.2 | solo ave  96.2
+completa__convnext_tiny__s2              test_otra_fuente   energia en caja  56.5 % (caja 26.4 %) | solo fondo  52.2 | solo ave  96.6
+completa__efficientnet_b0__s0            test_misma_fuente  energia en caja  64.7 % (caja 30.6 %) | solo fondo  56.9 | solo ave  93.6
+completa__efficientnet_b0__s0            test_otra_fuente   energia en caja  59.7 % (caja 26.4 %) | solo fondo  57.9 | solo ave  89.5
+completa__efficientnet_b0__s1            test_misma_fuente  energia en caja  65.0 % (caja 30.6 %) | solo fondo  56.9 | solo ave  90.9
+completa__efficientnet_b0__s1            test_otra_fuente   energia en caja  58.7 % (caja 26.4 %) | solo fondo  55.7 | solo ave  90.1
+completa__efficientnet_b0__s2            test_misma_fuente  energia en caja  66.5 % (caja 30.6 %) | solo fondo  59.0 | solo ave  95.4
+completa__efficientnet_b0__s2            test_otra_fuente   energia en caja  61.4 % (caja 26.4 %) | solo fondo  63.8 | solo ave  94.2
+completa__mobilenet_v3_large__s0         test_misma_fuente  energia en caja  67.0 % (caja 30.6 %) | solo fondo  61.6 | solo ave  92.5
+completa__mobilenet_v3_large__s0         test_otra_fuente   energia en caja  62.2 % (caja 26.4 %) | solo fondo  56.3 | solo ave  84.0
+completa__mobilenet_v3_large__s1         test_misma_fuente  energia en caja  67.3 % (caja 30.6 %) | solo fondo  61.2 | solo ave  92.9
+completa__mobilenet_v3_large__s1         test_otra_fuente   energia en caja  61.8 % (caja 26.4 %) | solo fondo  66.5 | solo ave  87.9
+completa__mobilenet_v3_large__s2         test_misma_fuente  energia en caja  65.8 % (caja 30.6 %) | solo fondo  58.8 | solo ave  94.0
+completa__mobilenet_v3_large__s2         test_otra_fuente   energia en caja  63.1 % (caja 26.4 %) | solo fondo  51.4 | solo ave  92.2
+completa__mobilenet_v3_large__s3         test_misma_fuente  energia en caja  66.9 % (caja 30.6 %) | solo fondo  62.3 | solo ave  92.0
+completa__mobilenet_v3_large__s3         test_otra_fuente   energia en caja  61.5 % (caja 26.4 %) | solo fondo  59.2 | solo ave  85.1
+completa__mobilenet_v3_large__s4         test_misma_fuente  energia en caja  66.8 % (caja 30.6 %) | solo fondo  59.7 | solo ave  94.0
+completa__mobilenet_v3_large__s4         test_otra_fuente   energia en caja  61.2 % (caja 26.4 %) | solo fondo  57.4 | solo ave  90.9
+curada__convnext_tiny__s0                test_misma_fuente  energia en caja  82.0 % (caja 57.3 %) | solo fondo  54.9 | solo ave  98.3
+curada__convnext_tiny__s0                test_otra_fuente   energia en caja  82.4 % (caja 55.2 %) | solo fondo  31.9 | solo ave  95.9
+curada__convnext_tiny__s1                test_misma_fuente  energia en caja  83.0 % (caja 57.3 %) | solo fondo  42.8 | solo ave  98.4
+curada__convnext_tiny__s1                test_otra_fuente   energia en caja  82.8 % (caja 55.2 %) | solo fondo  19.1 | solo ave  97.7
+curada__convnext_tiny__s2                test_misma_fuente  energia en caja  84.0 % (caja 57.3 %) | solo fondo  52.4 | solo ave  99.4
+curada__convnext_tiny__s2                test_otra_fuente   energia en caja  83.4 % (caja 55.2 %) | solo fondo  31.7 | solo ave  97.6
+curada__efficientnet_b0__s0              test_misma_fuente  energia en caja  86.7 % (caja 57.3 %) | solo fondo  31.6 | solo ave  95.9
+curada__efficientnet_b0__s0              test_otra_fuente   energia en caja  85.3 % (caja 55.2 %) | solo fondo  31.7 | solo ave  94.6
+curada__efficientnet_b0__s1              test_misma_fuente  energia en caja  86.7 % (caja 57.3 %) | solo fondo  33.8 | solo ave  98.1
+curada__efficientnet_b0__s1              test_otra_fuente   energia en caja  84.8 % (caja 55.2 %) | solo fondo  32.0 | solo ave  95.7
+curada__efficientnet_b0__s2              test_misma_fuente  energia en caja  87.0 % (caja 57.3 %) | solo fondo  24.5 | solo ave  93.9
+curada__efficientnet_b0__s2              test_otra_fuente   energia en caja  85.3 % (caja 55.2 %) | solo fondo  30.5 | solo ave  92.5
+curada__mobilenet_v3_large__s0           test_misma_fuente  energia en caja  86.8 % (caja 57.3 %) | solo fondo  35.1 | solo ave  98.3
+curada__mobilenet_v3_large__s0           test_otra_fuente   energia en caja  86.1 % (caja 55.2 %) | solo fondo  25.0 | solo ave  95.9
+curada__mobilenet_v3_large__s1           test_misma_fuente  energia en caja  88.5 % (caja 57.3 %) | solo fondo  43.2 | solo ave  98.1
+curada__mobilenet_v3_large__s1           test_otra_fuente   energia en caja  87.1 % (caja 55.2 %) | solo fondo  29.3 | solo ave  95.4
+curada__mobilenet_v3_large__s2           test_misma_fuente  energia en caja  87.5 % (caja 57.3 %) | solo fondo  37.6 | solo ave  97.6
+curada__mobilenet_v3_large__s2           test_otra_fuente   energia en caja  86.1 % (caja 55.2 %) | solo fondo  33.9 | solo ave  96.6
+curada__mobilenet_v3_large__s3           test_misma_fuente  energia en caja  87.2 % (caja 57.3 %) | solo fondo  44.3 | solo ave  98.0
+curada__mobilenet_v3_large__s3           test_otra_fuente   energia en caja  86.2 % (caja 55.2 %) | solo fondo  33.2 | solo ave  96.4
+curada__mobilenet_v3_large__s4           test_misma_fuente  energia en caja  87.6 % (caja 57.3 %) | solo fondo  37.3 | solo ave  97.8
+curada__mobilenet_v3_large__s4           test_otra_fuente   energia en caja  86.6 % (caja 55.2 %) | solo fondo  31.9 | solo ave  97.7
+recorte__convnext_tiny__s0               test_misma_fuente  energia en caja  79.6 % (caja 57.3 %) | solo fondo  50.8 | solo ave  98.6
+recorte__convnext_tiny__s0               test_otra_fuente   energia en caja  81.3 % (caja 55.2 %) | solo fondo  34.2 | solo ave  97.2
+recorte__convnext_tiny__s1               test_misma_fuente  energia en caja  86.3 % (caja 57.3 %) | solo fondo  45.9 | solo ave  98.9
+recorte__convnext_tiny__s1               test_otra_fuente   energia en caja  86.4 % (caja 55.2 %) | solo fondo  24.5 | solo ave  98.4
+recorte__convnext_tiny__s2               test_misma_fuente  energia en caja  76.2 % (caja 57.3 %) | solo fondo  58.3 | solo ave  98.4
+recorte__convnext_tiny__s2               test_otra_fuente   energia en caja  76.4 % (caja 55.2 %) | solo fondo  42.7 | solo ave  98.0
+recorte__efficientnet_b0__s0             test_misma_fuente  energia en caja  86.7 % (caja 57.3 %) | solo fondo  27.5 | solo ave  93.1
+recorte__efficientnet_b0__s0             test_otra_fuente   energia en caja  85.6 % (caja 55.2 %) | solo fondo  32.7 | solo ave  90.5
+recorte__efficientnet_b0__s1             test_misma_fuente  energia en caja  86.8 % (caja 57.3 %) | solo fondo  34.9 | solo ave  99.1
+recorte__efficientnet_b0__s1             test_otra_fuente   energia en caja  85.0 % (caja 55.2 %) | solo fondo  31.4 | solo ave  96.0
+recorte__efficientnet_b0__s2             test_misma_fuente  energia en caja  87.2 % (caja 57.3 %) | solo fondo  30.7 | solo ave  95.9
+recorte__efficientnet_b0__s2             test_otra_fuente   energia en caja  85.7 % (caja 55.2 %) | solo fondo  33.3 | solo ave  94.0
+recorte__mobilenet_v3_large__s0          test_misma_fuente  energia en caja  88.1 % (caja 57.3 %) | solo fondo  35.5 | solo ave  98.1
+recorte__mobilenet_v3_large__s0          test_otra_fuente   energia en caja  87.2 % (caja 55.2 %) | solo fondo  24.7 | solo ave  95.9
+recorte__mobilenet_v3_large__s1          test_misma_fuente  energia en caja  87.6 % (caja 57.3 %) | solo fondo  38.1 | solo ave  97.6
+recorte__mobilenet_v3_large__s1          test_otra_fuente   energia en caja  86.2 % (caja 55.2 %) | solo fondo  26.2 | solo ave  95.1
+recorte__mobilenet_v3_large__s2          test_misma_fuente  energia en caja  86.9 % (caja 57.3 %) | solo fondo  48.9 | solo ave  97.8
+recorte__mobilenet_v3_large__s2          test_otra_fuente   energia en caja  85.8 % (caja 55.2 %) | solo fondo  38.3 | solo ave  97.2
+recorte__mobilenet_v3_large__s3          test_misma_fuente  energia en caja  85.8 % (caja 57.3 %) | solo fondo  36.0 | solo ave  98.3
+recorte__mobilenet_v3_large__s3          test_otra_fuente   energia en caja  85.3 % (caja 55.2 %) | solo fondo  30.2 | solo ave  97.9
+recorte__mobilenet_v3_large__s4          test_misma_fuente  energia en caja  87.0 % (caja 57.3 %) | solo fondo  40.4 | solo ave  97.6
+recorte__mobilenet_v3_large__s4          test_otra_fuente   energia en caja  86.4 % (caja 55.2 %) | solo fondo  35.0 | solo ave  97.7
+
+Explicabilidad por modelo, condicion y fuente de prueba (media y desviacion entre semillas):
+                                               energia_en_caja       area_caja      concentracion       acc_original       acc_solo_ave       acc_solo_fondo      
+                                                          mean   std      mean  std          mean   std         mean   std         mean   std           mean   std
+modelo             condicion test                                                                                                                                 
+convnext_tiny      completa  test_misma_fuente           63.18  2.63     30.57  0.0          3.12  0.10        97.69  0.40        96.07  0.88          59.54  3.51
+                             test_otra_fuente            57.58  1.59     26.45  0.0          3.59  0.09        98.50  0.45        95.29  1.38          63.20  9.77
+                   curada    test_misma_fuente           83.03  0.98     57.33  0.0          1.55  0.02        98.69  0.74        98.69  0.60          50.00  6.39
+                             test_otra_fuente            82.86  0.53     55.23  0.0          1.62  0.02        97.41  1.02        97.08  1.05          27.58  7.30
+                   recorte   test_misma_fuente           80.70  5.11     57.33  0.0          1.50  0.10        98.79  0.24        98.64  0.24          51.68  6.26
+                             test_otra_fuente            81.37  5.02     55.23  0.0          1.58  0.10        98.12  0.13        97.87  0.57          33.79  9.08
+efficientnet_b0    completa  test_misma_fuente           65.41  0.98     30.57  0.0          2.99  0.09        98.32  0.33        93.29  2.29          57.60  1.18
+                             test_otra_fuente            59.93  1.34     26.45  0.0          3.40  0.14        98.41  0.19        91.28  2.58          59.16  4.20
+                   curada    test_misma_fuente           86.78  0.15     57.33  0.0          1.60  0.00        99.32  0.09        95.96  2.12          29.98  4.85
+                             test_otra_fuente            85.14  0.27     55.23  0.0          1.64  0.01        97.33  0.29        94.28  1.65          31.41  0.78
+                   recorte   test_misma_fuente           86.90  0.25     57.33  0.0          1.60  0.00        99.32  0.36        96.02  2.99          31.03  3.71
+                             test_otra_fuente            85.44  0.37     55.23  0.0          1.65  0.01        97.37  0.57        93.49  2.79          32.46  0.96
+mobilenet_v3_large completa  test_misma_fuente           66.76  0.56     30.57  0.0          3.21  0.05        97.74  0.33        93.08  0.92          60.72  1.42
+                             test_otra_fuente            61.97  0.74     26.45  0.0          3.76  0.09        97.50  0.47        88.01  3.56          58.17  5.45
+                   curada    test_misma_fuente           87.53  0.64     57.33  0.0          1.62  0.01        98.46  0.46        97.96  0.25          39.50  4.06
+                             test_otra_fuente            86.40  0.47     55.23  0.0          1.67  0.01        97.00  0.83        96.40  0.90          30.66  3.61
+                   recorte   test_misma_fuente           87.09  0.85     57.33  0.0          1.61  0.02        98.55  0.26        97.89  0.29          39.78  5.45
+                             test_otra_fuente            86.17  0.71     55.23  0.0          1.67  0.02        97.37  1.01        96.77  1.22          30.86  5.79
+
+Promedio de las tres arquitecturas:
+                             energia_en_caja  area_caja  concentracion  acc_original  acc_solo_ave  acc_solo_fondo
+condicion test                                                                                                    
+completa  test_misma_fuente            65.42      30.57           3.13         97.88         93.95           59.55
+          test_otra_fuente             60.22      26.45           3.62         98.02         90.89           59.81
+curada    test_misma_fuente            86.10      57.33           1.60         98.76         97.61           39.77
+          test_otra_fuente             85.09      55.23           1.65         97.20         96.01           30.03
+recorte   test_misma_fuente            85.29      57.33           1.58         98.83         97.58           40.64
+          test_otra_fuente             84.66      55.23           1.64         97.58         96.18           32.10
+
+===== 2026-10-08 16:58:55 =====

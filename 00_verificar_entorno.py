@@ -38,7 +38,7 @@ print(f"  seleccion  {cfg['seleccion_csv']}  {'OK' if Path(cfg['seleccion_csv'])
 print(f"  data_out   {cfg['data_out']}  (se crea al extraer)")
 print(f"  resultados {cfg['resultados']}")
 if not raw.is_dir() or not Path(cfg["seleccion_csv"]).is_file():
-    sys.exit("\nCorrige las rutas en config.json antes de continuar.")
+    sys.exit("\nFaltan las fotografias o la lista de especies: ejecute primero 00a_preparar_dataset.py y 00b-00d (ver README).")
 
 print("\n== Especies seleccionadas")
 total = 0
