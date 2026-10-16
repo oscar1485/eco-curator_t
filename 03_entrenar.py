@@ -26,7 +26,7 @@ from PIL import Image
 from torch.utils.data import DataLoader, Dataset
 from torchvision import models, transforms
 
-from comun import CONDICIONES, TESTS, cargar_config, ruta_vista, seleccionar, seleccionar_test
+from comun import CONDICIONES, TESTS, cargar_config, ruta_pesos, ruta_vista, seleccionar, seleccionar_test
 
 MEDIA, DESV = [0.485, 0.456, 0.406], [0.229, 0.224, 0.225]
 
@@ -185,7 +185,7 @@ def main():
 
     flujo = lotes_infinitos()
     mejor, mejor_epoca, historial = -1.0, 0, []
-    pesos = Path(cfg["data_out"]) / "modelos" / f"{nombre}.pt"      # fuera de la carpeta compartida (son grandes)
+    pesos = ruta_pesos(cfg, "modelos") / f"{nombre}.pt"      # fuera de la carpeta compartida (son grandes)
     pesos.parent.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
     for epoca in range(1, epocas + 1):

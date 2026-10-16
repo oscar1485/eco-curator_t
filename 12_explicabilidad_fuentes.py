@@ -22,7 +22,7 @@ import pandas as pd
 import torch
 from torch.utils.data import DataLoader
 
-from comun import cargar_config
+from comun import cargar_config, ruta_pesos
 
 ent = importlib.import_module("03_entrenar")
 exp = importlib.import_module("06_explicabilidad")
@@ -53,7 +53,7 @@ def main():
     filas = []
     for carpeta in sorted(p for p in base.iterdir() if (p / "metricas.json").exists()):
         r = json.loads((carpeta / "metricas.json").read_text(encoding="utf-8"))
-        pesos = Path(cfg["data_out"]) / "modelos_fuentes" / f"{carpeta.name}.pt"
+        pesos = ruta_pesos(cfg, "modelos_fuentes") / f"{carpeta.name}.pt"
         if not pesos.exists():
             print(f"Sin pesos: {carpeta.name}"); continue
         clases = r["clases"]; ids = {c: i for i, c in enumerate(clases)}

@@ -30,10 +30,19 @@ def cargar_config(ruta=None):
     cfg = json.loads(ruta.read_text(encoding="utf-8"))
     cfg["_ruta"] = str(ruta.resolve())
     base = ruta.resolve().parent
-    for clave in ("seleccion_csv", "resultados", "raw_root", "data_out"):      # relativas: respecto a config.json
-        p = Path(cfg[clave]).expanduser()
+    for clave in ("seleccion_csv", "resultados", "raw_root", "data_out", "pesos_principal", "pesos_fuentes"):
+        if clave not in cfg:                                                    # pesos_*: opcionales
+            continue
+        p = Path(cfg[clave]).expanduser()                                       # relativas: respecto a config.json
         cfg[clave] = str(p if p.is_absolute() else (base / p).resolve())
     return cfg
+
+
+def ruta_pesos(cfg, carpeta):
+    """Carpeta de los pesos: "modelos" (experimento principal) o "modelos_fuentes" (prueba entre fuentes).
+    Por defecto <data_out>/<carpeta>; config_articulo.json la apunta a los pesos publicados en modelos/."""
+    clave = {"modelos": "pesos_principal", "modelos_fuentes": "pesos_fuentes"}[carpeta]
+    return Path(cfg[clave]) if cfg.get(clave) else Path(cfg["data_out"]) / carpeta
 
 
 def leer_seleccion(cfg):

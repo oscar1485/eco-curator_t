@@ -32,7 +32,7 @@ import torch.nn.functional as F
 from PIL import Image
 from torch.utils.data import DataLoader, Dataset
 
-from comun import CONDICIONES, cargar_config, ruta_vista, seleccionar_test
+from comun import CONDICIONES, cargar_config, ruta_pesos, ruta_vista, seleccionar_test
 
 ent = importlib.import_module("03_entrenar")          # reutiliza crear_modelo, transformaciones, metricas
 VARIANTES = ("original", "solo_ave", "solo_fondo")
@@ -155,7 +155,7 @@ def main():
         cargador = DataLoader(AvesConCaja(prueba, vista, cfg["data_out"], ids, tf_eval, n),
                               batch_size=E["batch"], num_workers=E["workers"])
         for seed in args.semillas:
-            pesos = Path(cfg["data_out"]) / "modelos" / f"{cond}__{args.modelo}__s{seed}.pt"
+            pesos = ruta_pesos(cfg, "modelos") / f"{cond}__{args.modelo}__s{seed}.pt"
             if not pesos.exists():
                 print(f"  (faltan pesos: {pesos.name})")
                 continue

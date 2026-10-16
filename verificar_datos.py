@@ -14,7 +14,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from comun import cargar_config
+from comun import cargar_config, ruta_pesos
 
 
 def version(paquete):
@@ -73,9 +73,9 @@ def main():
     informe["pasos"]["03/10 (fotos reducidas)"] = {"ruta": str(out), "esperadas": len(df), "presentes": comp, "faltan": len(df) - comp}
     informe["pasos"]["03/10 (recortes)"] = {"ruta": str(out), "esperadas": len(rec_df), "presentes": rec, "faltan": len(rec_df) - rec}
     # Pesos
-    for nombre, carpeta, minimo in (("06/07 (pesos de las 45 corridas)", "modelos", 45),
+    for nombre, carpeta, minimo in (("06/07/13 (pesos de las 80 corridas)", "modelos", 80),
                                     ("11/12 (pesos de la prueba entre fuentes)", "modelos_fuentes", 33)):
-        c = out / carpeta
+        c = ruta_pesos(cfg, carpeta)
         n = len(list(c.glob("*.pt"))) if c.exists() else 0
         informe["pasos"][nombre] = {"ruta": str(c), "esperadas": minimo, "presentes": n, "faltan": max(0, minimo - n)}
     # Resultados que se publican

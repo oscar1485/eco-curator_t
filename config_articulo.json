@@ -7,6 +7,8 @@
   "grupos": ["principal"],
 
   "data_out": "datos_procesados",
+  "pesos_principal": "modelos/principal",
+  "pesos_fuentes": "modelos/fuentes",
   "resultados": "resultados",
 
   "yolo": {

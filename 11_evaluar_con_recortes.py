@@ -18,7 +18,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from comun import cargar_config
+from comun import cargar_config, ruta_pesos
 
 
 class Registro:
@@ -55,7 +55,7 @@ def main():
         for k, v in r["tests"].items():
             fila[k + "__f1"] = 100 * v["macro_f1"]
         completos.append(fila)
-        pesos = Path(cfg["data_out"]) / "modelos_fuentes" / f"{carpeta.name}.pt"
+        pesos = ruta_pesos(cfg, "modelos_fuentes") / f"{carpeta.name}.pt"
         if not pesos.exists():
             print(f"Sin pesos: {carpeta.name}"); continue
         clases = r["clases"]; cid = {c: i for i, c in enumerate(clases)}

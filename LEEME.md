@@ -92,6 +92,7 @@ eco-curator/
 ├── requirements-lock.txt         versiones exactas usadas en el artículo
 │
 ├── resultados/                   RESULTADOS PUBLICADOS del artículo (CSV, JSON, figuras)     → sección 5
+├── modelos/                      PESOS de los 113 modelos entrenados (Git LFS)                → sección 5.8
 │
 ├── app.py, app_nucleo.py, app_textos.py, app_info.py, .streamlit/   aplicación gráfica       → sección 9
 ├── iniciar_app.bat / .sh, activar_gpu.bat, instalar_torch_gpu.cmd, elegir_cuda.py, requirements_app.txt
@@ -279,6 +280,24 @@ corrige por Holm sobre todas las pruebas de cada conjunto de prueba.
 | `extraccion_info.json` | extracción de las 13.353 fotografías el 2 de octubre de 2026: 285 s, 47 imágenes/s |
 | `entrenamientos/<corrida>/metricas.json` | la configuración completa que usó cada corrida, su GPU y su tiempo de entrenamiento |
 
+### 5.8 Pesos de los modelos (`modelos/`)
+
+Los pesos de todos los modelos publicados, guardados con Git LFS (instálelo con `git lfs install` antes de clonar; si
+no, los archivos llegan como pequeños punteros de texto): 4,0 GB en total.
+
+| Ruta | Contenido |
+|---|---|
+| `modelos/principal/<condición>__<modelo>__s<semilla>.pt` | los 80 modelos del experimento principal (resultados en `resultados/entrenamientos/<mismo nombre>/`) |
+| `modelos/fuentes/<condición>__<modelo>__s<semilla>.pt` | los 33 modelos de la prueba entre fuentes (resultados en `resultados/prueba_fuentes/<mismo nombre>/`) |
+| `modelos/catalogo_modelos.csv` | una fila por modelo: condición, arquitectura, semilla, tamaño, SHA-256, mejor época y la macro-F1 que obtuvo |
+| `modelos/SHA256SUMS.txt` | sumas de comprobación (`cd modelos && sha256sum -c SHA256SUMS.txt`) |
+
+Cada archivo es el `state_dict` de PyTorch de la arquitectura de torchvision con una salida de 19 clases, 6 en los modelos de la prueba entre fuentes (función `crear_modelo` de
+`03_entrenar.py`, que también los carga). Con `config_articulo.json` (claves `pesos_principal` y
+`pesos_fuentes`) los pasos 06, 11, 12 y 13 usan directamente estos pesos, de modo que un auditor puede recalcular el
+enmascarado, Grad-CAM, el control de área y la evaluación entre fuentes sin reentrenar (siguen haciendo falta las
+imágenes procesadas: ejecute antes los pasos 00a–01).
+
 No se incluyen, a propósito: las hojas de contacto y los paneles de Grad-CAM (`hojas/`, `explicabilidad/panel_gradcam_*`),
 porque muestran fotografías de terceros; ni los archivos de un intento anterior de reconstruir el dataset
 (`inventario_raw.csv`, `macaulay_para_descargar.csv`, `reconstruccion_inat.csv`), reemplazado por los pasos 00a–00d.
@@ -391,7 +410,7 @@ Detalles: [APP.md](APP.md).
 |---|---|
 | Fotografías originales (`originales/`) | derechos de terceros; se obtienen con los pasos 00a–00d |
 | Imágenes procesadas (fotos completas de 512 px y recortes) y hojas de contacto | derivadas de fotografías de terceros; las regenera el paso 01 |
-| Pesos de los modelos (`*.pt`) | tamaño; los regenera el entrenamiento (`replicar.py`) |
+| Pesos de *sus* modelos | el entrenamiento (`replicar.py`) los escribe en `replica/datos_procesados/`; los pesos publicados están en `modelos/` |
 | Su réplica (`replica/`) | se produce en su equipo |
 
 ---

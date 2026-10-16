@@ -38,7 +38,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from comun import cargar_config, hamming_matriz
+from comun import cargar_config, ruta_pesos, hamming_matriz
 
 CONDS = {"completa": "completa", "recorte": "recorte", "curada": "recorte"}
 
@@ -138,7 +138,7 @@ def entrenar(df, cond, modelo_nombre, seed, cfg, salida_base, rehacer=False):
             for lote in c_tr:
                 yield lote
     flujo, mejor, mejor_ep, historial = infinito(), -1.0, 0, []
-    pesos = Path(cfg["data_out"]) / "modelos_fuentes" / f"{nombre}.pt"
+    pesos = ruta_pesos(cfg, "modelos_fuentes") / f"{nombre}.pt"
     pesos.parent.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
     for ep in range(1, E["epocas"] + 1):

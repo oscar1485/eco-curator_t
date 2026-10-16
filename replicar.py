@@ -91,7 +91,7 @@ def main():
     if args.config:
         env["ECO_CONFIG"] = str(Path(args.config).resolve())
     sys.path.insert(0, str(AQUI))
-    from comun import cargar_config
+    from comun import cargar_config, ruta_pesos
     cfg = cargar_config(env.get("ECO_CONFIG"))
     res = Path(cfg["resultados"])
     if res.resolve() == (AQUI / "resultados").resolve() and not args.solo:
@@ -138,7 +138,7 @@ def main():
         if etapa == "prueba":          # el entrenamiento corto no debe mezclarse con los de la replica
             nombre = "C_curada__mobilenet_v3_large__s0__PRUEBA"
             shutil.rmtree(res / "entrenamientos" / nombre, ignore_errors=True)
-            (Path(cfg["data_out"]) / "modelos" / f"{nombre}.pt").unlink(missing_ok=True)
+            (ruta_pesos(cfg, "modelos") / f"{nombre}.pt").unlink(missing_ok=True)
         decir(f"=== etapa {etapa} terminada en {(time.time() - t0) / 60:.1f} min")
     decir(f"\nListo. Resultados en {res}" + ("" if args.prueba else f"; comparacion con el articulo: {res / 'comparacion_con_articulo.csv'}"))
 

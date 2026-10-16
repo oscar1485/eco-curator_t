@@ -27,7 +27,7 @@ import pandas as pd
 import torch
 from torch.utils.data import DataLoader
 
-from comun import CONDICIONES, cargar_config, seleccionar_test
+from comun import CONDICIONES, cargar_config, ruta_pesos, seleccionar_test
 
 ent = importlib.import_module("03_entrenar")
 exp = importlib.import_module("06_explicabilidad")
@@ -63,7 +63,7 @@ def main():
     for modelo_nombre in args.modelos:
         for cond, (_, vista_ent) in CONDICIONES.items():
             for seed in args.semillas:
-                pesos = Path(cfg["data_out"]) / "modelos" / f"{cond}__{modelo_nombre}__s{seed}.pt"
+                pesos = ruta_pesos(cfg, "modelos") / f"{cond}__{modelo_nombre}__s{seed}.pt"
                 if not pesos.exists():
                     print(f"  (faltan pesos: {pesos.name})"); continue
                 modelo = ent.crear_modelo(modelo_nombre, len(clases))

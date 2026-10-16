@@ -1,5 +1,6 @@
 # Pesos y datos pesados (no se versionan)
 *.pt
+!modelos/**/*.pt
 *.pth
 *.onnx
 # Imágenes de terceros: no se redistribuyen

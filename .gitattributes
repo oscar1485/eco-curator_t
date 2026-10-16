@@ -1,2 +1,4 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+# Pesos de los modelos publicados: Git LFS (archivos de hasta 111 MB)
+modelos/**/*.pt filter=lfs diff=lfs merge=lfs -text
