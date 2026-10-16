@@ -160,4 +160,5 @@ Cambios en la lista:
 Corrección a la verificación anterior: subedi2026 sí existe (Subedi, A. Mitigating Location Bias for Cross-Location
 Generalization in Camera Trap Wildlife Detection. IEEE Access 2026, 14, 73067–73081,
 https://doi.org/10.1109/ACCESS.2026.3692575; comprobado en Crossref). Se había retirado del manuscrito por no
-encontrarse; sigue fuera de la lista mientras los autores no decidan volver a citarla.
+encontrarse; se vuelve a citar en la versión 22 (en los mismos dos lugares que antes), con lo que la lista queda en 78
+referencias, todas con enlace.

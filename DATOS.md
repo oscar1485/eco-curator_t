@@ -3,7 +3,8 @@
 Rutas por defecto (`config.json`, relativas a la carpeta del proyecto): fotografias originales en `originales/`
 (`raw_root`), imagenes procesadas y pesos en `replica/datos_procesados/` (`data_out`), tablas y figuras en
 `replica/resultados/`. Los resultados publicados estan en `resultados/` (`config_articulo.json` apunta alli).
-`python replicar.py` ejecuta todos los pasos en orden. Para comprobar que todo esta en su sitio: `python verificar_datos.py`
+`python replicar.py` ejecuta todos los pasos en orden. Los pesos de los 113 modelos publicados estan en `modelos/` (Git LFS; catalogo y sumas SHA-256 en `modelos/`).
+Para comprobar que todo esta en su sitio: `python verificar_datos.py`
 (escribe `resultados/verificacion_datos.json` y `.log`, con las versiones de las librerias).
 
 | Paso | Lee | Escribe | Aprox. | En este repositorio |
@@ -15,16 +16,16 @@ Rutas por defecto (`config.json`, relativas a la carpeta del proyecto): fotograf
 | `01_extraer.py` | Fotografias originales (`raw_root/<ESPECIE>/ml_*.jpg`, `inat_*.jpg`) | `data_out/completa`, `data_out/recorte`, `resultados/manifiesto.csv` | 13.353 fotos; 285 s con GPU | Solo el manifiesto |
 | `02_filtrar_dividir.py` | `manifiesto.csv` | `splits.csv`, `resumen_filtros.csv`, `resumen_condiciones.csv`, `pares_duplicados.csv`, `diagnostico.json` | segundos | Si |
 | `08_exportar_datasets.py` | `splits.csv` | `listas/` (y, con opcion, carpetas por condicion) | segundos | Si |
-| `03_entrenar.py` | `splits.csv` + imagenes de `data_out` | `data_out/modelos/*.pt`, `resultados/entrenamientos/` (45 corridas) | 8,3 h en total (suma de las 45 corridas, RTX 4070 Laptop) | Metricas, no los pesos |
+| `03_entrenar.py` | `splits.csv` + imagenes de `data_out` | pesos en `data_out/modelos/*.pt`, `resultados/entrenamientos/` (80 corridas: semillas 0-2 de las tres arquitecturas y 3-9 de MobileNetV3-Large) | 12,4 h en total (suma de las 80 corridas, RTX 4070 Laptop) | Metricas, predicciones y pesos (`modelos/principal/`, Git LFS) |
 | `04_resumir.py`, `07_figuras.py` | `resultados/entrenamientos/` y `explicabilidad/` | tablas y figuras | segundos | Si |
-| `06_explicabilidad.py` | Pesos de `data_out/modelos` + imagenes | `resultados/explicabilidad/` | minutos | Tablas |
+| `06_explicabilidad.py` | Pesos (`modelos/principal/` con `config_articulo.json`) + imagenes procesadas | `resultados/explicabilidad/` | minutos | Tablas (los paneles Grad-CAM no: muestran fotos de terceros) |
 | `09_figuras_ejemplos.py` | Fotografias originales de iNaturalist y consulta de licencias (internet) | `resultados/figuras*/`, `creditos_figuras_ejemplos.csv` | minutos | Figuras con licencia abierta |
-| `10_prueba_fuentes.py` | `splits.csv` + imagenes de `data_out` | `data_out/modelos_fuentes/*.pt`, `resultados/prueba_fuentes/` (33 corridas) | 2,0 h en total (suma de las 33 corridas) | Metricas, no los pesos |
-| `13_control_area.py` | Pesos de `data_out/modelos` + imagenes | `explicabilidad/control_area_*.csv(.gz)` | minutos | Si |
+| `10_prueba_fuentes.py` | `splits.csv` + imagenes de `data_out` | pesos en `data_out/modelos_fuentes/*.pt`, `resultados/prueba_fuentes/` (33 corridas) | 2,0 h en total (suma de las 33 corridas) | Metricas, predicciones y pesos (`modelos/fuentes/`, Git LFS) |
+| `13_control_area.py` | Pesos (`modelos/principal/`) + imagenes procesadas | `explicabilidad/control_area_por_corrida.csv`, `control_area_predicciones.csv.gz` | minutos | Si |
 | `15_empaquetar_revision.py` | `splits.csv`, `data_out`, tablas de `resultados/` | paquete para revision con `SHA256SUMS.txt` y `paquete.csv` | minutos | No (acceso restringido) |
 | `16_comparar_con_articulo.py` | `resultados/` (publicados) y los de la replica | `comparacion_con_articulo.csv`, `comparacion_filtros.csv`, `comparacion_fuentes.csv` | segundos | Si |
-| `14_estadistica_revision.py` | Predicciones guardadas en `resultados/` | `resultados/revision/` (tablas S1-S8) | 1 minuto | Si |
-| `11_evaluar_con_recortes.py` | Pesos de `modelos_fuentes` + `prueba_fuentes/seleccion.csv` | `evaluacion_recortes_*.csv`, `resumen_completo.csv` | minutos | Si |
+| `14_estadistica_revision.py` | Predicciones guardadas en `resultados/` (todas las semillas disponibles) | `resultados/revision/` (tablas S1-S7) | 2 minutos | Si |
+| `11_evaluar_con_recortes.py` | Pesos (`modelos/fuentes/`) + `prueba_fuentes/seleccion.csv` | `evaluacion_recortes_*.csv`, `resumen_completo.csv` | minutos | Si |
 | `12_explicabilidad_fuentes.py` | Igual que el 11 | `explicabilidad_fuentes_*.csv` | minutos | Si |
 
 ## Versiones de cada imagen

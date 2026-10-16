@@ -15,7 +15,7 @@ versión de la imagen usa cada experimento. Todas las cifras salen de `resultado
 
 Existe además una quinta imagen interna, el recorte a 256 × 256, que **solo se usa para medir** nitidez y brillo y se descarta.
 
-`raw_root` es `originales/` y `data_out` es `datos_procesados/` en la configuración por defecto (rutas relativas a la carpeta del proyecto; en el estudio se usaron `/home/aves/datasets_shared/aves_tolima/raw` y `/home/aves/aves_fase1`).
+`raw_root` es `originales/` y `data_out` es `replica/datos_procesados/` en la configuración por defecto (`config.json`) (rutas relativas a la carpeta del proyecto; en el estudio se usaron `/home/aves/datasets_shared/aves_tolima/raw` y `/home/aves/aves_fase1`).
 
 ## 2. De la descarga a la partición (qué se hace y qué se decide en cada paso)
 
@@ -62,7 +62,8 @@ Las condiciones no son carpetas: son filtros sobre `splits.csv` (columnas `con_a
 
 La validación se usa para elegir la mejor época (macro-F1 de validación, parada temprana con paciencia 8); la prueba no interviene en ninguna decisión.
 Todas las condiciones reciben el **mismo número de pasos de optimización** (los de la condición A), aunque tengan distinto
-número de imágenes. Se entrenan 3 arquitecturas × 3 semillas × 5 condiciones = 45 corridas.
+número de imágenes. Se entrenan 3 arquitecturas × 3 semillas × 5 condiciones = 45 corridas, más 7 semillas adicionales
+de MobileNetV3-Large (revisión por pares): 80 corridas en total, 10 semillas para MobileNetV3-Large.
 
 ## 4. Cómo llega la imagen a la red (el redimensionado a la arquitectura)
 
@@ -80,7 +81,7 @@ Consecuencia: en la foto completa el recorte central puede cortar parte del ave 
 
 | Paso | Versión de imagen que lee | Para qué |
 |---|---|---|
-| `03_entrenar.py` | completa o recorte, según la condición | entrenar y evaluar las 45 corridas |
+| `03_entrenar.py` | completa o recorte, según la condición | entrenar y evaluar las 80 corridas |
 | `05_hojas_contacto.py` | completa y recorte | hojas de contacto para inspección visual |
 | `06_explicabilidad.py` | completa, recorte y la caja del manifiesto | prueba de enmascarado (original / solo ave / solo fondo) y Grad-CAM dentro de la caja |
 | `09_figuras_ejemplos.py` | originales de iNaturalist con licencia abierta | figuras de ejemplo del artículo |
@@ -99,9 +100,10 @@ Consecuencia: en la foto completa el recorte central puede cortar parte del ave 
 
 | Si quiere repetir… | Necesita | Orden |
 |---|---|---|
-| Solo tablas, figuras y estadística | los CSV de `resultados/` | `04_resumir.py`, `07_figuras.py`, `11`/`12` (estos dos también necesitan los pesos) |
+| Solo tablas, figuras y estadística | los CSV de `resultados/` | `04_resumir.py`, `07_figuras.py`, `14_estadistica_revision.py` (con `ECO_CONFIG=config_articulo.json`) |
+| Enmascarado, Grad-CAM, control de área y prueba entre fuentes sin reentrenar | los pesos de `modelos/` y las imágenes procesadas (pasos 00a–01) | `06`, `13`, `11`, `12` con `config_articulo.json` |
 | Cambiar umbrales de filtrado o la partición | `manifiesto.csv` | `02_filtrar_dividir.py` → `08_exportar_datasets.py` |
-| Todo, desde las fotografías | los 13.353 originales | `01_extraer.py` → `02` → `03` (o `correr_experimentos.sh`) → `04`, `06`, `07` → `10`, `11`, `12` |
+| Todo, desde las fotografías | los 13.353 originales | `python replicar.py` (o a mano: `01` → `02` → `08` → `03` → `04` → `06` → `13` → `10`, `11`, `12` → `14` → `07` → `16`) |
 | Obtener los originales | `datos/imagenes.csv` | `00a_preparar_dataset.py` → `00b_descargar_inaturalist.py` → `00c_macaulay.py` (solicitud e importación) → `00d_verificar_dataset.py` |
 | Comprobar que todo está | — | `verificar_datos.py` |
 
