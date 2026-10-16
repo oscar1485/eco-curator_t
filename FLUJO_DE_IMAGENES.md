@@ -8,9 +8,9 @@ versión de la imagen usa cada experimento. Todas las cifras salen de `resultado
 
 | Versión | Qué es | Tamaño | Dónde está | Quién la genera | Cuántas |
 |---|---|---|---|---|---|
-| **Original** | Fotografía tal como se descargó (sin modificar) | variable | `raw_root/<ESPECIE>/<archivo>` | `00b_descargar_inaturalist.py` y `00c_macaulay.py`; `00d_verificar_dataset.py` la verifica | 13.353 |
+| **Original** | Fotografía tal como se descargó (sin modificar) | variable | `raw_root/<ESPECIE>/<archivo>` | en el estudio, la colección ya descargada; para replicarlo, `00b_descargar_inaturalist.py` y `00c_macaulay.py` (ver la nota al final); `00d_verificar_dataset.py` la verifica | 13.353 |
 | **Completa reducida** | El original con el lado mayor ≤ 512 px, sin deformar (interpolación INTER_AREA). No se recorta nada | ≤ 512 px | `data_out/completa/<ESPECIE>/<archivo>` | `01_extraer.py` | 13.353 |
-| **Recorte** | Caja del ave detectada por YOLOv8m, ampliada un 10 %, convertida en cuadrado y con el lado ≤ 512 px | ≤ 512 px, cuadrado | `data_out/recorte/<ESPECIE>/<archivo>` | `01_extraer.py` | 12.989 (las demás no tienen caja válida) |
+| **Recorte** | Caja del ave detectada por YOLOv8m (la de mayor confianza), convertida en cuadrado con un margen del 10 % sobre su lado mayor y con el lado ≤ 512 px; si el cuadrado se sale de la foto, el borde se completa por reflejo (columna `relleno`: 1.182 de los 12.989 recortes, 9,1 %) | ≤ 512 px, cuadrado | `data_out/recorte/<ESPECIE>/<archivo>` | `01_extraer.py` | 12.989 (las demás no tienen caja válida) |
 | **Entrada a la red** | La completa o el recorte llevados a 224 × 224 y normalizados. **No se guarda en disco**, se calcula al cargar cada imagen | 224 × 224 | memoria | `03_entrenar.py` (`transformaciones`) | — |
 
 Existe además una quinta imagen interna, el recorte a 256 × 256, que **solo se usa para medir** nitidez y brillo y se descarta.
@@ -25,7 +25,8 @@ Existe además una quinta imagen interna, el recorte a 256 × 256, que **solo se
  (19 especies)           guarda completa (≤512) y recorte      casi-duplicados agrupados (pHash)
                          MIDE: nitidez, brillo, pHash          partición 70/15/15 por GRUPO de duplicados
                          NO descarta nada                      define las condiciones A-E
-                         -> manifiesto.csv                     -> splits.csv, listas/, resumen_*.csv
+                         -> manifiesto.csv                     -> splits.csv, resumen_*.csv, diagnostico.json
+                                                               (08_exportar_datasets.py -> listas/)
 ```
 
 **Qué descarta el paso 02** (de 13.353 fotos; ver `resumen_filtros.csv`):
@@ -88,6 +89,8 @@ Consecuencia: en la foto completa el recorte central puede cortar parte del ave 
 | `10_prueba_fuentes.py` | completa y recorte de 6 especies | entrenar solo con Macaulay y evaluar en Macaulay y en iNaturalist (33 corridas) |
 | `11_evaluar_con_recortes.py` | recorte | evaluar los 33 modelos con el ave enmarcada (uso previsto) |
 | `12_explicabilidad_fuentes.py` | completa, recorte y caja | enmascarado y Grad-CAM entre fuentes |
+| `13_control_area.py` | completa y recorte, ambas para cada modelo, y la caja | control de área: cada modelo de las 80 corridas evaluado con las dos vistas, para comparar «solo fondo» con el mismo fondo disponible |
+| `14_estadistica_revision.py` | ninguna (lee las predicciones guardadas) | intervalos de confianza, McNemar y demás estadística de la revisión |
 
 ### Prueba entre fuentes (6 especies, 5.525 fotos)
 

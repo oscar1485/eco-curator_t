@@ -424,7 +424,7 @@ Detalles: [APP.md](APP.md).
 - Carlos M. Paredes — Universidad de San Buenaventura, Cali, Colombia
 
 **Artículo.** *Eco-Curator: Reproducible Curation of Citizen-Science Bird Images and Its Effect on What a
-Fine-Grained Classifier Learns.* Enviado a *Animals* (MDPI); en revisión por pares.
+Fine-Grained Classifier Learns.* Manuscrito en preparación.
 
 **Financiación.** Universidad Cooperativa de Colombia, proyecto INV3636, «Desarrollo de un sistema de clasificación
 multiclase con redes neuronales convolucionales para la identificación de aves en Ibagué: fomentando la
