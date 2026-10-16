@@ -249,6 +249,7 @@ platforms). Conditions: `completa`, `recorte`, `curada`.
 | `aceptacion_fuente_por_especie.csv`, `aceptacion_fuente_resumen.json` | acceptance rate by source within each species |
 | `fuentes_f1_ic.csv`, `fuentes_diferencias_ic.csv`, `fuentes_por_especie.csv` | cross-source test with CIs, paired differences and accuracy per species |
 | `solo_fondo_pruebas.csv` | background-only accuracy: Welch t test between conditions across seeds, Holm-corrected |
+| `control_area_pruebas.csv` | area control: background-only accuracy with the same evaluation view (full photo or crop) for every model, Welch t test across seeds, Holm-corrected (Table S9) |
 | `tiempos.csv` | training minutes, best epoch, images and steps per run |
 | `verificacion_referencias.md` | check of every reference of the manuscript against its source |
 

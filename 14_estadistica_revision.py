@@ -9,6 +9,7 @@
   5. prueba entre fuentes: exactitud por especie con IC y diferencias pareadas entre condiciones (Tablas S6 y S7)
   6. exactitud con solo el fondo: prueba t de Welch entre semillas con correccion de Holm
   7. tiempos de entrenamiento
+  8. control de area: exactitud con solo el fondo con la misma vista de evaluacion para todos los modelos (Welch y Holm)
 Usa todas las semillas que tengan predicciones para las cinco condiciones de cada arquitectura (en el articulo:
 semillas 0-9 de MobileNetV3-Large y 0-2 de EfficientNet-B0 y ConvNeXt-Tiny); la columna "semillas" lo indica.
 Salidas en resultados/revision/.   Uso:  python 14_estadistica_revision.py"""
@@ -225,4 +226,24 @@ for a in ARQ:
 if rows:
     W = pd.DataFrame(rows); W["p_holm"] = holm(W.p)
     W.round(4).to_csv(OUT / "solo_fondo_pruebas.csv", index=False)
+
+# ======================================================================= 8. control de area (13_control_area.py)
+f = R / "explicabilidad" / "control_area_por_corrida.csv"
+if f.exists():
+    d = pd.read_csv(f); d = d[d.variante == "solo_fondo"]
+    rows = []
+    for a in ARQ:
+        for vista in ("completa", "recorte"):
+            x = d[(d.modelo == a) & (d.vista_evaluacion == vista)]
+            if x.empty:
+                continue
+            g = {c: x[x.condicion == c].accuracy.values for c in x.condicion.unique()}
+            for p1, p2 in [("A_cruda_completa", "C_curada"), ("A_cruda_completa", "B_recorte"), ("E_filtrada_completa", "C_curada"),
+                           ("C_curada", "D_control_aleatorio"), ("C_curada", "B_recorte")]:
+                tt = ttest_ind(g[p1], g[p2], equal_var=False)
+                rows.append(dict(arq=a, vista_evaluacion=vista, par=p1[0] + "-" + p2[0], semillas=f"{len(g[p1])}/{len(g[p2])}",
+                                 media_1=g[p1].mean(), media_2=g[p2].mean(), dif=g[p1].mean() - g[p2].mean(), p=tt.pvalue))
+    if rows:
+        V = pd.DataFrame(rows); V["p_holm"] = holm(V.p)
+        V.round(4).to_csv(OUT / "control_area_pruebas.csv", index=False)
 print("listo:", OUT)

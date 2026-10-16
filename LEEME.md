@@ -253,6 +253,7 @@ en las dos plataformas). Condiciones: `completa`, `recorte`, `curada`.
 | `aceptacion_fuente_por_especie.csv`, `aceptacion_fuente_resumen.json` | tasa de aceptación por fuente dentro de cada especie |
 | `fuentes_f1_ic.csv`, `fuentes_diferencias_ic.csv`, `fuentes_por_especie.csv` | prueba entre fuentes con IC, diferencias pareadas y exactitud por especie |
 | `solo_fondo_pruebas.csv` | exactitud con solo el fondo: prueba t de Welch entre condiciones a través de las semillas, con Holm |
+| `control_area_pruebas.csv` | control de área: exactitud con solo el fondo con la misma vista de evaluación (foto completa o recorte) para todos los modelos, prueba t de Welch entre semillas, con Holm (Tabla S9) |
 | `tiempos.csv` | minutos de entrenamiento, mejor época, imágenes y pasos por corrida |
 | `verificacion_referencias.md` | comprobación de cada referencia del manuscrito contra su fuente |
 
