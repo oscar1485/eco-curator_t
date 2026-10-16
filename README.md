@@ -163,7 +163,7 @@ on a dataset 77 % identical to the published one. `archivo_estudio` links every 
 | 11 | `11_evaluar_con_recortes.py` | evaluates every cross-source model on bird crops | `prueba_fuentes/evaluacion_recortes_*` |
 | 12 | `12_explicabilidad_fuentes.py` | masking and Grad-CAM in the cross-source test | `prueba_fuentes/explicabilidad_fuentes_*` |
 | 13 | `13_control_area.py` | peer review: every model evaluated with both views, so the background available is the same | `explicabilidad/control_area_*` |
-| 14 | `14_estadistica_revision.py` | bootstrap CIs, McNemar–Holm, luminance per species, cross-source by species, Welch t | `revision/` (Tables S1–S7) |
+| 14 | `14_estadistica_revision.py` | bootstrap CIs, McNemar–Holm, luminance per species, cross-source by species, Welch t, area control | `revision/` (Tables S1–S9) |
 | 15 | `15_empaquetar_revision.py` | restricted-access package for reviewers (images, lists, SHA-256); not published | outside the repository |
 | 16 | `16_comparar_con_articulo.py` | compares a replication with the published figures | `comparacion_*.csv` |
 

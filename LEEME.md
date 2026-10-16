@@ -166,7 +166,7 @@ cada fila con la fotografía del estudio.
 | 11 | `11_evaluar_con_recortes.py` | evalúa cada modelo de la prueba entre fuentes con recortes del ave | `prueba_fuentes/evaluacion_recortes_*` |
 | 12 | `12_explicabilidad_fuentes.py` | enmascarado y Grad-CAM en la prueba entre fuentes | `prueba_fuentes/explicabilidad_fuentes_*` |
 | 13 | `13_control_area.py` | revisión: cada modelo evaluado con las dos vistas, para que el fondo disponible sea el mismo | `explicabilidad/control_area_*` |
-| 14 | `14_estadistica_revision.py` | IC por remuestreo, McNemar–Holm, luminancia por especie, fuentes por especie, t de Welch | `revision/` (Tablas S1–S7) |
+| 14 | `14_estadistica_revision.py` | IC por remuestreo, McNemar–Holm, luminancia por especie, fuentes por especie, t de Welch, control de área | `revision/` (Tablas S1–S9) |
 | 15 | `15_empaquetar_revision.py` | paquete de acceso restringido para revisores (imágenes, listas, SHA-256); no se publica | fuera del repositorio |
 | 16 | `16_comparar_con_articulo.py` | compara una réplica con las cifras publicadas | `comparacion_*.csv` |
 
