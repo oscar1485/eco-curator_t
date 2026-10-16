@@ -255,14 +255,15 @@ en las dos plataformas). Condiciones: `completa`, `recorte`, `curada`.
 | `tiempos.csv` | minutos de entrenamiento, mejor época, imágenes y pasos por corrida |
 | `verificacion_referencias.md` | comprobación de cada referencia del manuscrito contra su fuente |
 
-La estadística de esta carpeta se calculó con las semillas 0–2 de cada arquitectura (`14_estadistica_revision.py`
-usa las tres primeras semillas), no con las diez de MobileNetV3-Large.
+Toda la estadística usa todas las semillas disponibles para las cinco condiciones de cada arquitectura (10 para
+MobileNetV3-Large, 3 para EfficientNet-B0 y ConvNeXt-Tiny; columna `semillas`). McNemar se hace por semilla y se
+corrige por Holm sobre todas las pruebas de cada conjunto de prueba.
 
 ### 5.6 Figuras y otros archivos
 
 | Ruta | Contenido |
 |---|---|
-| `figuras/` (español, tres arquitecturas), `figuras_en/` (inglés, MobileNetV3) | PNG y PDF: `fig1` curación por especie, `fig2` macro-F1 por condición, `fig3` curvas de validación, `fig4` recall por especie (cada test), `fig5` matrices de confusión, `fig6` prueba de enmascarado, `fig7` Grad-CAM dentro de la caja, `fig8` una fotografía a través de las etapas, `fig9` ejemplos de cada causa de rechazo. `fig1`–`fig7` se dibujaron el 2 y 3 de octubre de 2026 con las semillas 0–2, antes de añadir las semillas de la revisión |
+| `figuras/` (español, tres arquitecturas), `figuras_en/` (inglés, MobileNetV3) | PNG y PDF: `fig1` curación por especie, `fig2` macro-F1 por condición, `fig3` curvas de validación, `fig4` recall por especie (cada test), `fig5` matrices de confusión, `fig6` prueba de enmascarado, `fig7` Grad-CAM dentro de la caja, `fig8` una fotografía a través de las etapas, `fig9` ejemplos de cada causa de rechazo. `figuras/` usa todas las semillas (10 para MobileNetV3-Large). En `figuras_en/`, `fig1`–`fig7` son la versión anterior a la revisión (semillas 0–2, 2 y 3 de octubre de 2026) |
 | `figuras*/creditos_figuras_ejemplos.csv`, `licencias_inat.json` | autor, licencia y atribución de las fotos de iNaturalist con licencia abierta que aparecen en `fig8` y `fig9` (paso 9) |
 | `verificacion_datos.json` | datos presentes de cada paso y versiones de las librerías cuando se produjeron los resultados |
 

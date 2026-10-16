@@ -251,14 +251,15 @@ platforms). Conditions: `completa`, `recorte`, `curada`.
 | `tiempos.csv` | training minutes, best epoch, images and steps per run |
 | `verificacion_referencias.md` | check of every reference of the manuscript against its source |
 
-The statistics in this folder were computed with seeds 0–2 of every architecture (`14_estadistica_revision.py`
-uses the first three seeds), not with the ten MobileNetV3-Large seeds.
+All statistics use every seed available for the five conditions of each architecture (10 for MobileNetV3-Large, 3
+for EfficientNet-B0 and ConvNeXt-Tiny; column `semillas`). McNemar is run per seed and Holm-corrected over all tests of
+each test set.
 
 ### 5.6 Figures and other files
 
 | Path | Content |
 |---|---|
-| `figuras/` (Spanish, three architectures), `figuras_en/` (English, MobileNetV3) | PNG and PDF: `fig1` curation per species, `fig2` macro-F1 per condition, `fig3` validation curves, `fig4` recall per species (each test set), `fig5` confusion matrices, `fig6` masking test, `fig7` Grad-CAM inside the box, `fig8` one photograph through the pipeline stages, `fig9` examples of each rejection cause. `fig1`–`fig7` were drawn on 2–3 October 2026 from seeds 0–2, before the peer-review seeds were added |
+| `figuras/` (Spanish, three architectures), `figuras_en/` (English, MobileNetV3) | PNG and PDF: `fig1` curation per species, `fig2` macro-F1 per condition, `fig3` validation curves, `fig4` recall per species (each test set), `fig5` confusion matrices, `fig6` masking test, `fig7` Grad-CAM inside the box, `fig8` one photograph through the pipeline stages, `fig9` examples of each rejection cause. `figuras/` uses every seed (10 for MobileNetV3-Large). In `figuras_en/`, `fig1`–`fig7` are the pre-review version (seeds 0–2, 2–3 October 2026) |
 | `figuras*/creditos_figuras_ejemplos.csv`, `licencias_inat.json` | author, licence and attribution of the openly licensed iNaturalist photographs shown in `fig8` and `fig9` (step 9) |
 | `verificacion_datos.json` | data present for each step and library versions when the results were produced |
 

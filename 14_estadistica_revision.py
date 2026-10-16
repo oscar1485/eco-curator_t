@@ -9,6 +9,8 @@
   5. prueba entre fuentes: exactitud por especie con IC y diferencias pareadas entre condiciones (Tablas S6 y S7)
   6. exactitud con solo el fondo: prueba t de Welch entre semillas con correccion de Holm
   7. tiempos de entrenamiento
+Usa todas las semillas que tengan predicciones para las cinco condiciones de cada arquitectura (en el articulo:
+semillas 0-9 de MobileNetV3-Large y 0-2 de EfficientNet-B0 y ConvNeXt-Tiny); la columna "semillas" lo indica.
 Salidas en resultados/revision/.   Uso:  python 14_estadistica_revision.py"""
 import json
 from itertools import combinations
@@ -51,6 +53,13 @@ def macro_f1_rapido(y, yp, k):
     return f / k
 
 
+def semillas_completas(arq):
+    """Semillas con predicciones guardadas para las cinco condiciones de la arquitectura."""
+    por_cond = [{int(p.parent.name.rsplit("__s", 1)[1]) for p in (R / "entrenamientos").glob(f"{c}__{arq}__s*/predicciones_test_limpio.csv")
+                 if p.parent.name.rsplit("__s", 1)[1].isdigit()} for c in COND]
+    return sorted(set.intersection(*por_cond))
+
+
 def cargar(ruta):
     d = pd.read_csv(ruta)
     d["clave"] = d["origen"].astype(str).str.split("/").str[-2:].str.join("/")
@@ -61,9 +70,10 @@ def cargar(ruta):
 filas, mcn, difs = [], [], []
 for test in ("test_limpio", "test_completo"):
     for arq in ARQ:
+        SEM = semillas_completas(arq)
         pred = {}
         for cond in COND:
-            for s in range(3):
+            for s in SEM:
                 pred[(cond, s)] = cargar(R / "entrenamientos" / f"{cond}__{arq}__s{s}" / f"predicciones_{test}.csv")
         base = pred[(COND[0], 0)]
         clases = sorted(base["real"].unique()); cid = {c: i for i, c in enumerate(clases)}; k = len(clases)
@@ -74,18 +84,18 @@ for test in ("test_limpio", "test_completo"):
         Y = y[idx]
         boot = {}
         for cond in COND:
-            f_sem = [f1_score(y, pred[(cond, s)]["predicha"].map(cid), average="macro") * 100 for s in range(3)]
-            b = np.mean([macro_f1_rapido(Y, pred[(cond, s)]["predicha"].map(cid).to_numpy()[idx], k) for s in range(3)], 0) * 100
+            f_sem = [f1_score(y, pred[(cond, s)]["predicha"].map(cid), average="macro") * 100 for s in SEM]
+            b = np.mean([macro_f1_rapido(Y, pred[(cond, s)]["predicha"].map(cid).to_numpy()[idx], k) for s in SEM], 0) * 100
             boot[cond] = b
-            filas.append(dict(test=test, arq=arq, cond=cond, f1_media=np.mean(f_sem), f1_de=np.std(f_sem, ddof=1),
+            filas.append(dict(test=test, arq=arq, cond=cond, semillas=len(SEM), f1_media=np.mean(f_sem), f1_de=np.std(f_sem, ddof=1),
                               ic_inf=np.percentile(b, 2.5), ic_sup=np.percentile(b, 97.5), n=n))
         for a, c in PARES:
             d = boot[a] - boot[c]
-            obs = np.mean([f1_score(y, pred[(a, s)]["predicha"].map(cid), average="macro") for s in range(3)]) * 100 - \
-                  np.mean([f1_score(y, pred[(c, s)]["predicha"].map(cid), average="macro") for s in range(3)]) * 100
-            difs.append(dict(test=test, arq=arq, par=f"{a[0]}-{c[0]}", dif=obs, ic_inf=np.percentile(d, 2.5),
+            obs = np.mean([f1_score(y, pred[(a, s)]["predicha"].map(cid), average="macro") for s in SEM]) * 100 - \
+                  np.mean([f1_score(y, pred[(c, s)]["predicha"].map(cid), average="macro") for s in SEM]) * 100
+            difs.append(dict(test=test, arq=arq, par=f"{a[0]}-{c[0]}", semillas=len(SEM), dif=obs, ic_inf=np.percentile(d, 2.5),
                              ic_sup=np.percentile(d, 97.5), p_boot=min(1, 2 * min((d <= 0).mean(), (d >= 0).mean()))))
-            for s in range(3):
+            for s in SEM:
                 ok_a = (pred[(a, s)]["predicha"] == pred[(a, s)]["real"]).to_numpy()
                 ok_c = (pred[(c, s)]["predicha"] == pred[(c, s)]["real"]).to_numpy()
                 n01, n10 = int((ok_a & ~ok_c).sum()), int((~ok_a & ok_c).sum())
