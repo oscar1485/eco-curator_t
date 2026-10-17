@@ -77,7 +77,7 @@ eco-curator/
 │
 ├── 00a … 00d_*.py                obtain and verify the photographs                            → section 4
 ├── 00_verificar_entorno.py       libraries, GPU, paths
-├── 01 … 16_*.py                  the pipeline, experiments, analyses and figures             → section 4
+├── 01 … 17_*.py                  the pipeline, experiments, analyses, figures and tables      → section 4
 ├── replicar.py                   runs the whole study with one command                        → section 6
 ├── correr_experimentos.sh        training loop (conditions × models × seeds), Linux/WSL
 ├── correr_revision.sh            peer-review experiments (extra seeds, masking, area control)
@@ -160,6 +160,7 @@ photographs of the same species.
 | 14 | `14_estadistica_revision.py` | bootstrap CIs, McNemar–Holm, luminance per species, cross-source by species, Welch t, area control, cut-bird scenarios | `revision/` (Tables S1–S10) |
 | 15 | `15_empaquetar_revision.py` | restricted-access package for reviewers (images, lists, SHA-256); not published | outside the repository |
 | 16 | `16_comparar_con_articulo.py` | compares a replication with the published figures | `comparacion_*.csv` |
+| 17 | `17_tablas_suplementarias.py` | supplementary tables S1–S10 of the article (Spanish and English) from `revision/` | `Eco-Curator_*_S1-S10.xlsx` |
 
 Times, inputs and outputs of each step: [DATOS.md](DATOS.md).
 
@@ -231,8 +232,8 @@ platforms). Conditions: `completa`, `recorte`, `curada`.
 
 ### 5.5 Statistics for the peer review (step 14)
 
-`revision/` (the supplementary tables S1–S8 of the article are compiled in
-`Eco-Curator_Supplementary_Tables_S1-S8.xlsx` and `Eco-Curator_Tablas_suplementarias_S1-S8.xlsx`):
+`revision/` (the supplementary tables S1–S10 of the article are compiled by step 17 in
+`Eco-Curator_Supplementary_Tables_S1-S10.xlsx` and `Eco-Curator_Tablas_suplementarias_S1-S10.xlsx`):
 
 | File | Content |
 |---|---|
@@ -256,7 +257,7 @@ each test set.
 
 | Path | Content |
 |---|---|
-| `figuras/` (Spanish, three architectures), `figuras_en/` (English, MobileNetV3) | PNG and PDF: `fig1` curation per species, `fig2` macro-F1 per condition, `fig3` validation curves, `fig4` recall per species (each test set), `fig5` confusion matrices, `fig6` masking test, `fig7` Grad-CAM inside the box, `fig8` one photograph through the pipeline stages, `fig9` examples of each rejection cause. `figuras/` uses every seed (10 for MobileNetV3-Large). In `figuras_en/`, `fig1`–`fig7` are the pre-review version (seeds 0–2, 2–3 October 2026) |
+| `figuras/` (Spanish, three architectures), `figuras_en/` (English, three architectures) | PNG and PDF: `fig1` curation per species, `fig2` macro-F1 per condition, `fig3` validation curves, `fig4` recall per species (each test set), `fig5` confusion matrices, `fig6` masking test, `fig7` Grad-CAM inside the box, `fig8` one photograph through the pipeline stages, `fig9` examples of each rejection cause. `figuras/` uses every seed (10 for MobileNetV3-Large). In `figuras_en/`, `fig1`–`fig7` are the pre-review version (seeds 0–2, 2–3 October 2026) |
 | `figuras*/creditos_figuras_ejemplos.csv`, `licencias_inat.json` | author, licence and attribution of the openly licensed iNaturalist photographs shown in `fig8` and `fig9` (step 9) |
 | `verificacion_datos.json` | data present for each step and library versions when the results were produced |
 
@@ -320,8 +321,8 @@ python replicar.py                               # the whole study; if it stops:
 
 `replicar.py` runs: dataset check (00d) → environment (00) → detection and crops (01) → filters, split and image lists (02, 08) →
 5 conditions × 3 architectures × 3 seeds plus 7 more MobileNetV3 seeds (03) → result table (04) → masking and
-Grad-CAM (06) → area control (13) → cross-source test (10, 11, 12) → statistics (14) → figures (07) → comparison with
-the article (16). Finished training runs are skipped when it is relaunched.
+Grad-CAM of the three architectures (06) → area control (13) → cross-source test (10, 11, 12) → statistics (14) →
+supplementary tables (17) → figures (07, 09) and contact sheets (05) → comparison with the article (16). Finished training runs are skipped when it is relaunched.
 
 Everything goes to `replica/` (`replica/resultados/` and `replica/datos_procesados/`); `resultados/` is never
 overwritten. At the end, `replica/resultados/comparacion_con_articulo.csv` puts the published and the replicated

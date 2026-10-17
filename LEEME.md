@@ -79,7 +79,7 @@ eco-curator/
 │
 ├── 00a … 00d_*.py                obtener y verificar las fotografías                          → sección 4
 ├── 00_verificar_entorno.py       librerías, GPU, rutas
-├── 01 … 16_*.py                  flujo, experimentos, análisis y figuras                      → sección 4
+├── 01 … 17_*.py                  flujo, experimentos, análisis, figuras y tablas              → sección 4
 ├── replicar.py                   ejecuta todo el estudio con una sola orden                   → sección 6
 ├── correr_experimentos.sh        bucle de entrenamientos (condiciones × modelos × semillas), Linux/WSL
 ├── correr_revision.sh            experimentos de la revisión (semillas extra, enmascarado, control de área)
@@ -162,6 +162,7 @@ fotografías de Macaulay Library de la misma especie.
 | 14 | `14_estadistica_revision.py` | IC por remuestreo, McNemar–Holm, luminancia por especie, fuentes por especie, t de Welch, control de área, escenarios de ave cortada | `revision/` (Tablas S1–S10) |
 | 15 | `15_empaquetar_revision.py` | paquete de acceso restringido para revisores (imágenes, listas, SHA-256); no se publica | fuera del repositorio |
 | 16 | `16_comparar_con_articulo.py` | compara una réplica con las cifras publicadas | `comparacion_*.csv` |
+| 17 | `17_tablas_suplementarias.py` | tablas suplementarias S1–S10 del artículo (español e inglés) a partir de `revision/` | `Eco-Curator_*_S1-S10.xlsx` |
 
 Tiempos, entradas y salidas de cada paso: [DATOS.md](DATOS.md).
 
@@ -234,8 +235,8 @@ en las dos plataformas). Condiciones: `completa`, `recorte`, `curada`.
 
 ### 5.5 Estadística de la revisión por pares (paso 14)
 
-`revision/` (las tablas suplementarias S1–S8 del artículo están reunidas en
-`Eco-Curator_Tablas_suplementarias_S1-S8.xlsx` y `Eco-Curator_Supplementary_Tables_S1-S8.xlsx`):
+`revision/` (las tablas suplementarias S1–S10 del artículo las reúne el paso 17 en
+`Eco-Curator_Tablas_suplementarias_S1-S10.xlsx` y `Eco-Curator_Supplementary_Tables_S1-S10.xlsx`):
 
 | Archivo | Contenido |
 |---|---|
@@ -259,7 +260,7 @@ corrige por Holm sobre todas las pruebas de cada conjunto de prueba.
 
 | Ruta | Contenido |
 |---|---|
-| `figuras/` (español, tres arquitecturas), `figuras_en/` (inglés, MobileNetV3) | PNG y PDF: `fig1` curación por especie, `fig2` macro-F1 por condición, `fig3` curvas de validación, `fig4` recall por especie (cada test), `fig5` matrices de confusión, `fig6` prueba de enmascarado, `fig7` Grad-CAM dentro de la caja, `fig8` una fotografía a través de las etapas, `fig9` ejemplos de cada causa de rechazo. `figuras/` usa todas las semillas (10 para MobileNetV3-Large). En `figuras_en/`, `fig1`–`fig7` son la versión anterior a la revisión (semillas 0–2, 2 y 3 de octubre de 2026) |
+| `figuras/` (español, tres arquitecturas), `figuras_en/` (inglés, tres arquitecturas) | PNG y PDF: `fig1` curación por especie, `fig2` macro-F1 por condición, `fig3` curvas de validación, `fig4` recall por especie (cada test), `fig5` matrices de confusión, `fig6` prueba de enmascarado, `fig7` Grad-CAM dentro de la caja, `fig8` una fotografía a través de las etapas, `fig9` ejemplos de cada causa de rechazo. `figuras/` usa todas las semillas (10 para MobileNetV3-Large). En `figuras_en/`, `fig1`–`fig7` son la versión anterior a la revisión (semillas 0–2, 2 y 3 de octubre de 2026) |
 | `figuras*/creditos_figuras_ejemplos.csv`, `licencias_inat.json` | autor, licencia y atribución de las fotos de iNaturalist con licencia abierta que aparecen en `fig8` y `fig9` (paso 9) |
 | `verificacion_datos.json` | datos presentes de cada paso y versiones de las librerías cuando se produjeron los resultados |
 
@@ -324,8 +325,9 @@ python replicar.py                               # todo el estudio; si se detien
 
 `replicar.py` ejecuta: verificación del dataset (00d) → entorno (00) → detección y recortes (01) → filtros, partición
 y listas (02, 08) → 5 condiciones × 3 arquitecturas × 3 semillas y 7 semillas más de MobileNetV3 (03) → tabla de
-resultados (04) → enmascarado y Grad-CAM (06) → control de área (13) → prueba entre fuentes (10, 11, 12) →
-estadística (14) → figuras (07) → comparación con el artículo (16). Al relanzarlo se saltan los entrenamientos ya
+resultados (04) → enmascarado y Grad-CAM de las tres arquitecturas (06) → control de área (13) → prueba entre fuentes
+(10, 11, 12) → estadística (14) → tablas suplementarias (17) → figuras (07, 09) y hojas de contacto (05) →
+comparación con el artículo (16). Al relanzarlo se saltan los entrenamientos ya
 terminados.
 
 Todo se escribe en `replica/` (`replica/resultados/` y `replica/datos_procesados/`); `resultados/` nunca se

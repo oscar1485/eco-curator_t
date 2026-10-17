@@ -12,11 +12,13 @@ Etapas (en este orden):
   dividir        filtros, casi duplicados, particion 70/15/15 y listas por condicion (02, 08)   segundos
   entrenar       5 condiciones x 3 arquitecturas x 3 semillas + 7 semillas mas de MobileNetV3 (03)  ~12 h
   resumir        tabla de resultados (04)
-  explicabilidad enmascarado y Grad-CAM de MobileNetV3, 10 semillas (06)
+  explicabilidad enmascarado y Grad-CAM: MobileNetV3 con 10 semillas, EfficientNet y ConvNeXt con 3 (06)
   control_area   cada modelo evaluado con foto completa y con recorte (13)
   fuentes        prueba entre fuentes: entrenar en Macaulay, probar en iNaturalist (10, 11, 12)  ~2 h
-  estadistica    IC bootstrap, McNemar con Holm, prueba t de Welch (14)
-  figuras        figuras del articulo en espanol e ingles (07)
+  estadistica    IC bootstrap, McNemar con Holm, prueba t de Welch, control de area, escenarios de ave cortada (14)
+  tablas         tablas suplementarias S1-S10 en espanol e ingles, xlsx (17)
+  figuras        graficas de las tres arquitecturas en espanol e ingles (07), figuras con fotografias de
+                 ejemplo (09, consulta licencias en iNaturalist) y hojas de contacto internas (05)
   comparar       compara las cifras obtenidas con las publicadas (16)
 Tiempos medidos en una RTX 4070 Laptop.
 
@@ -41,7 +43,7 @@ AQUI = Path(__file__).resolve().parent
 MODELOS = ["mobilenet_v3_large", "efficientnet_b0", "convnext_tiny"]
 CONDICIONES = ["A_cruda_completa", "B_recorte", "C_curada", "D_control_aleatorio", "E_filtrada_completa"]
 ETAPAS = ["dataset", "entorno", "extraer", "dividir", "entrenar", "resumir", "explicabilidad", "control_area", "fuentes",
-          "estadistica", "figuras", "comparar"]
+          "estadistica", "tablas", "figuras", "comparar"]
 
 
 def ordenes(etapa):
@@ -61,7 +63,9 @@ def ordenes(etapa):
     if etapa == "resumir":
         return [py + ["04_resumir.py"]]
     if etapa == "explicabilidad":
-        return [py + ["06_explicabilidad.py", "--modelo", "mobilenet_v3_large", "--semillas"] + [str(s) for s in range(10)]]
+        return [py + ["06_explicabilidad.py", "--modelo", "mobilenet_v3_large", "--semillas"] + [str(s) for s in range(10)],
+                py + ["06_explicabilidad.py", "--modelo", "efficientnet_b0", "--semillas", "0", "1", "2"],
+                py + ["06_explicabilidad.py", "--modelo", "convnext_tiny", "--semillas", "0", "1", "2"]]
     if etapa == "control_area":
         return [py + ["13_control_area.py"]]
     if etapa == "fuentes":
@@ -71,8 +75,14 @@ def ordenes(etapa):
                 py + ["12_explicabilidad_fuentes.py"]]
     if etapa == "estadistica":
         return [py + ["14_estadistica_revision.py"]]
+    if etapa == "tablas":
+        return [py + ["17_tablas_suplementarias.py"]]
     if etapa == "figuras":
-        return [py + ["07_figuras.py", "--modelo", "mobilenet_v3_large", "--idioma", i] for i in ("es", "en")]
+        # graficas de las tres arquitecturas en los dos idiomas; ejemplos con fotografias (09, consulta la licencia en
+        # la API de iNaturalist) y hojas de contacto (05, uso interno, no se publican)
+        return ([py + ["07_figuras.py", "--modelo", m, "--idioma", i] for m in MODELOS for i in ("es", "en")]
+                + [py + ["09_figuras_ejemplos.py", "--idioma", i] for i in ("es", "en")]
+                + [py + ["05_hojas_contacto.py"]])
     if etapa == "comparar":
         return [py + ["16_comparar_con_articulo.py"]]
     raise ValueError(etapa)
