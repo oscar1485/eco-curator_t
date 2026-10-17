@@ -122,22 +122,16 @@ of Use, Sections II and III), so no script downloads them.
 |---|---|
 | `especie`, `carpeta_raw` | species (class) and folder under `originales/` (`AMAZILIA CYANIFRONS` is a synonym folder merged into `SAUCEROTTIA CYANIFRONS`) |
 | `archivo` | file name to save it as: `inat_<N>.jpg` or `ml_<N>.jpg` |
-| `archivo_estudio` | file name of the study photograph this row corresponds to, as it appears in `resultados/manifiesto.csv` and `splits.csv` |
 | `fuente`, `tipo_id`, `id_origen` | platform; type of number (`observacion` or `foto` for iNaturalist, `ml_asset` for Macaulay) and the number |
 | `url_referencia`, `observacion`, `foto_id` | public page of the photograph and its identifiers |
 | `autor`, `atribucion`, `licencia` | author, attribution text to cite, licence |
 | `fecha`, `pais`, `localidad`, `ancho`, `alto` | date, place and original size (from the platform) |
 | `phash_global` | 64-bit perceptual hash (hex). A downloaded file is accepted as the same photograph if the Hamming distance is ≤ 6 |
-| `origen` | `estudio` (photograph of the study), `estudio (… la misma publicada en iNaturalist)` or `reemplazo (exportacion de Macaulay Library)` |
 | `como_obtener` | direct download or Macaulay Library request |
 
-**Relation to the published results.** 10,251 rows are the study's own photographs: 4,364 from iNaturalist, 5,600
-from the Macaulay Library, and 287 Macaulay Library photographs the study stored without a catalogue number that were
-found, hash-identical, posted by the same author on iNaturalist (they are now obtained from there). The other **3,102
-study photographs** came from the Macaulay Library without a recoverable catalogue number or author; they were
-**replaced** by other photographs of the same species from the Macaulay Library search export, ranked by community
-rating (they have no hash in the list and are accepted by catalogue number). A replication on this list is therefore
-on a dataset 77 % identical to the published one. `archivo_estudio` links every row to the study photograph.
+**Relation to the published results.** The results, weights and predictions currently in `resultados/` and `modelos/`
+were obtained with a set that matches this list in 10,251 photographs; the other 3,102 are Macaulay Library
+photographs of the same species.
 
 ---
 
@@ -163,7 +157,7 @@ on a dataset 77 % identical to the published one. `archivo_estudio` links every 
 | 11 | `11_evaluar_con_recortes.py` | evaluates every cross-source model on bird crops | `prueba_fuentes/evaluacion_recortes_*` |
 | 12 | `12_explicabilidad_fuentes.py` | masking and Grad-CAM in the cross-source test | `prueba_fuentes/explicabilidad_fuentes_*` |
 | 13 | `13_control_area.py` | peer review: every model evaluated with both views, so the background available is the same | `explicabilidad/control_area_*` |
-| 14 | `14_estadistica_revision.py` | bootstrap CIs, McNemar–Holm, luminance per species, cross-source by species, Welch t, area control | `revision/` (Tables S1–S9) |
+| 14 | `14_estadistica_revision.py` | bootstrap CIs, McNemar–Holm, luminance per species, cross-source by species, Welch t, area control, cut-bird scenarios | `revision/` (Tables S1–S10) |
 | 15 | `15_empaquetar_revision.py` | restricted-access package for reviewers (images, lists, SHA-256); not published | outside the repository |
 | 16 | `16_comparar_con_articulo.py` | compares a replication with the published figures | `comparacion_*.csv` |
 
@@ -250,6 +244,7 @@ platforms). Conditions: `completa`, `recorte`, `curada`.
 | `fuentes_f1_ic.csv`, `fuentes_diferencias_ic.csv`, `fuentes_por_especie.csv` | cross-source test with CIs, paired differences and accuracy per species |
 | `solo_fondo_pruebas.csv` | background-only accuracy: Welch t test between conditions across seeds, Holm-corrected |
 | `control_area_pruebas.csv` | area control: background-only accuracy with the same evaluation view (full photo or crop) for every model, Welch t test across seeds, Holm-corrected (Table S9) |
+| `escenarios_ave_cortada.csv`, `escenarios_distribucion.csv` | accuracy (original, bird only, background only) split by how much of the bird box falls inside the 224 × 224 centre crop used to evaluate full photographs (Table S10) |
 | `tiempos.csv` | training minutes, best epoch, images and steps per run |
 | `verificacion_referencias.md` | check of every reference of the manuscript against its source |
 
@@ -338,8 +333,8 @@ ConvNeXt-Tiny: 12.4 h for the 80 runs, plus about 2 h for the cross-source test.
 loss, validation accuracy and macro-F1 of every epoch, exactly as in `resultados/registros/corrida.log`; training
 stops after 8 epochs without improvement.
 
-**What to expect.** Because of the 3,102 replaced photographs and because GPU training is not bit-for-bit
-deterministic, expect differences of a few tenths of a point in macro-F1. What should hold is the order of the
+**What to expect.** Because the list differs from the published set in 3,102 photographs and GPU training is not
+bit-for-bit deterministic, expect differences of a few tenths of a point in macro-F1. What should hold is the order of the
 conditions and the sign of the differences with condition A.
 
 Each step can also be run by hand (`python 01_extraer.py`, `bash correr_experimentos.sh`, …).

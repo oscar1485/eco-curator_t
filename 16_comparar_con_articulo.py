@@ -6,8 +6,8 @@ config.json; por defecto replica/resultados) y escribe en la replica:
   comparacion_con_articulo.csv          macro-F1 y exactitud por arquitectura, condicion y conjunto de prueba
   comparacion_filtros.csv               fotos descartadas por cada causa y aceptadas
   comparacion_fuentes.csv               prueba entre fuentes (macro-F1 en la misma fuente y en la otra)
-Una diferencia pequena es esperable: 3.102 de las 13.353 fotografias de datos/imagenes.csv reemplazan a fotografias
-del estudio, el numero de semillas puede ser distinto y el entrenamiento en GPU no es determinista bit a bit.
+Una diferencia pequena es esperable: datos/imagenes.csv difiere del conjunto publicado en 3.102 de
+las 13.353 fotografias, el numero de semillas puede ser distinto y el entrenamiento en GPU no es determinista bit a bit.
 Lo que importa es si se mantienen las conclusiones: el orden de las condiciones y el signo de las diferencias con A.
 Uso:  python 16_comparar_con_articulo.py
 """

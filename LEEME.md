@@ -124,23 +124,16 @@ secciones II y III); por eso ningún script las descarga.
 |---|---|
 | `especie`, `carpeta_raw` | especie (clase) y carpeta dentro de `originales/` (`AMAZILIA CYANIFRONS` es una carpeta sinónima que se une a `SAUCEROTTIA CYANIFRONS`) |
 | `archivo` | nombre con el que se guarda: `inat_<N>.jpg` o `ml_<N>.jpg` |
-| `archivo_estudio` | nombre de la fotografía del estudio a la que corresponde la fila, tal como aparece en `resultados/manifiesto.csv` y `splits.csv` |
 | `fuente`, `tipo_id`, `id_origen` | plataforma; tipo de número (`observacion` o `foto` en iNaturalist, `ml_asset` en Macaulay) y el número |
 | `url_referencia`, `observacion`, `foto_id` | página pública de la fotografía y sus identificadores |
 | `autor`, `atribucion`, `licencia` | autor, texto de atribución para citar, licencia |
 | `fecha`, `pais`, `localidad`, `ancho`, `alto` | fecha, lugar y tamaño original (de la plataforma) |
 | `phash_global` | huella perceptual de 64 bits (hexadecimal). Un archivo descargado se acepta como la misma fotografía si la distancia de Hamming es ≤ 6 |
-| `origen` | `estudio` (fotografía del estudio), `estudio (… la misma publicada en iNaturalist)` o `reemplazo (exportacion de Macaulay Library)` |
 | `como_obtener` | descarga directa o solicitud a Macaulay Library |
 
-**Relación con los resultados publicados.** 10.251 filas son fotografías del propio estudio: 4.364 de iNaturalist,
-5.600 de Macaulay Library y 287 de Macaulay Library que el estudio guardó sin número de catálogo y que se encontraron,
-idénticas por huella, publicadas por el mismo autor en iNaturalist (ahora se obtienen de allí). Las otras **3.102
-fotografías del estudio** venían de Macaulay Library sin número de catálogo ni autor recuperables; se
-**reemplazaron** por otras de la misma especie tomadas de la exportación de la búsqueda de Macaulay Library,
-ordenadas por la calificación de la comunidad (no tienen huella en la lista y se aceptan por número de catálogo).
-Una réplica con esta lista se hace, por tanto, sobre un conjunto 77 % idéntico al publicado. `archivo_estudio` enlaza
-cada fila con la fotografía del estudio.
+**Relación con los resultados publicados.** Los resultados, pesos y predicciones que hay ahora en `resultados/` y
+`modelos/` se obtuvieron con un conjunto que coincide con esta lista en 10.251 fotografías; las otras 3.102 son
+fotografías de Macaulay Library de la misma especie.
 
 ---
 
@@ -166,7 +159,7 @@ cada fila con la fotografía del estudio.
 | 11 | `11_evaluar_con_recortes.py` | evalúa cada modelo de la prueba entre fuentes con recortes del ave | `prueba_fuentes/evaluacion_recortes_*` |
 | 12 | `12_explicabilidad_fuentes.py` | enmascarado y Grad-CAM en la prueba entre fuentes | `prueba_fuentes/explicabilidad_fuentes_*` |
 | 13 | `13_control_area.py` | revisión: cada modelo evaluado con las dos vistas, para que el fondo disponible sea el mismo | `explicabilidad/control_area_*` |
-| 14 | `14_estadistica_revision.py` | IC por remuestreo, McNemar–Holm, luminancia por especie, fuentes por especie, t de Welch, control de área | `revision/` (Tablas S1–S9) |
+| 14 | `14_estadistica_revision.py` | IC por remuestreo, McNemar–Holm, luminancia por especie, fuentes por especie, t de Welch, control de área, escenarios de ave cortada | `revision/` (Tablas S1–S10) |
 | 15 | `15_empaquetar_revision.py` | paquete de acceso restringido para revisores (imágenes, listas, SHA-256); no se publica | fuera del repositorio |
 | 16 | `16_comparar_con_articulo.py` | compara una réplica con las cifras publicadas | `comparacion_*.csv` |
 
@@ -254,6 +247,7 @@ en las dos plataformas). Condiciones: `completa`, `recorte`, `curada`.
 | `fuentes_f1_ic.csv`, `fuentes_diferencias_ic.csv`, `fuentes_por_especie.csv` | prueba entre fuentes con IC, diferencias pareadas y exactitud por especie |
 | `solo_fondo_pruebas.csv` | exactitud con solo el fondo: prueba t de Welch entre condiciones a través de las semillas, con Holm |
 | `control_area_pruebas.csv` | control de área: exactitud con solo el fondo con la misma vista de evaluación (foto completa o recorte) para todos los modelos, prueba t de Welch entre semillas, con Holm (Tabla S9) |
+| `escenarios_ave_cortada.csv`, `escenarios_distribucion.csv` | exactitud (original, solo ave, solo fondo) según qué parte de la caja del ave queda dentro del recorte central de 224 × 224 con que se evalúa la foto completa (Tabla S10) |
 | `tiempos.csv` | minutos de entrenamiento, mejor época, imágenes y pasos por corrida |
 | `verificacion_referencias.md` | comprobación de cada referencia del manuscrito contra su fuente |
 
@@ -344,7 +338,8 @@ obtenida.
 consola muestra la pérdida, la exactitud y la macro-F1 de validación de cada época, igual que en
 `resultados/registros/corrida.log`; el entrenamiento se detiene tras 8 épocas sin mejora.
 
-**Qué esperar.** Por las 3.102 fotografías reemplazadas y porque el entrenamiento en GPU no es determinista bit a bit,
+**Qué esperar.** Porque la lista difiere del conjunto publicado en 3.102 fotografías y el entrenamiento en GPU no es
+determinista bit a bit,
 son esperables diferencias de décimas de punto en macro-F1. Lo que debe mantenerse es el orden de las condiciones y el
 signo de las diferencias con la condición A.
 

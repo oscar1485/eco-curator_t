@@ -1,0 +1,5 @@
+escenario,imagenes,porcentaje
+completa (>= 99 %),1013,59.5
+cortada levemente (75-99 %),551,32.4
+cortada 25-50 % (50-75 % visible),125,7.3
+mas de la mitad fuera (< 50 %),13,0.8

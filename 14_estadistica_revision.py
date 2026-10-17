@@ -246,4 +246,36 @@ if f.exists():
     if rows:
         V = pd.DataFrame(rows); V["p_holm"] = holm(V.p)
         V.round(4).to_csv(OUT / "control_area_pruebas.csv", index=False)
+# ======================================================================= 9. escenarios de ave cortada por el recorte central
+# Con la foto completa, la evaluacion lleva el lado menor a 256 px y toma el cuadrado central de 224 px (protocolo de
+# ImageNet): se conserva una region cuadrada de 0,875 x el lado menor, centrada. Para cada imagen del test limpio se
+# calcula la fraccion de la caja del ave (YOLOv8) que queda dentro de esa region, y la exactitud de cada modelo, con
+# su propia vista, se separa por escenario. Fuente: predicciones por imagen de 13_control_area.py.
+f = R / "explicabilidad" / "control_area_predicciones.csv.gz"
+if f.exists():
+    sp = pd.read_csv(R / "splits.csv")
+    lado = 224 / 256 * np.minimum(sp.ancho, sp.alto)
+    x0, y0 = (sp.ancho - lado) / 2, (sp.alto - lado) / 2
+    ix = (np.minimum(sp.x2, x0 + lado) - np.maximum(sp.x1, x0)).clip(0)
+    iy = (np.minimum(sp.y2, y0 + lado) - np.maximum(sp.y1, y0)).clip(0)
+    sp["fraccion_visible"] = ix * iy / ((sp.x2 - sp.x1) * (sp.y2 - sp.y1))
+    ESC = ["completa (>= 99 %)", "cortada levemente (75-99 %)", "cortada 25-50 % (50-75 % visible)", "mas de la mitad fuera (< 50 %)"]
+    sp["escenario"] = pd.cut(sp.fraccion_visible, [-1, .5, .75, .99, 2], labels=ESC[::-1]).astype(str)
+    pr = pd.read_csv(f).merge(sp[["archivo", "escenario", "fraccion_visible"]], on="archivo", how="left")
+    propia = np.where(pr.condicion.isin(["A_cruda_completa", "E_filtrada_completa"]), "completa", "recorte")
+    pr = pr[pr.vista_evaluacion == propia]
+    for v in ("original", "solo_ave", "solo_fondo"):
+        pr[v] = (pr[v] == pr.real) * 100.0
+    por_sem = pr.groupby(["modelo", "condicion", "escenario", "seed"])[["original", "solo_ave", "solo_fondo"]].mean()
+    E = por_sem.groupby(level=[0, 1, 2]).agg(["mean", "std"])
+    E.columns = [f"{a}_{b}" for a, b in E.columns]
+    E["semillas"] = por_sem.groupby(level=[0, 1, 2]).size()
+    E["imagenes"] = pr[pr.seed == pr.seed.min()].groupby(["modelo", "condicion", "escenario"]).size()
+    E = E.reset_index()
+    E["escenario"] = pd.Categorical(E.escenario, ESC, ordered=True)
+    E.sort_values(["modelo", "condicion", "escenario"]).round(2).to_csv(OUT / "escenarios_ave_cortada.csv", index=False)
+    t = sp[(sp.particion == "test") & sp.curada]
+    pd.DataFrame({"imagenes": t.escenario.value_counts().reindex(ESC),
+                  "porcentaje": (100 * t.escenario.value_counts(normalize=True)).reindex(ESC).round(1)}).rename_axis("escenario").to_csv(
+        OUT / "escenarios_distribucion.csv")
 print("listo:", OUT)

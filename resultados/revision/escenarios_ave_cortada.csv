@@ -1,0 +1,61 @@
+modelo,condicion,escenario,original_mean,original_std,solo_ave_mean,solo_ave_std,solo_fondo_mean,solo_fondo_std,semillas,imagenes
+convnext_tiny,A_cruda_completa,completa (>= 99 %),98.42,0.2,96.08,0.63,39.55,5.12,3,1013
+convnext_tiny,A_cruda_completa,cortada levemente (75-99 %),99.52,0.38,99.03,0.64,31.34,5.24,3,551
+convnext_tiny,A_cruda_completa,cortada 25-50 % (50-75 % visible),98.93,0.46,96.53,0.46,30.93,2.81,3,125
+convnext_tiny,A_cruda_completa,mas de la mitad fuera (< 50 %),79.49,11.75,43.59,8.88,79.49,4.44,3,13
+convnext_tiny,B_recorte,completa (>= 99 %),98.39,0.37,98.19,0.5,21.42,1.94,3,1013
+convnext_tiny,B_recorte,cortada levemente (75-99 %),99.09,0.94,99.33,0.69,24.98,1.83,3,551
+convnext_tiny,B_recorte,cortada 25-50 % (50-75 % visible),98.4,0.8,98.13,0.92,34.67,2.44,3,125
+convnext_tiny,B_recorte,mas de la mitad fuera (< 50 %),89.74,4.44,82.05,4.44,46.15,7.69,3,13
+convnext_tiny,C_curada,completa (>= 99 %),98.72,0.2,98.52,0.2,23.79,3.01,3,1013
+convnext_tiny,C_curada,cortada levemente (75-99 %),99.52,0.1,99.21,0.46,26.44,4.74,3,551
+convnext_tiny,C_curada,cortada 25-50 % (50-75 % visible),98.93,0.46,98.4,0.8,35.73,5.9,3,125
+convnext_tiny,C_curada,mas de la mitad fuera (< 50 %),84.62,13.32,76.92,13.32,56.41,4.44,3,13
+convnext_tiny,D_control_aleatorio,completa (>= 99 %),98.45,1.23,98.39,0.92,20.43,0.9,3,1013
+convnext_tiny,D_control_aleatorio,cortada levemente (75-99 %),99.33,0.38,99.27,0.18,20.57,0.73,3,551
+convnext_tiny,D_control_aleatorio,cortada 25-50 % (50-75 % visible),98.13,0.46,97.87,0.46,29.87,4.11,3,125
+convnext_tiny,D_control_aleatorio,mas de la mitad fuera (< 50 %),92.31,7.69,82.05,8.88,56.41,11.75,3,13
+convnext_tiny,E_filtrada_completa,completa (>= 99 %),98.35,0.15,95.62,0.54,41.76,3.91,3,1013
+convnext_tiny,E_filtrada_completa,cortada levemente (75-99 %),98.97,0.46,98.97,0.38,36.84,3.86,3,551
+convnext_tiny,E_filtrada_completa,cortada 25-50 % (50-75 % visible),98.93,0.46,97.87,0.92,35.47,0.46,3,125
+convnext_tiny,E_filtrada_completa,mas de la mitad fuera (< 50 %),87.18,4.44,43.59,4.44,76.92,7.69,3,13
+efficientnet_b0,A_cruda_completa,completa (>= 99 %),98.35,0.06,93.22,1.28,43.4,3.06,3,1013
+efficientnet_b0,A_cruda_completa,cortada levemente (75-99 %),99.46,0.18,98.67,0.1,37.27,2.98,3,551
+efficientnet_b0,A_cruda_completa,cortada 25-50 % (50-75 % visible),98.13,0.46,94.93,0.46,30.67,2.31,3,125
+efficientnet_b0,A_cruda_completa,mas de la mitad fuera (< 50 %),94.87,4.44,53.85,7.69,84.62,13.32,3,13
+efficientnet_b0,B_recorte,completa (>= 99 %),99.14,0.15,98.35,0.41,17.9,2.08,3,1013
+efficientnet_b0,B_recorte,cortada levemente (75-99 %),99.58,0.1,99.21,0.38,16.76,1.05,3,551
+efficientnet_b0,B_recorte,cortada 25-50 % (50-75 % visible),98.93,0.46,97.33,0.92,27.73,6.8,3,125
+efficientnet_b0,B_recorte,mas de la mitad fuera (< 50 %),84.62,0.0,79.49,4.44,41.03,8.88,3,13
+efficientnet_b0,C_curada,completa (>= 99 %),98.91,0.1,98.45,0.28,17.47,3.49,3,1013
+efficientnet_b0,C_curada,cortada levemente (75-99 %),99.33,0.1,99.03,0.1,16.64,1.17,3,551
+efficientnet_b0,C_curada,cortada 25-50 % (50-75 % visible),98.67,0.46,97.6,0.8,25.07,2.57,3,125
+efficientnet_b0,C_curada,mas de la mitad fuera (< 50 %),76.92,7.69,71.79,4.44,46.15,0.0,3,13
+efficientnet_b0,D_control_aleatorio,completa (>= 99 %),98.59,0.25,97.76,0.25,17.57,0.78,3,1013
+efficientnet_b0,D_control_aleatorio,cortada levemente (75-99 %),99.21,0.46,98.67,0.1,17.79,2.52,3,551
+efficientnet_b0,D_control_aleatorio,cortada 25-50 % (50-75 % visible),98.93,0.46,97.6,1.39,25.07,2.57,3,125
+efficientnet_b0,D_control_aleatorio,mas de la mitad fuera (< 50 %),82.05,8.88,71.79,4.44,43.59,11.75,3,13
+efficientnet_b0,E_filtrada_completa,completa (>= 99 %),98.16,0.11,91.67,2.85,43.53,2.79,3,1013
+efficientnet_b0,E_filtrada_completa,cortada levemente (75-99 %),99.46,0.18,97.82,0.96,39.14,4.52,3,551
+efficientnet_b0,E_filtrada_completa,cortada 25-50 % (50-75 % visible),99.2,0.8,94.13,1.85,33.87,1.22,3,125
+efficientnet_b0,E_filtrada_completa,mas de la mitad fuera (< 50 %),94.87,4.44,46.15,7.69,79.49,8.88,3,13
+mobilenet_v3_large,A_cruda_completa,completa (>= 99 %),98.17,0.31,91.98,1.22,47.26,2.8,10,1013
+mobilenet_v3_large,A_cruda_completa,cortada levemente (75-99 %),98.97,0.44,97.7,0.74,39.96,2.84,10,551
+mobilenet_v3_large,A_cruda_completa,cortada 25-50 % (50-75 % visible),98.48,0.59,95.04,1.05,34.8,3.25,10,125
+mobilenet_v3_large,A_cruda_completa,mas de la mitad fuera (< 50 %),89.23,6.49,48.46,10.91,86.92,5.19,10,13
+mobilenet_v3_large,B_recorte,completa (>= 99 %),98.58,0.18,98.48,0.39,18.78,3.11,10,1013
+mobilenet_v3_large,B_recorte,cortada levemente (75-99 %),99.44,0.25,99.13,0.27,21.05,3.25,10,551
+mobilenet_v3_large,B_recorte,cortada 25-50 % (50-75 % visible),98.8,0.57,97.36,0.93,27.92,4.78,10,125
+mobilenet_v3_large,B_recorte,mas de la mitad fuera (< 50 %),82.31,3.72,73.08,5.44,46.92,6.74,10,13
+mobilenet_v3_large,C_curada,completa (>= 99 %),98.5,0.22,98.0,0.45,18.16,3.92,10,1013
+mobilenet_v3_large,C_curada,cortada levemente (75-99 %),99.36,0.37,98.82,0.59,19.85,4.3,10,551
+mobilenet_v3_large,C_curada,cortada 25-50 % (50-75 % visible),98.88,0.41,97.36,0.85,25.92,4.92,10,125
+mobilenet_v3_large,C_curada,mas de la mitad fuera (< 50 %),85.38,5.68,76.15,7.65,42.31,10.42,10,13
+mobilenet_v3_large,D_control_aleatorio,completa (>= 99 %),98.24,0.37,98.01,0.44,19.2,4.16,10,1013
+mobilenet_v3_large,D_control_aleatorio,cortada levemente (75-99 %),98.98,0.61,98.6,0.55,20.74,3.56,10,551
+mobilenet_v3_large,D_control_aleatorio,cortada 25-50 % (50-75 % visible),98.8,0.57,97.76,1.18,26.56,4.97,10,125
+mobilenet_v3_large,D_control_aleatorio,mas de la mitad fuera (< 50 %),83.85,6.74,73.85,6.49,40.0,6.07,10,13
+mobilenet_v3_large,E_filtrada_completa,completa (>= 99 %),97.69,0.48,91.94,0.98,47.11,3.2,10,1013
+mobilenet_v3_large,E_filtrada_completa,cortada levemente (75-99 %),98.77,0.45,97.46,0.56,41.87,2.3,10,551
+mobilenet_v3_large,E_filtrada_completa,cortada 25-50 % (50-75 % visible),98.24,0.74,93.92,1.01,35.04,2.89,10,125
+mobilenet_v3_large,E_filtrada_completa,mas de la mitad fuera (< 50 %),83.85,4.37,45.38,6.74,80.0,9.03,10,13

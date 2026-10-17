@@ -31,5 +31,8 @@ raw/
 originales/
 originales_fuera_del_manifiesto/
 datos_procesados/
+# versiones procesadas copiadas en la raiz (imagenes de terceros: no se publican)
+/completa/
+/recorte/
 replica/
 _to_delete/

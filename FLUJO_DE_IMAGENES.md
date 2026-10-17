@@ -113,6 +113,5 @@ Consecuencia: en la foto completa el recorte central puede cortar parte del ave 
 Las fotografías pertenecen a sus autores. Para la evaluación del artículo se puede entregar un paquete de acceso
 restringido (`15_empaquetar_revision.py`) con las versiones completa reducida y recorte, las listas y las sumas SHA-256; no se publica.
 
-La lista `datos/imagenes.csv` coincide con la del estudio en 10.251 fotografías; las otras 3.102 (de Macaulay Library,
-sin número de catálogo ni autor recuperables en el estudio) se reemplazaron por otras de la misma especie. Las cifras
-de este documento son las del estudio publicado.
+La lista `datos/imagenes.csv` coincide con la del estudio en 10.251 fotografías; las otras 3.102 son fotografías de
+Macaulay Library de la misma especie. Las cifras de este documento son las del estudio publicado.

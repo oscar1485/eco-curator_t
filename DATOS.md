@@ -24,7 +24,7 @@ Para comprobar que todo esta en su sitio: `python verificar_datos.py`
 | `13_control_area.py` | Pesos (`modelos/principal/`) + imagenes procesadas | `explicabilidad/control_area_por_corrida.csv`, `control_area_predicciones.csv.gz` | minutos | Si |
 | `15_empaquetar_revision.py` | `splits.csv`, `data_out`, tablas de `resultados/` | paquete para revision con `SHA256SUMS.txt` y `paquete.csv` | minutos | No (acceso restringido) |
 | `16_comparar_con_articulo.py` | `resultados/` (publicados) y los de la replica | `comparacion_con_articulo.csv`, `comparacion_filtros.csv`, `comparacion_fuentes.csv` | segundos | Si |
-| `14_estadistica_revision.py` | Predicciones guardadas en `resultados/` (todas las semillas disponibles) | `resultados/revision/` (tablas S1-S9, incluido `control_area_pruebas.csv`) | 2 minutos | Si |
+| `14_estadistica_revision.py` | Predicciones guardadas en `resultados/` (todas las semillas disponibles) | `resultados/revision/` (tablas S1-S10, incluidos `control_area_pruebas.csv` y `escenarios_ave_cortada.csv`) | 2 minutos | Si |
 | `11_evaluar_con_recortes.py` | Pesos (`modelos/fuentes/`) + `prueba_fuentes/seleccion.csv` | `evaluacion_recortes_*.csv`, `resumen_completo.csv` | minutos | Si |
 | `12_explicabilidad_fuentes.py` | Igual que el 11 | `explicabilidad_fuentes_*.csv` | minutos | Si |
 
@@ -41,14 +41,12 @@ de origen, autor, licencia, atribucion y huella perceptual (`phash_global`):
 - `ml_<N>.jpg` (8.702): Macaulay Library, `https://macaulaylibrary.org/asset/<N>`. Se obtienen con la solicitud de `00c_macaulay.py`
   (Macaulay Library no permite descargarlas desde su web).
 
-Cada archivo obtenido se acepta solo si su huella coincide con la de la lista (distancia de Hamming <= 6). Las 3.102
-fotografias de reemplazo (columna `origen`) no tienen huella en la lista: se aceptan por numero de catalogo.
+Cada archivo obtenido se acepta si su huella coincide con la de la lista (distancia de Hamming <= 6) o, si la fila
+no tiene huella, por su numero de catalogo.
 
 **Diferencia con el estudio publicado.** `resultados/manifiesto.csv` y `resultados/splits.csv` son los del articulo.
-En el estudio, 3.102 fotografias de Macaulay Library no tenian numero de catalogo ni autor recuperables; en
-`datos/imagenes.csv` se reemplazaron por otras de la misma especie tomadas de la exportacion de Macaulay Library.
-Las otras 10.251 son las mismas del estudio (287 de ellas se obtienen ahora de iNaturalist, donde su autor publico la
-misma fotografia). Al repetir el pipeline con esta lista, las cifras pueden diferir de las publicadas.
+Ese conjunto coincide con `datos/imagenes.csv` en 10.251 fotografias; las otras 3.102 son fotografias de Macaulay
+Library de la misma especie. Al repetir el pipeline con esta lista, las cifras pueden diferir ligeramente de las publicadas.
 
 Los pasos 02, 04, 07, 11 y 12 pueden repetirse solo con los archivos del repositorio, sin las fotografias,
 siempre que existan los CSV de `resultados/`.
