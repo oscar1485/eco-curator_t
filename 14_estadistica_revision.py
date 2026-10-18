@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Paso 14 (revision por pares): estadistica a partir de las predicciones guardadas, sin reentrenar.
+"""Paso 14 (revision interna del estudio): estadistica a partir de las predicciones guardadas, sin reentrenar.
 
   1. macro-F1 con IC 95 % por remuestreo (bootstrap, 2.000 remuestreos de las imagenes de prueba), por arquitectura,
      condicion y test; diferencias pareadas entre condiciones con IC y p corregido por Holm (Tablas S2 y S3)

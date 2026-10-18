@@ -80,7 +80,7 @@ eco-curator/
 ├── 01 … 17_*.py                  the pipeline, experiments, analyses, figures and tables      → section 4
 ├── replicar.py                   runs the whole study with one command                        → section 6
 ├── correr_experimentos.sh        training loop (conditions × models × seeds), Linux/WSL
-├── correr_revision.sh            peer-review experiments (extra seeds, masking, area control)
+├── correr_revision.sh            internal-review experiments (extra seeds, masking, area control)
 ├── verificar_datos.py            which data each step needs is on disk; library versions
 ├── comun.py, comun_dataset.py    shared functions (paths, perceptual hash, conditions)
 │
@@ -156,7 +156,7 @@ photographs of the same species.
 | 10 | `10_prueba_fuentes.py` | cross-source test: train on Macaulay Library, test on Macaulay and on iNaturalist | `prueba_fuentes/` |
 | 11 | `11_evaluar_con_recortes.py` | evaluates every cross-source model on bird crops | `prueba_fuentes/evaluacion_recortes_*` |
 | 12 | `12_explicabilidad_fuentes.py` | masking and Grad-CAM in the cross-source test | `prueba_fuentes/explicabilidad_fuentes_*` |
-| 13 | `13_control_area.py` | peer review: every model evaluated with both views, so the background available is the same | `explicabilidad/control_area_*` |
+| 13 | `13_control_area.py` | internal review: every model evaluated with both views, so the background available is the same | `explicabilidad/control_area_*` |
 | 14 | `14_estadistica_revision.py` | bootstrap CIs, McNemar–Holm, luminance per species, cross-source by species, Welch t, area control, cut-bird scenarios | `revision/` (Tables S1–S10) |
 | 15 | `15_empaquetar_revision.py` | restricted-access package for reviewers (images, lists, SHA-256); not published | outside the repository |
 | 16 | `16_comparar_con_articulo.py` | compares a replication with the published figures | `comparacion_*.csv` |
@@ -196,8 +196,8 @@ The `origen` column of several files keeps the absolute path the photograph had 
 | `entrenamientos/<run>/historial.csv` | per epoch: training loss, validation accuracy and macro-F1, minutes |
 | `entrenamientos/<run>/predicciones_test_*.csv` | per test photograph: true class, predicted class and confidence (0–1). Statistics of section 5.5 are computed from these files |
 
-There are 80 runs: 5 conditions × 3 architectures × seeds 0–2, plus seeds 3–9 of MobileNetV3-Large added for the
-peer review. `tabla_resultados.csv` averages all seeds available (column `semillas`: 10 for MobileNetV3-Large, 3 for
+There are 80 runs: 5 conditions × 3 architectures × seeds 0–2, plus seeds 3–9 of MobileNetV3-Large added in the
+authors' internal review. `tabla_resultados.csv` averages all seeds available (column `semillas`: 10 for MobileNetV3-Large, 3 for
 the other two).
 
 ### 5.3 What the model looks at (step 6)
@@ -230,7 +230,7 @@ platforms). Conditions: `completa`, `recorte`, `curada`.
 | `<run>/metricas.json`, `<run>/historial.csv` | per run, as in 5.2 |
 | `<run>/predicciones_test_{misma,otra}_fuente__{todas,curadas}.csv` | per test photograph: true and predicted class, for each test set |
 
-### 5.5 Statistics for the peer review (step 14)
+### 5.5 Statistics of the internal review (step 14)
 
 `revision/` (the supplementary tables S1–S10 of the article are compiled by step 17 in
 `Eco-Curator_Supplementary_Tables_S1-S10.xlsx` and `Eco-Curator_Tablas_suplementarias_S1-S10.xlsx`):
@@ -267,7 +267,7 @@ each test set.
 |---|---|
 | `registros/corrida.log` | console output of the first training batch (2 October 2026): MobileNetV3-Large, seeds 0–2, every epoch |
 | `registros/corrida2.log` | EfficientNet-B0 and ConvNeXt-Tiny, seeds 0–2 (2–3 October 2026) |
-| `registros/corrida_revision.log` | peer-review batch (9 October 2026, `correr_revision.sh`): MobileNetV3-Large seeds 3–9, masking with 10 seeds, area control, data check |
+| `registros/corrida_revision.log` | internal-review batch (9 October 2026, `correr_revision.sh`): MobileNetV3-Large seeds 3–9, masking with 10 seeds, area control, data check |
 | `prueba_fuentes/*.log` | console output of steps 10, 11 and 12 |
 | `verificacion_datos.log`, `verificacion_datos.json` | environment (Python 3.10.21, torch 2.14.0, ultralytics 8.4.164, RTX 4070 Laptop, WSL2) and data present at each check |
 | `extraccion_info.json` | extraction of the 13,353 photographs on 2 October 2026: 285 s, 47 images/s |

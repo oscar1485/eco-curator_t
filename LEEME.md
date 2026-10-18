@@ -82,7 +82,7 @@ eco-curator/
 ├── 01 … 17_*.py                  flujo, experimentos, análisis, figuras y tablas              → sección 4
 ├── replicar.py                   ejecuta todo el estudio con una sola orden                   → sección 6
 ├── correr_experimentos.sh        bucle de entrenamientos (condiciones × modelos × semillas), Linux/WSL
-├── correr_revision.sh            experimentos de la revisión (semillas extra, enmascarado, control de área)
+├── correr_revision.sh            experimentos de la revisión interna (semillas extra, enmascarado, control de área)
 ├── verificar_datos.py            qué datos de cada paso están en disco; versiones de las librerías
 ├── comun.py, comun_dataset.py    funciones compartidas (rutas, huella perceptual, condiciones)
 │
@@ -200,7 +200,7 @@ solo importan las dos últimas partes.
 | `entrenamientos/<corrida>/predicciones_test_*.csv` | por foto de prueba: clase real, clase predicha y confianza (0–1). La estadística de la sección 5.5 se calcula a partir de estos archivos |
 
 Hay 80 corridas: 5 condiciones × 3 arquitecturas × semillas 0–2, más las semillas 3–9 de MobileNetV3-Large añadidas
-en la revisión por pares. `tabla_resultados.csv` promedia todas las semillas disponibles (columna `semillas`: 10 para
+en la revisión interna del estudio. `tabla_resultados.csv` promedia todas las semillas disponibles (columna `semillas`: 10 para
 MobileNetV3-Large, 3 para las otras dos).
 
 ### 5.3 Qué mira el modelo (paso 6)
@@ -233,7 +233,7 @@ en las dos plataformas). Condiciones: `completa`, `recorte`, `curada`.
 | `<corrida>/metricas.json`, `<corrida>/historial.csv` | por corrida, como en 5.2 |
 | `<corrida>/predicciones_test_{misma,otra}_fuente__{todas,curadas}.csv` | por foto de prueba: clase real y predicha, para cada conjunto de prueba |
 
-### 5.5 Estadística de la revisión por pares (paso 14)
+### 5.5 Estadística de la revisión interna (paso 14)
 
 `revision/` (las tablas suplementarias S1–S10 del artículo las reúne el paso 17 en
 `Eco-Curator_Tablas_suplementarias_S1-S10.xlsx` y `Eco-Curator_Supplementary_Tables_S1-S10.xlsx`):
@@ -270,7 +270,7 @@ corrige por Holm sobre todas las pruebas de cada conjunto de prueba.
 |---|---|
 | `registros/corrida.log` | salida de consola de la primera tanda de entrenamientos (2 de octubre de 2026): MobileNetV3-Large, semillas 0–2, cada época |
 | `registros/corrida2.log` | EfficientNet-B0 y ConvNeXt-Tiny, semillas 0–2 (2 y 3 de octubre de 2026) |
-| `registros/corrida_revision.log` | tanda de la revisión por pares (9 de octubre de 2026, `correr_revision.sh`): semillas 3–9 de MobileNetV3-Large, enmascarado con 10 semillas, control de área, comprobación de datos |
+| `registros/corrida_revision.log` | tanda de la revisión interna (9 de octubre de 2026, `correr_revision.sh`): semillas 3–9 de MobileNetV3-Large, enmascarado con 10 semillas, control de área, comprobación de datos |
 | `prueba_fuentes/*.log` | salida de consola de los pasos 10, 11 y 12 |
 | `verificacion_datos.log`, `verificacion_datos.json` | entorno (Python 3.10.21, torch 2.14.0, ultralytics 8.4.164, RTX 4070 Laptop, WSL2) y datos presentes en cada comprobación |
 | `extraccion_info.json` | extracción de las 13.353 fotografías el 2 de octubre de 2026: 285 s, 47 imágenes/s |

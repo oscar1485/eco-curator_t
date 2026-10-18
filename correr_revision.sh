@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Experimentos pedidos en la revision por pares. Reanudable: lo ya terminado se salta.
+# Experimentos de la revision interna del estudio (ampliacion antes de enviar el articulo). Reanudable: lo ya terminado se salta.
 # Uso:  nohup bash correr_revision.sh > corrida_revision.log 2>&1 &
 set -u
 cd "$(dirname "$0")"

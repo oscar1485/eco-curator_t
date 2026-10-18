@@ -64,7 +64,7 @@ Las condiciones no son carpetas: son filtros sobre `splits.csv` (columnas `con_a
 La validación se usa para elegir la mejor época (macro-F1 de validación, parada temprana con paciencia 8); la prueba no interviene en ninguna decisión.
 Todas las condiciones reciben el **mismo número de pasos de optimización** (los de la condición A), aunque tengan distinto
 número de imágenes. Se entrenan 3 arquitecturas × 3 semillas × 5 condiciones = 45 corridas, más 7 semillas adicionales
-de MobileNetV3-Large (revisión por pares): 80 corridas en total, 10 semillas para MobileNetV3-Large.
+de MobileNetV3-Large (revisión interna del estudio): 80 corridas en total, 10 semillas para MobileNetV3-Large.
 
 ## 4. Cómo llega la imagen a la red (el redimensionado a la arquitectura)
 
