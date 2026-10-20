@@ -100,10 +100,17 @@ def main():
              for _, f in muestra_uniforme(d, 64).iterrows()], hojas / "brillo.jpg")
 
     # --- fotos que el criterio anterior (percentil 35 del recorte) rechazaba y el nuevo conserva
-    d = ca[ca["oscura_criterio_p35"] & ~ca["oscura"]]
-    d = d.sample(min(len(d), 48), random_state=args.semilla).sort_values("brillo_p35")
-    mosaico([tesela(datos / f["ruta_recorte"], [f"p35 {f['brillo_p35']:.0f} -> p90 ave {f['brillo_ave_p90']:.0f}", corto(f["clase"])], AMARILLO)
+    # Esta hoja se publica (figura del articulo): solo fotografias que ademas pasaron todos los filtros (curadas), con
+    # una sola ave detectada y con licencia que permite republicarlas (iNaturalist CC0 o CC BY, segun datos/imagenes.csv)
+    lista = pd.read_csv(Path(__file__).resolve().parent / "datos" / "imagenes.csv")
+    lista = lista[(lista["fuente"] == "iNaturalist") & lista["licencia"].isin(["cc0", "cc-by"])].set_index("archivo_estudio")
+    d = ca[ca["oscura_criterio_p35"] & ~ca["oscura"] & ca["curada"] & (ca["n_aves"] == 1) & ca["archivo"].isin(lista.index)]
+    d = d.sample(min(len(d), 16), random_state=args.semilla).sort_values("brillo_p35")
+    mosaico([tesela(datos / f["ruta_recorte"], [f"p35 {f['brillo_p35']:.0f} -> p90 ave {f['brillo_ave_p90']:.0f}", corto(f["clase"])], VERDE)
              for _, f in d.iterrows()], hojas / "brillo_recuperadas.jpg")
+    cred = lista.loc[d["archivo"], ["autor", "licencia", "atribucion", "url_referencia"]].reset_index()
+    cred.insert(0, "clase", d["clase"].values)
+    cred.to_csv(hojas / "creditos_brillo_recuperadas.csv", index=False)
 
     # --- duplicados: cada foto con su vecina mas cercana (pHash global), hasta distancia 16
     pares = []

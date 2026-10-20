@@ -90,6 +90,8 @@ def main():
     ap.add_argument("--config", default=None)
     ap.add_argument("--idioma", default="es", choices=["es", "en"])
     args = ap.parse_args()
+    NOMBRE_ARQ = {"mobilenet_v3_large": "MobileNetV3-Large", "efficientnet_b0": "EfficientNet-B0",
+                  "convnext_tiny": "ConvNeXt-Tiny"}.get(args.modelo, args.modelo)
     cfg = cargar_config(args.config)
     res = Path(cfg["resultados"])
     out = res / T("figuras", "figuras_en")
@@ -130,7 +132,7 @@ def main():
                 puntos_por_condicion(ax, d[d["test"] == t], "macro_f1", conds)
                 ax.set_title(titulo, loc="left")
             ejes[0].set_ylabel("Macro-F1 (%)")
-            fig.suptitle(T(f"{args.modelo} · media ± desviación estándar entre semillas (puntos tenues = cada semilla)", f"{args.modelo} · mean ± standard deviation across seeds (faint dots = individual seeds)"),
+            fig.suptitle(T(f"{NOMBRE_ARQ} · media ± desviación estándar entre semillas (puntos tenues = cada semilla)", f"{NOMBRE_ARQ} · mean ± standard deviation across seeds (faint dots = individual seeds)"),
                          fontsize=8.5, color=TENUE, x=0.01, ha="left")
             fig.tight_layout()
             guardar(fig, out, f"fig2_macro_f1_{args.modelo}")
@@ -156,7 +158,7 @@ def main():
         ax.set_xlabel(T("Época", "Epoch"))
         ax.set_ylabel(T("Macro-F1 de validación (%)", "Validation macro-F1 (%)"))
         ax.legend(fontsize=7.5, loc="lower right")
-        ax.set_title(T(f"{args.modelo} · media entre semillas (cada condición se valida sobre sus propios datos)", f"{args.modelo} · mean across seeds (each condition is validated on its own data)"),
+        ax.set_title(T(f"{NOMBRE_ARQ} · media entre semillas (cada condición se valida sobre sus propios datos)", f"{NOMBRE_ARQ} · mean across seeds (each condition is validated on its own data)"),
                      loc="left", fontsize=8.5, color=TENUE)
         guardar(fig, out, f"fig3_curvas_validacion_{args.modelo}")
 
@@ -233,7 +235,7 @@ def main():
         ax.set_ylabel("Accuracy (%)")
         ax.grid(axis="x", visible=False)
         ax.legend(fontsize=7.5, loc="upper right")
-        ax.set_title(T(f"{args.modelo} · ¿qué parte de la imagen sostiene la predicción?", f"{args.modelo} · which part of the image supports the prediction?"), loc="left", fontsize=8.5, color=TENUE)
+        ax.set_title(T(f"{NOMBRE_ARQ} · ¿qué parte de la imagen sostiene la predicción?", f"{NOMBRE_ARQ} · which part of the image supports the prediction?"), loc="left", fontsize=8.5, color=TENUE)
         guardar(fig, out, f"fig6_enmascarado_{args.modelo}")
 
     # ------------------------------------------------------------------ fig7: energia de Grad-CAM dentro de la caja
@@ -249,7 +251,7 @@ def main():
             ax.text(i, a_ - 2.5, T(f"caja: {a_:.0f} %", f"box: {a_:.0f}%"), ha="center", va="top", fontsize=7, color=TENUE)
         ax.set_ylim(0, 100)
         ax.set_ylabel(T("Activación de Grad-CAM\ndentro de la caja del ave (%)", "Grad-CAM activation\ninside the bird box (%)"))
-        ax.set_title(T(f"{args.modelo} · línea punteada = área que ocupa la caja (lo esperable sin preferencia por el ave)", f"{args.modelo} · dashed line = area occupied by the box (expected with no preference for the bird)"),
+        ax.set_title(T(f"{NOMBRE_ARQ} · línea punteada = parte de la imagen que ocupa la caja", f"{NOMBRE_ARQ} · dashed line = share of the image covered by the box"),
                      loc="left", fontsize=8.5, color=TENUE)
         guardar(fig, out, f"fig7_gradcam_en_caja_{args.modelo}")
 

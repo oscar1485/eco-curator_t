@@ -82,36 +82,40 @@ def consultar_licencias(ids, cache_ruta):
 
 
 class Permitidas:
-    """Decide si una fotografia se puede usar y recuerda las usadas para los creditos."""
+    """Decide si una fotografia se puede usar y recuerda las usadas para los creditos.
+
+    La licencia, el autor y la atribucion se toman de datos/imagenes.csv (una fila por fotografia, con los datos
+    de la plataforma). Antes se consultaba la API de iNaturalist con el numero del nombre de archivo, pero en las
+    fotografias guardadas con numero de FOTO ese numero no es el de la observacion y la consulta devolvia la licencia
+    y el autor de otra observacion. Solo se admiten fotografias de iNaturalist con las licencias indicadas."""
 
     def __init__(self, df, res, licencias, verificar):
         self.verificar, self.licencias, self.res = verificar, licencias, res
-        self.cache, self.usadas = {}, {}
-        self.cache_ruta = res / "licencias_inat.json"
+        self.usadas = {}
+        lista = pd.read_csv(Path(__file__).resolve().parent / "datos" / "imagenes.csv")
+        lista = lista[lista["fuente"] == "iNaturalist"]
+        lic = lista["licencia"].fillna("").str.lower().replace({"todos los derechos reservados": ""})
+        self.info = {a: {"licencia": l, "usuario": u, "atribucion": at, "url": url}
+                     for a, l, u, at, url in zip(lista["archivo_estudio"], lic, lista["autor"].fillna(""),
+                                                 lista["atribucion"].fillna(""), lista["url_referencia"].fillna(""))}
 
-    def filtrar(self, filas, cuantas, rng, tope=240, extra=()):
+    def permitida(self, fila, extra=()):
+        i = self.info.get(fila["archivo"])
+        return i is not None and i["licencia"] in (self.licencias | set(extra))
+
+    def filtrar(self, filas, cuantas, rng, tope=None, extra=()):
         """Hasta 'cuantas' filas utilizables, tomadas al azar de 'filas'. extra: licencias admitidas ademas de las habituales."""
         filas = list(filas)
         rng.shuffle(filas)
         if not self.verificar:
             return filas[:cuantas]
-        filas = [f for f in filas if id_observacion(f["archivo"])][:tope]
-        buenas = []
-        for k in range(0, len(filas), 30):
-            lote = filas[k:k + 30]
-            self.cache = consultar_licencias([id_observacion(f["archivo"]) for f in lote], self.cache_ruta)
-            buenas += [f for f in lote if self.cache[id_observacion(f["archivo"])]["licencia"] in (self.licencias | set(extra))]
-            if len(buenas) >= cuantas:
-                break
-        return buenas[:cuantas]
+        return [f for f in filas if self.permitida(f, extra)][:cuantas]
 
     def usar(self, fila):
-        i = id_observacion(fila["archivo"])
-        info = self.cache.get(i, {}) if i else {}
-        self.usadas[fila["archivo"]] = {"clase": fila["clase"], "archivo": fila["archivo"],
-                                        "observacion": f"https://www.inaturalist.org/observations/{i}" if i else "",
-                                        "usuario": info.get("usuario", ""), "licencia": info.get("licencia", "SIN VERIFICAR"),
-                                        "atribucion": info.get("atribucion", "")}
+        i = self.info.get(fila["archivo"], {})
+        self.usadas[fila["archivo"]] = {"clase": fila["clase"], "archivo": fila["archivo"], "url": i.get("url", ""),
+                                        "usuario": i.get("usuario", ""), "licencia": i.get("licencia", "SIN VERIFICAR"),
+                                        "atribucion": i.get("atribucion", "")}
 
 
 # --------------------------------------------------------------------------- imagenes
@@ -166,7 +170,8 @@ def guardar(fig, carpeta, nombre):
 
 # --------------------------------------------------------------------------- figura 8: una foto por las etapas
 def figura_etapas(df, perm, t, rng, salida, n=2):
-    cand = df[(df["causa"] == "aceptada") & (df["conf"] >= 0.8) & df["area_ratio"].between(0.08, 0.35)]
+    # una sola ave detectada: con varias, el enmascarado tapa solo la de mayor confianza y la figura confunde
+    cand = df[(df["causa"] == "aceptada") & (df["conf"] >= 0.8) & df["area_ratio"].between(0.08, 0.35) & (df["n_aves"] == 1)]
     filas = perm.filtrar([f for _, f in cand.iterrows()], n, rng)
     if not filas:
         print("AVISO: no hay fotografias utilizables para la figura de etapas"); return
@@ -194,7 +199,9 @@ def figura_causas(df, perm, t, rng, salida, por_fila=4):
     por_archivo = {(f["clase"], f["archivo"]): f for _, f in df.iterrows()}
     filas_fig = []
     for causa in orden:
-        cand = [f for _, f in df[df["causa"] == causa].iterrows()]
+        # una sola fotografia por grupo de casi-duplicados, para no mostrar dos veces la misma escena
+        cand = [f for _, f in df[df["causa"] == causa].drop_duplicates("grupo_dup").iterrows()] if causa != "duplicado" \
+            else [f for _, f in df[df["causa"] == causa].iterrows()]
         if causa == "duplicado":
             # solo pares completos: la eliminada y la que se conservo, ambas utilizables
             cand = [f for f in cand if (f["clase"], f["ref_duplicado"]) in por_archivo]
@@ -282,7 +289,7 @@ def main():
     df = pd.read_csv(res / "splits.csv")
     perm = Permitidas(df, res, set(args.licencias.split(",")), not args.sin_verificar_licencia)
     if perm.verificar:
-        print(f"Consultando licencias en iNaturalist (aceptadas: {sorted(perm.licencias)})...")
+        print(f"Licencias tomadas de datos/imagenes.csv (aceptadas: {sorted(perm.licencias)})")
     else:
         print("AVISO: sin verificar licencias. Estas figuras no deben publicarse.")
     t = TX[args.idioma]
@@ -296,7 +303,7 @@ def main():
         if perm.verificar:
             print("\nCreditos (copiar al pie de figura o a los agradecimientos):")
             for _, c in cred.iterrows():
-                print(f"  {c['clase'].capitalize()}: {c['atribucion']}  {c['observacion']}")
+                print(f"  {c['clase'].capitalize()}: {c['atribucion']}  {c['url']}")
 
 
 if __name__ == "__main__":
