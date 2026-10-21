@@ -18,7 +18,7 @@ import cv2
 import numpy as np
 import pandas as pd
 
-from comun import cargar_config, hamming_matriz
+from comun import cargar_config, fotografias_publicables, hamming_matriz
 
 LADO, COLS = 176, 8
 VERDE, ROJO, AMARILLO, GRIS = (80, 200, 80), (60, 60, 230), (0, 210, 240), (150, 150, 150)
@@ -102,8 +102,7 @@ def main():
     # --- fotos que el criterio anterior (percentil 35 del recorte) rechazaba y el nuevo conserva
     # Esta hoja se publica (figura del articulo): solo fotografias que ademas pasaron todos los filtros (curadas), con
     # una sola ave detectada y con licencia que permite republicarlas (iNaturalist CC0 o CC BY, segun datos/imagenes.csv)
-    lista = pd.read_csv(Path(__file__).resolve().parent / "datos" / "imagenes.csv")
-    lista = lista[(lista["fuente"] == "iNaturalist") & lista["licencia"].isin(["cc0", "cc-by"])].set_index("archivo_estudio")
+    lista = fotografias_publicables()
     d = ca[ca["oscura_criterio_p35"] & ~ca["oscura"] & ca["curada"] & (ca["n_aves"] == 1) & ca["archivo"].isin(lista.index)]
     d = d.sample(min(len(d), 16), random_state=args.semilla).sort_values("brillo_p35")
     mosaico([tesela(datos / f["ruta_recorte"], [f"p35 {f['brillo_p35']:.0f} -> p90 ave {f['brillo_ave_p90']:.0f}", corto(f["clase"])], VERDE)

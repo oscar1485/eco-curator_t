@@ -122,6 +122,7 @@ of Use, Sections II and III), so no script downloads them.
 |---|---|
 | `especie`, `carpeta_raw` | species (class) and folder under `originales/` (`AMAZILIA CYANIFRONS` is a synonym folder merged into `SAUCEROTTIA CYANIFRONS`) |
 | `archivo` | file name to save it as: `inat_<N>.jpg` or `ml_<N>.jpg` |
+| `archivo_estudio` | name of the photograph in the study; join key with `archivo` in `resultados/splits.csv` and `manifiesto.csv` (used by steps 05, 09 and 18 to look up the license) |
 | `fuente`, `tipo_id`, `id_origen` | platform; type of number (`observacion` or `foto` for iNaturalist, `ml_asset` for Macaulay) and the number |
 | `url_referencia`, `observacion`, `foto_id` | public page of the photograph and its identifiers |
 | `autor`, `atribucion`, `licencia` | author, attribution text to cite, licence |
@@ -161,6 +162,7 @@ photographs of the same species.
 | 15 | `15_empaquetar_revision.py` | restricted-access package for reviewers (images, lists, SHA-256); not published | outside the repository |
 | 16 | `16_comparar_con_articulo.py` | compares a replication with the published figures | `comparacion_*.csv` |
 | 17 | `17_tablas_suplementarias.py` | supplementary tables S1–S10 of the article (Spanish and English) from `revision/` | `Eco-Curator_*_S1-S10.xlsx` |
+| 18 | `18_panel_gradcam.py` | Grad-CAM example panel of the article (photographs with CC0/CC BY license only) | `explicabilidad/panel_gradcam_*_es/en.png`, `creditos_panel_gradcam.csv` |
 
 Times, inputs and outputs of each step: [DATOS.md](DATOS.md).
 

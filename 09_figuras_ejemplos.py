@@ -6,8 +6,8 @@
   fig9_ejemplos_causas  ejemplos de cada resultado del curador (sin ave, ave pequena, borrosa,
                         subexpuesta, duplicada con la imagen que se conservo, aceptada)
 
-Solo usa fotografias de iNaturalist cuya licencia permite republicarlas (por defecto CC0 y CC BY),
-consultando la licencia de cada una en la API de iNaturalist. Escribe ademas los creditos de las
+Solo usa fotografias de iNaturalist cuya licencia permite republicarlas (CC0 y CC BY), segun la licencia
+registrada en datos/imagenes.csv (comun.fotografias_publicables). Escribe ademas los creditos de las
 fotografias usadas, que deben citarse en el pie de figura o en los agradecimientos.
 
 Uso:  python 09_figuras_ejemplos.py                 (--idioma en para la version en ingles)
@@ -16,10 +16,7 @@ No necesita GPU ni PyTorch.
 """
 import argparse
 import importlib
-import json
 import random
-import time
-import urllib.request
 from pathlib import Path
 
 import cv2
@@ -30,11 +27,10 @@ import numpy as np
 import pandas as pd
 from matplotlib.patches import Rectangle
 
-from comun import cargar_config
+from comun import cargar_config, fotografias_publicables
 
 ext = importlib.import_module("01_extraer")
 
-RESPALDO = {"cc-by-sa"}       # licencias admitidas solo cuando una causa no tiene ninguna fotografia CC0 / CC BY
 GRIS = (124, 116, 104)        # color medio de ImageNet (RGB): el relleno de la prueba de enmascarado
 TX = {
     "es": dict(completa="Fotografía y caja del detector", recorte="Recorte del ave", solo_ave="solo ave", solo_fondo="solo fondo", v_rec="Recorte", v_comp="Foto completa",
@@ -50,71 +46,31 @@ TX = {
 }
 
 
-# --------------------------------------------------------------------------- licencias de iNaturalist
-def id_observacion(archivo):
-    nombre = Path(str(archivo)).stem
-    return nombre[5:] if nombre.startswith("inat_") and nombre[5:].isdigit() else None
-
-
-def consultar_licencias(ids, cache_ruta):
-    """Devuelve {id: {licencia, usuario, atribucion}} consultando la API en lotes y guardando un cache."""
-    cache = json.loads(cache_ruta.read_text(encoding="utf-8")) if cache_ruta.exists() else {}
-    faltan = [i for i in ids if i not in cache]
-    for k in range(0, len(faltan), 30):
-        lote = faltan[k:k + 30]
-        url = "https://api.inaturalist.org/v1/observations?per_page=30&id=" + ",".join(lote)
-        pet = urllib.request.Request(url, headers={"User-Agent": "eco-curator/1.0 (figuras del articulo)"})
-        with urllib.request.urlopen(pet, timeout=60) as r:
-            datos = json.loads(r.read().decode("utf-8"))
-        vistos = set()
-        for obs in datos.get("results", []):
-            fotos = obs.get("photos") or [{}]
-            cache[str(obs.get("id"))] = {"licencia": (fotos[0].get("license_code") or "").lower(),
-                                        "usuario": (obs.get("user") or {}).get("login", ""),
-                                        "atribucion": fotos[0].get("attribution", "")}
-            vistos.add(str(obs.get("id")))
-        for i in lote:                      # observaciones borradas o privadas: sin licencia utilizable
-            if i not in vistos:
-                cache[i] = {"licencia": "", "usuario": "", "atribucion": ""}
-        cache_ruta.write_text(json.dumps(cache, indent=1, ensure_ascii=False), encoding="utf-8")
-        time.sleep(1.0)
-    return cache
-
-
+# --------------------------------------------------------------------------- licencias (datos/imagenes.csv)
 class Permitidas:
     """Decide si una fotografia se puede usar y recuerda las usadas para los creditos.
 
-    La licencia, el autor y la atribucion se toman de datos/imagenes.csv (una fila por fotografia, con los datos
-    de la plataforma). Antes se consultaba la API de iNaturalist con el numero del nombre de archivo, pero en las
-    fotografias guardadas con numero de FOTO ese numero no es el de la observacion y la consulta devolvia la licencia
-    y el autor de otra observacion. Solo se admiten fotografias de iNaturalist con las licencias indicadas."""
+    La licencia, el autor y la atribucion se toman de datos/imagenes.csv. Antes se consultaba la API de iNaturalist
+    con el numero del nombre de archivo, pero en las fotografias guardadas con numero de FOTO ese numero no es el de la
+    observacion y la consulta devolvia la licencia y el autor de otra observacion."""
 
-    def __init__(self, df, res, licencias, verificar):
-        self.verificar, self.licencias, self.res = verificar, licencias, res
+    def __init__(self, verificar):
+        self.verificar = verificar
         self.usadas = {}
-        lista = pd.read_csv(Path(__file__).resolve().parent / "datos" / "imagenes.csv")
-        lista = lista[lista["fuente"] == "iNaturalist"]
-        lic = lista["licencia"].fillna("").str.lower().replace({"todos los derechos reservados": ""})
-        self.info = {a: {"licencia": l, "usuario": u, "atribucion": at, "url": url}
-                     for a, l, u, at, url in zip(lista["archivo_estudio"], lic, lista["autor"].fillna(""),
-                                                 lista["atribucion"].fillna(""), lista["url_referencia"].fillna(""))}
+        self.info = fotografias_publicables()
 
-    def permitida(self, fila, extra=()):
-        i = self.info.get(fila["archivo"])
-        return i is not None and i["licencia"] in (self.licencias | set(extra))
-
-    def filtrar(self, filas, cuantas, rng, tope=None, extra=()):
-        """Hasta 'cuantas' filas utilizables, tomadas al azar de 'filas'. extra: licencias admitidas ademas de las habituales."""
+    def filtrar(self, filas, cuantas, rng):
+        """Hasta 'cuantas' filas utilizables, tomadas al azar de 'filas'."""
         filas = list(filas)
         rng.shuffle(filas)
         if not self.verificar:
             return filas[:cuantas]
-        return [f for f in filas if self.permitida(f, extra)][:cuantas]
+        return [f for f in filas if f["archivo"] in self.info.index][:cuantas]
 
     def usar(self, fila):
-        i = self.info.get(fila["archivo"], {})
-        self.usadas[fila["archivo"]] = {"clase": fila["clase"], "archivo": fila["archivo"], "url": i.get("url", ""),
-                                        "usuario": i.get("usuario", ""), "licencia": i.get("licencia", "SIN VERIFICAR"),
+        i = self.info.loc[fila["archivo"]] if fila["archivo"] in self.info.index else {}
+        self.usadas[fila["archivo"]] = {"clase": fila["clase"], "archivo": fila["archivo"], "url": i.get("url_referencia", ""),
+                                        "usuario": i.get("autor", ""), "licencia": i.get("licencia", "SIN VERIFICAR"),
                                         "atribucion": i.get("atribucion", "")}
 
 
@@ -216,11 +172,6 @@ def figura_causas(df, perm, t, rng, salida, por_fila=4):
                 filas_fig.append((causa, elegidas))
         else:
             elegidas = perm.filtrar(cand, por_fila, rng)
-            if not elegidas and perm.verificar:
-                # causas muy raras (p. ej. subexpuesta): se admite tambien CC BY-SA, que permite republicar con credito
-                elegidas = perm.filtrar(cand, por_fila, rng, extra=RESPALDO)
-                if elegidas:
-                    print(f"AVISO: '{causa}' usa fotografias con licencia de respaldo {sorted(RESPALDO)}; revise los creditos")
             if elegidas:
                 filas_fig.append((causa, elegidas))
             else:
@@ -276,7 +227,6 @@ def main():
     ap.add_argument("--config", default=None)
     ap.add_argument("--idioma", default="es", choices=["es", "en"])
     ap.add_argument("--semilla", type=int, default=0)
-    ap.add_argument("--licencias", default="cc0,cc-by", help="licencias aceptadas, separadas por comas")
     ap.add_argument("--sin-verificar-licencia", action="store_true",
                     help="usa cualquier fotografia sin consultar su licencia (solo para uso interno, NO para publicar)")
     args = ap.parse_args()
@@ -287,9 +237,9 @@ def main():
     salida.mkdir(parents=True, exist_ok=True)
 
     df = pd.read_csv(res / "splits.csv")
-    perm = Permitidas(df, res, set(args.licencias.split(",")), not args.sin_verificar_licencia)
+    perm = Permitidas(not args.sin_verificar_licencia)
     if perm.verificar:
-        print(f"Licencias tomadas de datos/imagenes.csv (aceptadas: {sorted(perm.licencias)})")
+        print("Licencias tomadas de datos/imagenes.csv (se aceptan CC0 y CC BY)")
     else:
         print("AVISO: sin verificar licencias. Estas figuras no deben publicarse.")
     t = TX[args.idioma]

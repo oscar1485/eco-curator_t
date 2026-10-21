@@ -116,3 +116,22 @@ def ruta_vista(fila, vista, data_out):
     if vista == "recorte" and isinstance(fila["ruta_recorte"], str) and fila["ruta_recorte"]:
         return str(Path(data_out) / fila["ruta_recorte"])
     return str(Path(data_out) / fila["ruta_completa"])
+
+
+LICENCIAS_PUBLICABLES = ("cc0", "cc-by")     # permiten republicar en un articulo CC BY (se excluyen NC, ND y SA)
+
+
+def normalizar_licencia(texto):
+    """'CC-BY', 'cc_by', ' cc-by ' -> 'cc-by'; 'todos los derechos reservados' y vacio -> ''."""
+    t = str(texto if texto == texto and texto is not None else "").strip().lower().replace("_", "-").replace(" ", "-")
+    return "" if (not t or "reservados" in t or "reserved" in t) else t
+
+
+def fotografias_publicables(raiz=None, licencias=LICENCIAS_PUBLICABLES):
+    """Filas de datos/imagenes.csv (indexadas por archivo_estudio, la clave de union con resultados/splits.csv) de las
+    fotografias de iNaturalist cuya licencia permite publicarlas. Columnas: autor, licencia, atribucion, url_referencia."""
+    import pandas as pd
+    lista = pd.read_csv(Path(raiz or AQUI) / "datos" / "imagenes.csv")
+    lista["licencia"] = lista["licencia"].map(normalizar_licencia)
+    lista = lista[(lista["fuente"] == "iNaturalist") & lista["licencia"].isin(set(licencias))]
+    return lista.set_index("archivo_estudio")[["autor", "licencia", "atribucion", "url_referencia"]]
