@@ -82,7 +82,67 @@ def fig1(es, ruta):
             bbox=dict(boxstyle="round,pad=0.4", fc="#fff8e6", ec="#c9a227", lw=1.3))
     fig.savefig(ruta, dpi=200, bbox_inches="tight", facecolor="white"); plt.close(fig)
 
-def fig10(es, ruta):
+def _n(x, es):
+    """Entero con separador de miles: 5.525 (es) o 5,525 (en)."""
+    return f"{int(x):,}".replace(",", "." if es else ",")
+
+
+def datos_fuentes(fuente=None):
+    """Cifras de la prueba entre fuentes leidas de las salidas: resultados/splits.csv, datos/imagenes.csv (plataforma de
+    cada foto) y resultados/prueba_fuentes/seleccion.csv (paso 10). fuente: funcion archivo -> 'iNaturalist'/'Macaulay'
+    (por defecto, comun.fuente_por_archivo)."""
+    import os
+    import pandas as pd
+    repo = os.environ.get("ECO_REPO", ".")
+    res = os.environ.get("ECO_RES", os.path.join(repo, "resultados"))
+    if fuente is None:
+        sys.path.insert(0, repo)
+        from comun import fuente_por_archivo
+        fuente = lambda a: fuente_por_archivo(a)
+    s = pd.read_csv(os.path.join(res, "splits.csv"), usecols=["archivo", "clase", "con_ave"], low_memory=False)
+    s["fuente"] = fuente(s["archivo"])
+    sel = pd.read_csv(os.path.join(res, "prueba_fuentes", "seleccion.csv"),
+                      usecols=["clase", "uso", "curada", "descartada_por_duplicado"])
+    esp = sorted(sel["clase"].unique())
+    d = s[s["clase"].isin(esp)]
+    D = {"esp": [e.capitalize() for e in esp], "total": len(d), "todas": s["fuente"].value_counts().to_dict(),
+         "dup": int(sel["descartada_por_duplicado"].sum())}
+    for f, k in (("Macaulay", "ml"), ("iNaturalist", "inat")):
+        g = d[d["fuente"] == f]
+        D[k] = (len(g), int(g["con_ave"].sum()), int((~g["con_ave"]).sum()))
+    for u in ("train", "val", "test_misma_fuente", "test_otra_fuente"):
+        g = sel[sel["uso"] == u]
+        D[u] = (len(g), int(g["curada"].sum()))
+    return D
+
+
+def _lista_especies(esp, por_linea=3):
+    return "\n".join(" · ".join(esp[i:i + por_linea]) for i in range(0, len(esp), por_linea))
+
+
+def textos_fuentes(es, D):
+    n = lambda x: _n(x, es)
+    ml, inat = D["ml"], D["inat"]
+    tr, va, t1, t2 = D["train"], D["val"], D["test_misma_fuente"], D["test_otra_fuente"]
+    tod = D["todas"]
+    if es:
+        return dict(a=f"{n(sum(tod.values()))} fotografías\n19 especies\nMacaulay {n(tod.get('Macaulay', 0))} · iNaturalist {n(tod.get('iNaturalist', 0))}",
+                    b=f"{len(D['esp'])} especies con fotografías en las dos fuentes\n(≥ 150 de Macaulay y ≥ 60 de iNaturalist, con ave): {n(D['total'])} fotografías\n" + _lista_especies(D["esp"]),
+                    ml=f"Macaulay Library\n{n(ml[0])} fotografías\n{n(ml[1])} con ave ({n(ml[2])} sin ave)",
+                    inat=f"iNaturalist\n{n(inat[0])} fotografías\n{n(inat[1])} con ave ({n(inat[2])} sin ave)",
+                    dup=f"se quitan {n(D['dup'])} casi idénticas\na una de Macaulay",
+                    tr=f"Entrenamiento\n{n(tr[0])}\n(curadas {n(tr[1])})", va=f"Validación\n{n(va[0])}\n(curadas {n(va[1])})",
+                    t1=f"Prueba,\nmisma fuente\n{n(t1[0])} (curadas {n(t1[1])})", t2=f"Prueba, otra fuente\n{n(t2[0])} (curadas {n(t2[1])})")
+    return dict(a=f"{n(sum(tod.values()))} photographs\n19 species\nMacaulay {n(tod.get('Macaulay', 0))} · iNaturalist {n(tod.get('iNaturalist', 0))}",
+                b=f"{len(D['esp'])} species with photographs in both sources\n(≥ 150 from Macaulay and ≥ 60 from iNaturalist, with bird): {n(D['total'])} photographs\n" + _lista_especies(D["esp"]),
+                ml=f"Macaulay Library\n{n(ml[0])} photographs\n{n(ml[1])} with bird ({n(ml[2])} without)",
+                inat=f"iNaturalist\n{n(inat[0])} photographs\n{n(inat[1])} with bird ({n(inat[2])} without)",
+                dup=f"{n(D['dup'])} near-identical to a\nMacaulay photograph removed",
+                tr=f"Training\n{n(tr[0])}\n(curated {n(tr[1])})", va=f"Validation\n{n(va[0])}\n(curated {n(va[1])})",
+                t1=f"Test,\nsame source\n{n(t1[0])} (curated {n(t1[1])})", t2=f"Test, other source\n{n(t2[0])} (curated {n(t2[1])})")
+
+
+def fig10(es, ruta, D=None):
     T = dict(
         es=dict(a="13.353 fotografías\n19 especies\nMacaulay 8.702 · iNaturalist 4.651",
                 b="6 especies con fotografías en las dos fuentes\n(≥ 150 de Macaulay y ≥ 60 de iNaturalist, con ave): 5.525 fotografías\nAnthocephala berlepschi · Bolborhynchus ferrugineifrons · Capito hypoleucus\nHapalopsittaca fuertesi · Melanerpes pulcher · Saucerottia cyanifrons",
@@ -102,6 +162,7 @@ def fig10(es, ruta):
                 mod="Trained only on Macaulay\nfull · crop · curated\n3 conditions × 3 architectures\n× 3–5 seeds = 33 models",
                 ev="Evaluation\non both test sets,\nmodel attention (Grad-CAM,\nmasking) and repeat with crops",
                 leyenda="Green: test sets, never used for training"))[("es" if es else "en")]
+    T.update(textos_fuentes(es, D or datos_fuentes()))   # cifras leidas de las salidas, no escritas a mano
     fig, ax = plt.subplots(figsize=(12.2, 8.6)); ax.set_xlim(0, 12.2); ax.set_ylim(0, 8.6); ax.axis("off")
     caja(ax, 0.1, 7.05, 3.7, 1.35, T["a"], fs=10.5)
     caja(ax, 4.2, 6.85, 7.9, 1.55, T["b"], fs=10, fc=GRIS)

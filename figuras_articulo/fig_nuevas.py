@@ -59,6 +59,8 @@ def fig_entrenamiento(es, ruta):
             filas2=[("MobileNetV3-Large", "3 conditions × 5 seeds", "15"), ("EfficientNet-B0", "3 × 3", "9"),
                     ("ConvNeXt-Tiny", "3 × 3", "9"), ("Subtotal", "", "33")],
             nota="Same hyperparameters for every condition and architecture, fixed before training"))["es" if es else "en"]
+    n_esp = len(flujos.datos_fuentes()["esp"])   # especies de la prueba entre fuentes, segun el paso 10
+    T["t2"] = T["t2"].replace("(6 ", f"({n_esp} ", 1)
     fig, ax = plt.subplots(figsize=(12.6, 9.4)); ax.set_xlim(0, 12.6); ax.set_ylim(0, 9.4); ax.axis("off")
     caja(ax, 0.1, 7.7, 4.7, 1.6, T["p"], fs=9.2, fc=GRIS)
     caja(ax, 5.2, 7.7, 2.9, 1.6, T["c"], fs=9.6)
