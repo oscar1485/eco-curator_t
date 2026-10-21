@@ -26,32 +26,57 @@ def fmt(n, es):
     s = f"{n:,}"
     return s.replace(",", ".") if es else s
 
-def fig1(es, ruta):
-    T = dict(
-        es=dict(t1="CURACIÓN", t2="CONDICIONES DE ENTRENAMIENTO (misma partición 70/15/15)",
-                a="Fotografías\n13.353\n19 especies", b="Con ave\ndetectada y\nde calidad", c="Sin\nduplicados",
-                d="Conjunto curado\n10.717 (80,3 %)",
-                r1="rechaza 1.257: sin ave 556\npequeña 364 · borrosa 319\nsubexpuesta 18",
-                r2="rechaza 1.379\nduplicadas",
-                todas="Todas las fotografías\nentren. 9.593 · valid. 1.886 · prueba 1.874",
-                cur="Solo las curadas\nentren. 7.327 · valid. 1.688 · prueba 1.702",
-                A="A · cruda", Av="foto completa", B="B · solo recorte", Bv="recorte del ave",
-                C="C · curada", Cv="recorte del ave", D="D · control aleatorio", Dv="recorte del ave",
-                E="E · filtrada", Ev="foto completa", ent="entren.", val="valid.",
-                tl="Test limpio: 1.702 imágenes (las aceptadas) · Test completo: 1.874 (todas las de prueba)",
-                tD="al azar entre las de B"),
-        en=dict(t1="CURATION", t2="TRAINING CONDITIONS (same 70/15/15 split)",
-                a="Photographs\n13,353\n19 species", b="Bird detected\nand good\nquality", c="No\nduplicates",
-                d="Curated set\n10,717 (80.3%)",
-                r1="rejects 1,257: no bird 556\nsmall 364 · blurry 319\nunderexposed 18",
-                r2="rejects 1,379\nduplicates",
-                todas="All photographs\ntrain 9,593 · val 1,886 · test 1,874",
-                cur="Curated only\ntrain 7,327 · val 1,688 · test 1,702",
+def datos_curacion(res=None):
+    """Cifras de la curacion leidas de resultados/splits.csv (una fila por fotografia, con la causa del rechazo y la particion)."""
+    import os
+    import pandas as pd
+    if res is None:
+        res = os.environ.get("ECO_RES", os.path.join(os.environ.get("ECO_REPO", "."), "resultados"))
+    s = pd.read_csv(os.path.join(res, "splits.csv"), usecols=["causa", "particion", "curada"], low_memory=False)
+    c = s["causa"].value_counts().to_dict()
+    p = s.groupby("particion")["curada"].agg(["size", "sum"])
+    D = {"total": len(s), "acep": int(c.get("aceptada", 0)), "dup": int(c.get("duplicado", 0)),
+         "sin_ave": int(c.get("sin_ave", 0)), "area": int(c.get("area_pequena", 0)),
+         "borr": int(c.get("borrosa", 0)), "oscu": int(c.get("oscura", 0))}
+    for k in ("train", "val", "test"):
+        D[k] = (int(p.loc[k, "size"]), int(p.loc[k, "sum"]))
+    return D
+
+
+def textos_curacion(es, D):
+    n = lambda x: _n(x, es)
+    tr, va, te = D["train"], D["val"], D["test"]
+    rech = D["sin_ave"] + D["area"] + D["borr"] + D["oscu"]
+    pct = f"{100 * D['acep'] / D['total']:.1f}".replace(".", "," if es else ".")
+    if es:
+        return dict(t1="CURACIÓN", t2="CONDICIONES DE ENTRENAMIENTO (misma partición 70/15/15)",
+                    a=f"Fotografías\n{n(D['total'])}\n19 especies", b="Con ave\ndetectada y\nde calidad", c="Sin\nduplicados",
+                    d=f"Conjunto curado\n{n(D['acep'])} ({pct} %)",
+                    r1=f"rechaza {n(rech)}: sin ave {n(D['sin_ave'])}\npequeña {n(D['area'])} · borrosa {n(D['borr'])}\nsubexpuesta {n(D['oscu'])}",
+                    r2=f"rechaza {n(D['dup'])}\nduplicadas",
+                    todas=f"Todas las fotografías\nentren. {n(tr[0])} · valid. {n(va[0])} · prueba {n(te[0])}",
+                    cur=f"Solo las curadas\nentren. {n(tr[1])} · valid. {n(va[1])} · prueba {n(te[1])}",
+                    A="A · cruda", Av="foto completa", B="B · solo recorte", Bv="recorte del ave",
+                    C="C · curada", Cv="recorte del ave", D="D · control aleatorio", Dv="recorte del ave",
+                    E="E · filtrada", Ev="foto completa", ent="entren.", val="valid.",
+                    tl=f"Test limpio: {n(te[1])} imágenes (las aceptadas) · Test completo: {n(te[0])} (todas las de prueba)",
+                    tD="al azar entre las de B")
+    return dict(t1="CURATION", t2="TRAINING CONDITIONS (same 70/15/15 split)",
+                a=f"Photographs\n{n(D['total'])}\n19 species", b="Bird detected\nand good\nquality", c="No\nduplicates",
+                d=f"Curated set\n{n(D['acep'])} ({pct}%)",
+                r1=f"rejects {n(rech)}: no bird {n(D['sin_ave'])}\nsmall {n(D['area'])} · blurry {n(D['borr'])}\nunderexposed {n(D['oscu'])}",
+                r2=f"rejects {n(D['dup'])}\nduplicates",
+                todas=f"All photographs\ntrain {n(tr[0])} · val {n(va[0])} · test {n(te[0])}",
+                cur=f"Curated only\ntrain {n(tr[1])} · val {n(va[1])} · test {n(te[1])}",
                 A="A · raw", Av="full photograph", B="B · crop only", Bv="bird crop",
                 C="C · curated", Cv="bird crop", D="D · random control", Dv="bird crop",
                 E="E · filtered", Ev="full photograph", ent="train", val="val",
-                tl="Clean test: 1,702 images (those accepted) · Full test: 1,874 (all test images)",
-                tD="random subset of B"))[("es" if es else "en")]
+                tl=f"Clean test: {n(te[1])} images (those accepted) · Full test: {n(te[0])} (all test images)",
+                tD="random subset of B")
+
+
+def fig1(es, ruta):
+    T = textos_curacion(es, datos_curacion())   # cifras leidas de splits.csv, no escritas a mano
     fig, ax = plt.subplots(figsize=(12.2, 7.4))
     ax.set_xlim(0, 12.2); ax.set_ylim(0, 7.4); ax.axis("off")
     ax.text(0.1, 7.2, T["t1"], fontsize=13, fontweight="bold", color=AZ, va="center")

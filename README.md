@@ -197,6 +197,7 @@ photographs of the same species.
 | 17 | `17_tablas_suplementarias.py` | supplementary tables S1–S10 of the article (Spanish and English) from `revision/` | `Eco-Curator_*_S1-S10.xlsx` |
 | 18 | `18_panel_gradcam.py` | Grad-CAM example panel of the article (photographs with CC0/CC BY license only) | `explicabilidad/panel_gradcam_*_es/en.png`, `creditos_panel_gradcam.csv` |
 | 19 | `19_figuras_articulo.py` | schematic figures of the article (flowcharts, processing of one photograph, area control); code in `figuras_articulo/` | `figuras/articulo_*.png`, `figuras_en/articulo_*.png` |
+| 20 | `20_tablas_articulo.py` | main tables 10–12 of the article (cross-source test and crop scenarios), Spanish and English | `resultados/tablas_articulo/tabla10–12_es/en.csv` |
 
 Times, inputs and outputs of each step: [docs/DATOS.md](docs/DATOS.md).
 

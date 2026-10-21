@@ -1,0 +1,10 @@
+﻿modelo;condicion;energia_en_caja_misma;energia_en_caja_otra;acc_solo_ave_otra;acc_solo_fondo_otra
+mobilenet_v3_large;completa;69.0;63.4;91.6;60.6 ± 3.0
+mobilenet_v3_large;recorte;87.6;86.9;97.0;28.9 ± 2.9
+mobilenet_v3_large;curada;87.0;86.2;96.8;26.4 ± 4.3
+efficientnet_b0;completa;70.3;63.1;89.8;55.3 ± 5.2
+efficientnet_b0;recorte;88.1;85.8;96.9;26.4 ± 8.1
+efficientnet_b0;curada;88.1;85.8;96.1;27.1 ± 3.3
+convnext_tiny;completa;65.3;58.2;95.5;58.0 ± 7.8
+convnext_tiny;recorte;82.1;81.8;98.3;30.1 ± 6.0
+convnext_tiny;curada;82.2;81.1;98.0;29.4 ± 9.0

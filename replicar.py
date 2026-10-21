@@ -85,6 +85,7 @@ def ordenes(etapa):
                 + [py + ["09_figuras_ejemplos.py", "--idioma", i] for i in ("es", "en")]
                 + [py + ["18_panel_gradcam.py", "--idioma", i] for i in ("es", "en")]
                 + [py + ["19_figuras_articulo.py"]]
+                + [py + ["20_tablas_articulo.py"]]
                 + [py + ["05_hojas_contacto.py"]])
     if etapa == "comparar":
         return [py + ["16_comparar_con_articulo.py"]]
