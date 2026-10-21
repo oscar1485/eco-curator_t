@@ -24,6 +24,11 @@ OUT = Path(cargar_config()["resultados"])
 D = OUT / "revision"
 sp = lambda s: s.capitalize()
 F = "Arial"
+# numero de especies presentes en las dos fuentes (paso 14), escrito con letras en los titulos de S5
+_NUM = {"es": "cero una dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciséis diecisiete dieciocho diecinueve".split(),
+        "en": "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()}
+_N_AMBAS = len(json.load(open(D / "aceptacion_fuente_resumen.json", encoding="utf-8"))["especies_compartidas"])
+NA = {k: v[_N_AMBAS] for k, v in _NUM.items()}
 
 T = {
 "es": dict(
@@ -43,7 +48,7 @@ T = {
        ("S2", "Macro-F1 (%) con IC 95 % por remuestreo, por conjunto de prueba, arquitectura y condición (diez semillas en MobileNetV3-Large y tres en las demás)."),
        ("S3", "Diferencia de macro-F1 (puntos) entre pares de condiciones, con IC 95 % por remuestreo pareado, valor p del remuestreo y valor p corregido por Holm (18 comparaciones por conjunto de prueba)."),
        ("S4", "Prueba exacta de McNemar por arquitectura y semilla: imágenes que solo acierta la primera condición del par y que solo acierta la segunda, valor p y valor p corregido por Holm (96 pruebas por conjunto de prueba: diez semillas en MobileNetV3-Large y tres en las demás)."),
-       ("S5", "Resultado del curador por fuente dentro de cada una de las nueve especies presentes en las dos fuentes."),
+       ("S5", "Resultado del curador por fuente dentro de cada una de las " + NA["es"] + " especies presentes en las dos fuentes."),
        ("S6", "Prueba entre fuentes: exactitud (%) por especie, media de las semillas, con IC 95 % por remuestreo de las imágenes de esa especie."),
        ("S7", "Prueba entre fuentes: macro-F1 (%) con IC 95 % y diferencias entre condiciones con IC pareado y valor p corregido por Holm (9 comparaciones por conjunto de prueba)."),
        ("S8", "Exactitud con solo el fondo (test limpio): comparación entre condiciones con la prueba t de Welch entre semillas y valor p corregido por Holm (15 comparaciones).")
@@ -59,8 +64,8 @@ T = {
              p="p", ph="p corregido (Holm)", sem="Semilla", s1="Solo acierta la primera", s2="Solo acierta la segunda",
              fuente="Fuente", acept="Aceptadas", dup="Duplicadas", sin="Sin ave", bor="Desenfocadas", peq="Ave demasiado pequeña",
              ap="Aceptación", exa="Exactitud", sems="Semillas", m1="Media, primera", m2="Media, segunda", total="Total"),
-    resumen="Resumen: aceptación global por fuente y aceptación con la misma composición por especies en las nueve especies compartidas",
-    glob="Global (todas las especies)", std="Misma composición por especies (9 especies compartidas)", cruda="Sin ajustar (9 especies compartidas)",
+    resumen="Resumen: aceptación global por fuente y aceptación con la misma composición por especies en las " + NA["es"] + " especies compartidas",
+    glob="Global (todas las especies)", std="Misma composición por especies (" + str(_N_AMBAS) + " especies compartidas)", cruda="Sin ajustar (" + str(_N_AMBAS) + " especies compartidas)",
     bloque_f1="Macro-F1 con IC 95 %", bloque_dif="Diferencias entre condiciones",
 ),
 "en": dict(
@@ -80,7 +85,7 @@ T = {
        ("S2", "Macro-F1 (%) with 95% bootstrap CI per test set, architecture and condition (ten seeds for MobileNetV3-Large, three for the others)."),
        ("S3", "Macro-F1 difference (points) between pairs of conditions, with 95% paired-bootstrap CI, bootstrap p-value and Holm-adjusted p-value (18 comparisons per test set)."),
        ("S4", "Exact McNemar test per architecture and seed: images correct only for the first condition of the pair and only for the second, p-value and Holm-adjusted p-value (96 tests per test set: ten seeds for MobileNetV3-Large, three for the others)."),
-       ("S5", "Curator outcome per source within each of the nine species present in both sources."),
+       ("S5", "Curator outcome per source within each of the " + NA["en"] + " species present in both sources."),
        ("S6", "Cross-source test: per-species accuracy (%), mean over seeds, with 95% bootstrap CI over the images of that species."),
        ("S7", "Cross-source test: macro-F1 (%) with 95% CI, and differences between conditions with paired CI and Holm-adjusted p-value (9 comparisons per test set)."),
        ("S8", "Background-only accuracy (clean test): comparison between conditions with Welch's t-test across seeds and Holm-adjusted p-value (15 comparisons).")
@@ -96,8 +101,8 @@ T = {
              p="p", ph="Adjusted p (Holm)", sem="Seed", s1="Correct only for first", s2="Correct only for second",
              fuente="Source", acept="Accepted", dup="Duplicates", sin="No bird", bor="Blurry", peq="Bird too small",
              ap="Acceptance", exa="Accuracy", vista="Evaluation view", esc="Scenario (part of the bird inside the evaluated region)", orig="Original", sa="Bird only", sf="Background only", pct="Percent", sems="Seeds", m1="Mean, first", m2="Mean, second", total="Total"),
-    resumen="Summary: overall acceptance per source and acceptance with the same species composition in the nine shared species",
-    glob="Overall (all species)", std="Same species composition (9 shared species)", cruda="Unadjusted (9 shared species)",
+    resumen="Summary: overall acceptance per source and acceptance with the same species composition in the " + NA["en"] + " shared species",
+    glob="Overall (all species)", std="Same species composition (" + str(_N_AMBAS) + " shared species)", cruda="Unadjusted (" + str(_N_AMBAS) + " shared species)",
     bloque_f1="Macro-F1 with 95% CI", bloque_dif="Differences between conditions",
 ),
 }

@@ -135,3 +135,15 @@ def fotografias_publicables(raiz=None, licencias=LICENCIAS_PUBLICABLES):
     lista["licencia"] = lista["licencia"].map(normalizar_licencia)
     lista = lista[(lista["fuente"] == "iNaturalist") & lista["licencia"].isin(set(licencias))]
     return lista.set_index("archivo_estudio")[["autor", "licencia", "atribucion", "url_referencia"]]
+
+
+def fuente_por_archivo(archivos, raiz=None):
+    """Plataforma de cada fotografia ('iNaturalist' o 'Macaulay') segun datos/imagenes.csv (columna fuente, unida por
+    archivo_estudio). No se deduce del nombre del archivo: algunas fotografias de iNaturalist no llevan el prefijo inat_."""
+    import pandas as pd
+    lista = pd.read_csv(Path(raiz or AQUI) / "datos" / "imagenes.csv", usecols=["archivo_estudio", "fuente"])
+    mapa = lista.set_index("archivo_estudio")["fuente"].map(lambda f: "iNaturalist" if f == "iNaturalist" else "Macaulay")
+    s = pd.Series(archivos).map(mapa)
+    if s.isna().any():
+        raise ValueError(f"{int(s.isna().sum())} archivos sin fila en datos/imagenes.csv, p. ej. {pd.Series(archivos)[s.isna()].iloc[0]}")
+    return s.to_numpy()

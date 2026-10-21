@@ -24,7 +24,7 @@ from sklearn.metrics import f1_score
 
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from comun import cargar_config
+from comun import cargar_config, fuente_por_archivo
 from scipy.stats import ttest_ind
 
 R = Path(cargar_config()["resultados"])
@@ -117,7 +117,7 @@ M.to_csv(OUT / "mcnemar_holm.csv", index=False)
 
 # ======================================================================= 2. sesgo del filtro de luminancia por especie
 S = pd.read_csv(R / "splits.csv", low_memory=False)
-S["fuente"] = np.where(S.archivo.str.startswith("inat_"), "iNaturalist", "Macaulay")
+S["fuente"] = fuente_por_archivo(S.archivo)   # plataforma segun datos/imagenes.csv, no por el nombre
 ca = S[S.con_ave]
 lum = ca.groupby("clase").agg(con_ave=("archivo", "size"), rechazo_p35=("oscura_criterio_p35", "sum"),
                                 rechazo_p90=("oscura", "sum"), rescatadas=("rescatada_melanica", "sum"))

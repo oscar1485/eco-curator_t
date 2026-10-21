@@ -31,7 +31,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from comun import CONDICIONES, cargar_config
+from comun import CONDICIONES, cargar_config, fuente_por_archivo
 
 TABLAS = ["manifiesto.csv", "splits.csv", "resumen_filtros.csv", "resumen_condiciones.csv", "pares_duplicados.csv",
           "diagnostico.json", "extraccion_info.json", "verificacion_datos.json"]
@@ -134,8 +134,7 @@ def main():
         p(f"{k}: copiadas {v['copiada']} | ya estaban {v['ya_estaba']} | faltan {v['falta']}")
 
     # 3. tabla del paquete: una fila por imagen y en que condiciones entra
-    t = pd.DataFrame({"archivo": df.archivo, "especie": df.clase, "fuente": df.archivo.str.startswith("inat_").map(
-        {True: "iNaturalist", False: "Macaulay"}), "particion": df.particion, "causa": df.causa,
+    t = pd.DataFrame({"archivo": df.archivo, "especie": df.clase, "fuente": fuente_por_archivo(df.archivo), "particion": df.particion, "causa": df.causa,
         "curada": df.curada, "ruta_completa": df.ruta_completa, "ruta_recorte": df.ruta_recorte})
     filtros = {"todas": lambda d: d.index == d.index, "con_ave": lambda d: d.con_ave == True,
                "curada": lambda d: d.curada == True, "control": lambda d: d.control_D == True}

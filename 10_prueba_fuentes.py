@@ -38,13 +38,9 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from comun import cargar_config, ruta_pesos, hamming_matriz
+from comun import cargar_config, ruta_pesos, hamming_matriz, fuente_por_archivo
 
 CONDS = {"completa": "completa", "recorte": "recorte", "curada": "recorte"}
-
-
-def fuente(archivo):
-    return "iNaturalist" if str(archivo).startswith("inat_") else "Macaulay"
 
 
 def u64(serie):
@@ -54,7 +50,7 @@ def u64(serie):
 def preparar(df, min_ml, min_inat, umbral_global, umbral_recorte):
     """Devuelve (fotos de las especies elegidas con columna 'uso', tabla resumen)."""
     df = df[df["con_ave"]].copy()
-    df["fuente"] = df["archivo"].map(fuente)
+    df["fuente"] = fuente_por_archivo(df["archivo"])   # plataforma segun datos/imagenes.csv
     cuenta = df.groupby(["clase", "fuente"]).size().unstack(fill_value=0)
     for c in ("Macaulay", "iNaturalist"):
         if c not in cuenta:
@@ -182,6 +178,10 @@ def entrenar(df, cond, modelo_nombre, seed, cfg, salida_base, rehacer=False):
 
 
 def resumir(resultados, salida_base):
+    """Resume todas las corridas guardadas en salida_base (no solo las de esta ejecucion, para que resumen.csv incluya
+    todas las arquitecturas aunque se entrenen en ejecuciones separadas)."""
+    guardadas = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(salida_base.glob("*/metricas.json"))]
+    resultados = guardadas or resultados
     filas = []
     for r in resultados:
         fila = {"modelo": r["modelo"], "condicion": r["condicion"], "seed": r["seed"]}

@@ -84,7 +84,7 @@ def fig1(es, ruta):
 
 def fig10(es, ruta):
     T = dict(
-        es=dict(a="13.353 fotografías\n19 especies\nMacaulay 8.989 · iNaturalist 4.364",
+        es=dict(a="13.353 fotografías\n19 especies\nMacaulay 8.702 · iNaturalist 4.651",
                 b="6 especies con fotografías en las dos fuentes\n(≥ 150 de Macaulay y ≥ 60 de iNaturalist, con ave): 5.525 fotografías\nAnthocephala berlepschi · Bolborhynchus ferrugineifrons · Capito hypoleucus\nHapalopsittaca fuertesi · Melanerpes pulcher · Saucerottia cyanifrons",
                 ml="Macaulay Library\n4.296 fotografías\n4.130 con ave (166 sin ave)", inat="iNaturalist\n1.229 fotografías\n1.168 con ave (61 sin ave)",
                 part="Partición 70/15/15", dup="se quitan 369 casi idénticas\na una de Macaulay",
@@ -93,7 +93,7 @@ def fig10(es, ruta):
                 mod="Se entrena solo con Macaulay\ncompleta · recorte · curada\n3 condiciones × 3 arquitecturas\n× 3–5 semillas = 33 modelos",
                 ev="Evaluación\ncon los dos conjuntos de prueba,\natención del modelo (Grad-CAM,\nenmascarado) y repetición con recortes",
                 leyenda="Verde: conjuntos de prueba, nunca usados para entrenar"),
-        en=dict(a="13,353 photographs\n19 species\nMacaulay 8,989 · iNaturalist 4,364",
+        en=dict(a="13,353 photographs\n19 species\nMacaulay 8,702 · iNaturalist 4,651",
                 b="6 species with photographs in both sources\n(≥ 150 from Macaulay and ≥ 60 from iNaturalist, with bird): 5,525 photographs\nAnthocephala berlepschi · Bolborhynchus ferrugineifrons · Capito hypoleucus\nHapalopsittaca fuertesi · Melanerpes pulcher · Saucerottia cyanifrons",
                 ml="Macaulay Library\n4,296 photographs\n4,130 with bird (166 without)", inat="iNaturalist\n1,229 photographs\n1,168 with bird (61 without)",
                 part="70/15/15 split", dup="369 near-identical to a\nMacaulay photograph removed",
