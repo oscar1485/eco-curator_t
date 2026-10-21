@@ -278,4 +278,30 @@ if f.exists():
     pd.DataFrame({"imagenes": t.escenario.value_counts().reindex(ESC),
                   "porcentaje": (100 * t.escenario.value_counts(normalize=True)).reindex(ESC).round(1)}).rename_axis("escenario").to_csv(
         OUT / "escenarios_distribucion.csv")
+# ======================================================================= 10. cifras del texto que salen directamente de los datos
+# Recortes completados reflejando el borde y su exactitud en el test limpio (Limitaciones), detecciones multiples entre
+# las curadas (Limitaciones), imagenes sin deteccion y rango de aceptacion por especie (seccion 4.1).
+con_ave = S[S.con_ave]
+reflejados = set(con_ave.loc[con_ave.relleno > 0, "origen"])
+filas = []
+for p in sorted((R / "entrenamientos").glob("[BC]_*/predicciones_test_limpio.csv")):
+    cond, arq, sem = p.parent.name.split("__")
+    d = pd.read_csv(p)
+    d["reflejo"] = d.origen.isin(reflejados)
+    for r, g in d.groupby("reflejo"):
+        filas.append({"condicion": cond, "arq": arq, "semilla": sem, "reflejo": bool(r),
+                      "exactitud": 100 * (g.real == g.predicha).mean(), "imagenes": len(g)})
+A = pd.DataFrame(filas).groupby(["condicion", "arq", "reflejo"]).exactitud.mean().unstack()
+A.columns = ["sin_reflejo", "con_reflejo"]
+A.round(2).to_csv(OUT / "reflejo_borde_exactitud.csv")
+cur = S[S.curada]
+acep = S.groupby("clase").curada.mean() * 100
+json.dump({"recortes_con_reflejo_%": round(100 * (con_ave.relleno > 0).mean(), 2),
+           "test_limpio_B_C_exactitud_con_reflejo_%_min_max": [round(A.con_reflejo.min(), 2), round(A.con_reflejo.max(), 2)],
+           "test_limpio_B_C_exactitud_sin_reflejo_%_min_max": [round(A.sin_reflejo.min(), 2), round(A.sin_reflejo.max(), 2)],
+           "curadas_con_varias_detecciones": int((cur.n_aves > 1).sum()),
+           "curadas_con_varias_detecciones_y_confianza_menor_0.7": int(((cur.n_aves > 1) & (cur.conf < 0.7)).sum()),
+           "sin_deteccion_%": round(100 * (~S.con_ave).mean(), 2),
+           "aceptacion_por_especie_%_min_max": {acep.idxmin(): round(acep.min(), 1), acep.idxmax(): round(acep.max(), 1)}},
+          open(OUT / "cifras_texto.json", "w", encoding="utf-8"), indent=1, ensure_ascii=False)
 print("listo:", OUT)

@@ -255,13 +255,14 @@ Los archivos de MobileNetV3-Large cubren las semillas 0–9; los de las otras ar
 
 ### 5.4 Prueba entre fuentes (pasos 10 a 12)
 
-`prueba_fuentes/`: 6 especies con suficientes fotos en las dos fuentes; modelos entrenados solo con Macaulay Library
+`prueba_fuentes/`: 8 especies con suficientes fotos en las dos fuentes (la plataforma de cada foto se toma de
+`datos/imagenes.csv`); modelos entrenados solo con Macaulay Library
 y evaluados con Macaulay (`test_misma_fuente`) y con iNaturalist (`test_otra_fuente`, tras quitar las fotos publicadas
 en las dos plataformas). Condiciones: `completa`, `recorte`, `curada`.
 
 | Archivo | Contenido |
 |---|---|
-| `seleccion.csv` | las 5.298 fotografías consideradas, con `fuente` y `uso` (`train`, `val`, `test_misma_fuente`, `test_otra_fuente`) y `descartada_por_duplicado` |
+| `seleccion.csv` | las 7.704 fotografías con ave consideradas, con `fuente` y `uso` (`train`, `val`, `test_misma_fuente`, `test_otra_fuente`) y `descartada_por_duplicado` |
 | `resumen_por_corrida.csv`, `resumen_completo.csv` | exactitud y macro-F1 por corrida en cada prueba (todas las imágenes / solo curadas) y `caida_f1` = macro-F1 en la misma fuente menos en la otra (la pérdida al generalizar) |
 | `resumen.csv` | media y desviación entre semillas (dos filas de encabezado: métrica, y luego `mean` / `std`) |
 | `evaluacion_recortes_*` | los mismos modelos evaluados con recortes del ave (entrada encuadrada, el uso previsto) |
@@ -286,6 +287,7 @@ en las dos plataformas). Condiciones: `completa`, `recorte`, `curada`.
 | `control_area_pruebas.csv` | control de área: exactitud con solo el fondo con la misma vista de evaluación (foto completa o recorte) para todos los modelos, prueba t de Welch entre semillas, con Holm (Tabla S9) |
 | `escenarios_ave_cortada.csv`, `escenarios_distribucion.csv` | exactitud (original, solo ave, solo fondo) según qué parte de la caja del ave queda dentro del recorte central de 224 × 224 con que se evalúa la foto completa (Tabla S10) |
 | `tiempos.csv` | minutos de entrenamiento, mejor época, imágenes y pasos por corrida |
+| `cifras_texto.json`, `reflejo_borde_exactitud.csv` | cifras del texto que salen directamente de los datos: recortes completados reflejando el borde y su exactitud, curadas con varias detecciones, imágenes sin detección, rango de aceptación por especie |
 | `verificacion_referencias.md` | comprobación de cada referencia del manuscrito contra su fuente |
 
 Toda la estadística usa todas las semillas disponibles para las cinco condiciones de cada arquitectura (10 para

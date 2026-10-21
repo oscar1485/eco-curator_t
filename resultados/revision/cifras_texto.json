@@ -1,0 +1,18 @@
+{
+ "recortes_con_reflejo_%": 9.19,
+ "test_limpio_B_C_exactitud_con_reflejo_%_min_max": [
+  99.02,
+  99.41
+ ],
+ "test_limpio_B_C_exactitud_sin_reflejo_%_min_max": [
+  98.49,
+  99.13
+ ],
+ "curadas_con_varias_detecciones": 1563,
+ "curadas_con_varias_detecciones_y_confianza_menor_0.7": 383,
+ "sin_deteccion_%": 4.16,
+ "aceptacion_por_especie_%_min_max": {
+  "ATLAPETES FLAVICEPS": 51.6,
+  "MYIARCHUS APICALIS": 91.7
+ }
+}

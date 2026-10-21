@@ -252,13 +252,14 @@ MobileNetV3-Large files cover seeds 0–9; the other architectures, seeds 0–2.
 
 ### 5.4 Cross-source test (steps 10–12)
 
-`prueba_fuentes/`: 6 species with enough photographs in both sources; models trained only on Macaulay Library, tested
+`prueba_fuentes/`: 8 species with enough photographs in both sources (the platform of each photograph is taken from
+`datos/imagenes.csv`); models trained only on Macaulay Library, tested
 on Macaulay (`test_misma_fuente`) and on iNaturalist (`test_otra_fuente`, after removing photographs posted on both
 platforms). Conditions: `completa`, `recorte`, `curada`.
 
 | File | Content |
 |---|---|
-| `seleccion.csv` | the 5,298 photographs used, with `fuente` and `uso` (`train`, `val`, `test_misma_fuente`, `test_otra_fuente`) |
+| `seleccion.csv` | the 7,704 photographs with a bird used, with `fuente` and `uso` (`train`, `val`, `test_misma_fuente`, `test_otra_fuente`) |
 | `resumen_por_corrida.csv`, `resumen_completo.csv` | accuracy and macro-F1 per run on each test (all images / curated only) and `caida_f1` = same-source minus other-source macro-F1 (the generalisation loss) |
 | `resumen.csv` | mean and SD across seeds (two header rows: metric, then `mean` / `std`) |
 | `evaluacion_recortes_*` | the same models evaluated on bird crops (framed input, the intended use) |
@@ -283,6 +284,7 @@ platforms). Conditions: `completa`, `recorte`, `curada`.
 | `control_area_pruebas.csv` | area control: background-only accuracy with the same evaluation view (full photo or crop) for every model, Welch t test across seeds, Holm-corrected (Table S9) |
 | `escenarios_ave_cortada.csv`, `escenarios_distribucion.csv` | accuracy (original, bird only, background only) split by how much of the bird box falls inside the 224 × 224 centre crop used to evaluate full photographs (Table S10) |
 | `tiempos.csv` | training minutes, best epoch, images and steps per run |
+| `cifras_texto.json`, `reflejo_borde_exactitud.csv` | figures quoted in the text that come straight from the data: crops completed by mirroring the border and their accuracy, curated images with several detections, images without detection, range of acceptance per species |
 | `verificacion_referencias.md` | check of every reference of the manuscript against its source |
 
 All statistics use every seed available for the five conditions of each architecture (10 for MobileNetV3-Large, 3

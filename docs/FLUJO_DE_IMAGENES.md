@@ -86,18 +86,18 @@ Consecuencia: en la foto completa el recorte central puede cortar parte del ave 
 | `05_hojas_contacto.py` | completa y recorte | hojas de contacto para inspección visual |
 | `06_explicabilidad.py` | completa, recorte y la caja del manifiesto | prueba de enmascarado (original / solo ave / solo fondo) y Grad-CAM dentro de la caja |
 | `09_figuras_ejemplos.py` | originales de iNaturalist con licencia abierta | figuras de ejemplo del artículo |
-| `10_prueba_fuentes.py` | completa y recorte de 6 especies | entrenar solo con Macaulay y evaluar en Macaulay y en iNaturalist (33 corridas) |
+| `10_prueba_fuentes.py` | completa y recorte de 8 especies | entrenar solo con Macaulay y evaluar en Macaulay y en iNaturalist (33 corridas) |
 | `11_evaluar_con_recortes.py` | recorte | evaluar los 33 modelos con el ave enmarcada (uso previsto) |
 | `12_explicabilidad_fuentes.py` | completa, recorte y caja | enmascarado y Grad-CAM entre fuentes |
 | `13_control_area.py` | completa y recorte, ambas para cada modelo, y la caja | control de área: cada modelo de las 80 corridas evaluado con las dos vistas, para comparar «solo fondo» con el mismo fondo disponible |
 | `14_estadistica_revision.py` | ninguna (lee las predicciones guardadas) | intervalos de confianza, McNemar y demás estadística de la revisión |
 
-### Prueba entre fuentes (6 especies, 5.525 fotos)
+### Prueba entre fuentes (8 especies, 7.971 fotos; la plataforma de cada foto sale de `datos/imagenes.csv`)
 
 | Origen | Fotos | Con ave | Uso |
 |---|---|---|---|
-| Macaulay | 4.296 | 4.130 | entrenamiento 2.856 (curadas 2.400), validación 638 (600), prueba misma fuente 636 (596) |
-| iNaturalist | 1.229 | 1.168 | prueba otra fuente: 799 (568 curadas), tras retirar 369 casi duplicadas de fotos de Macaulay |
+| Macaulay | 6.447 | 6.243 | entrenamiento 4.337 (curadas 3.720), validación 959 (900), prueba misma fuente 947 (897) |
+| iNaturalist | 1.524 | 1.461 | prueba otra fuente: 1.090 (789 curadas), tras retirar 371 casi duplicadas de fotos de Macaulay |
 
 ## 6. Cómo reproducir cada etapa
 

@@ -1,0 +1,7 @@
+condicion,arq,sin_reflejo,con_reflejo
+B_recorte,convnext_tiny,98.49,99.02
+B_recorte,efficientnet_b0,99.13,99.35
+B_recorte,mobilenet_v3_large,98.67,99.31
+C_curada,convnext_tiny,98.82,99.35
+C_curada,efficientnet_b0,98.8,99.18
+C_curada,mobilenet_v3_large,98.61,99.41
