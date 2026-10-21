@@ -13,10 +13,10 @@ if not exist ".venv\Scripts\activate.bat" (
   python -m venv .venv
   call ".venv\Scripts\activate.bat"
   python -m pip install --upgrade pip
-  call instalar_torch_gpu.cmd
-  pip install -r requirements_app.txt
+  call app\instalar_torch_gpu.cmd
+  pip install -r app\requirements_app.txt
 ) else (
   call ".venv\Scripts\activate.bat"
 )
-streamlit run app.py
+streamlit run app\app.py
 pause

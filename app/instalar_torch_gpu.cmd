@@ -2,7 +2,7 @@
 rem Instala PyTorch en el entorno activo. Primero averigua (sin descargar nada pesado) que version de CUDA
 rem admite el controlador NVIDIA y que variante de PyTorch le corresponde; luego la descarga UNA sola vez.
 set TORCH_VARIANTE=cpu
-for /f %%T in ('python elegir_cuda.py') do set TORCH_VARIANTE=%%T
+for /f %%T in ('python "%~dp0elegir_cuda.py"') do set TORCH_VARIANTE=%%T
 if "%TORCH_VARIANTE%"=="cpu" goto cpu
 echo.
 echo Descargando PyTorch con GPU ^(%TORCH_VARIANTE%^). Pesa 2-3 GB; no cierre esta ventana.

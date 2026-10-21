@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # Lanza toda la linea base: condiciones x modelos x semillas. Es reanudable: salta lo ya terminado.
-# Uso:  bash correr_experimentos.sh            (o:  nohup bash correr_experimentos.sh > corrida.log 2>&1 &)
+# Uso:  bash historial/correr_experimentos.sh   (o:  nohup bash historial/correr_experimentos.sh > corrida.log 2>&1 &)
+# Es como se ejecutaron los entrenamientos del articulo; hoy replicar.py hace lo mismo en cualquier sistema.
 set -u
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."      # se ejecuta desde la carpeta principal del repositorio
 
 MODELOS="${MODELOS:-mobilenet_v3_large efficientnet_b0 convnext_tiny}"
 CONDICIONES="${CONDICIONES:-A_cruda_completa B_recorte C_curada D_control_aleatorio E_filtrada_completa}"

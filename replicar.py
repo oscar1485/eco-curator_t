@@ -58,7 +58,7 @@ def ordenes(etapa):
     if etapa == "dividir":
         return [py + ["02_filtrar_dividir.py"], py + ["08_exportar_datasets.py"]]
     if etapa == "entrenar":
-        # mismo orden que correr_experimentos.sh: semillas 0-2 de las tres arquitecturas y luego 3-9 de MobileNetV3
+        # mismo orden que historial/correr_experimentos.sh: semillas 0-2 de las tres arquitecturas y luego 3-9 de MobileNetV3
         corridas = [(m, s) for m in MODELOS for s in (0, 1, 2)] + [("mobilenet_v3_large", s) for s in range(3, 10)]
         return [py + ["03_entrenar.py", "--condicion", c, "--modelo", m, "--seed", str(s)] for m, s in corridas for c in CONDICIONES]
     if etapa == "resumir":

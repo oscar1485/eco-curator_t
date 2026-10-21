@@ -10,6 +10,9 @@ import sys
 import tempfile
 from pathlib import Path
 
+# comun.py y los pasos 01 y 02, que usa la aplicacion, estan en la carpeta principal del repositorio
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 import streamlit as st
 
 import app_info as info

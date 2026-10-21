@@ -56,45 +56,78 @@ bird box, to see whether the model uses the bird or the background; a cross-sour
 test on iNaturalist); bootstrap confidence intervals, McNemar tests with Holm correction.
 
 A step-by-step account of every version of an image (original, 512 px, crop, 224 × 224) and of what each filter
-discards is in [FLUJO_DE_IMAGENES.md](FLUJO_DE_IMAGENES.md) (Spanish).
+discards is in [docs/FLUJO_DE_IMAGENES.md](docs/FLUJO_DE_IMAGENES.md) (Spanish).
 
 ---
 
 ## 2. Repository map
 
+### The pipeline at a glance
+
+```mermaid
+flowchart LR
+  A["<b>1 · Data</b><br/>00a–00d<br/>obtain and verify<br/>the photographs"] --> B["<b>2 · Curation</b><br/>01 detection, crop, measurements<br/>02 filters, duplicates,<br/>split, conditions A–E"]
+  B --> C["<b>3 · Training</b><br/>03 train (80 models)<br/>04 summarize"]
+  B --> E["<b>5 · Cross-source test</b><br/>10 train on Macaulay (33 models)<br/>11 evaluate on crops<br/>12 masking and Grad-CAM"]
+  C --> D["<b>4 · What the model looks at</b><br/>06 masking and Grad-CAM<br/>13 area control"]
+  D --> F["<b>6 · Statistics</b><br/>14 intervals, McNemar–Holm,<br/>scenarios"]
+  E --> F
+  F --> G["<b>7 · Article</b><br/>07, 09, 18, 19 figures<br/>17 tables S1–S10"]
+```
+
+| Stage | Scripts | What it leaves (in `resultados/` unless stated) |
+|---|---|---|
+| 1 · Data | `00a`–`00d`, `00_verificar_entorno.py` | the photographs in `originales/`, from the list `datos/imagenes.csv` |
+| 2 · Curation | `01`, `02` (and `05` contact sheets, `08` per-condition lists) | `manifiesto.csv`, `splits.csv`, `resumen_*.csv`, `hojas/`, `listas/` |
+| 3 · Training | `03`, `04` | `entrenamientos/`, `tabla_resultados.csv`; weights in `modelos/principal/` |
+| 4 · What the model looks at | `06`, `13` | `explicabilidad/` |
+| 5 · Cross-source test | `10`, `11`, `12` | `prueba_fuentes/`; weights in `modelos/fuentes/` |
+| 6 · Statistics | `14` | `revision/` |
+| 7 · Article figures and tables | `07`, `09`, `17`, `18`, `19` (and `05`, Figure 9) | `figuras/`, `figuras_en/`, `Eco-Curator_*_S1-S10.xlsx` |
+| Tools | `replicar.py` (everything in order), `16` (compare a replication), `15` (package for reviewers), `verificar_datos.py` | — |
+
+Each script's number is its place in the pipeline; `replicar.py` runs them in that order (section 6).
+
+### Folders and files
+
 ```
 eco-curator/
 ├── README.md, LEEME.md           this guide (English / Spanish)
-├── DATOS.md                      what every script reads and writes, and how long it takes
-├── FLUJO_DE_IMAGENES.md          how each version of an image is produced and which condition uses it
-├── APP.md                        guide to the graphical application
 ├── CITATION.cff, LICENSE         how to cite; MIT licence of the code
 │
-├── datos/                        THE IMAGE LIST (no images)                                   → section 3
-│   ├── imagenes.csv              the 13,353 photographs: source, ID, author, licence, hash
-│   ├── especies.csv              the 19 species and their folders
-│   └── macaulay/catalogo_ML.csv  the 8,702 Macaulay Library catalogue numbers to request
-│
-├── 00a … 00d_*.py                obtain and verify the photographs                            → section 4
+├── 00a … 00d_*.py                stage 1: obtain and verify the photographs                  → section 4
 ├── 00_verificar_entorno.py       libraries, GPU, paths
-├── 01 … 17_*.py                  the pipeline, experiments, analyses, figures and tables      → section 4
+├── 01 … 19_*.py                  stages 2 to 7: curation, training, analyses, figures and tables → section 4
 ├── replicar.py                   runs the whole study with one command                        → section 6
-├── correr_experimentos.sh        training loop (conditions × models × seeds), Linux/WSL
-├── correr_revision.sh            internal-review experiments (extra seeds, masking, area control)
 ├── verificar_datos.py            which data each step needs is on disk; library versions
 ├── comun.py, comun_dataset.py    shared functions (paths, perceptual hash, conditions)
+├── figuras_articulo/             code of the article's schematic figures (used by step 19)
 │
 ├── config.json                   thresholds and hyper-parameters of the article; outputs to replica/   → section 8
 ├── config_articulo.json          same parameters, pointing at the published resultados/
 ├── requirements.txt              libraries (unpinned)
 ├── requirements-lock.txt         exact versions used for the article
 │
+├── datos/                        THE IMAGE LIST (no images)                                   → section 3
+│   ├── imagenes.csv              the 13,353 photographs: source, ID, author, licence, hash
+│   ├── especies.csv              the 19 species and their folders
+│   └── macaulay/catalogo_ML.csv  the 8,702 Macaulay Library catalogue numbers to request
 ├── resultados/                   PUBLISHED RESULTS of the article (CSV, JSON, figures)        → section 5
 ├── modelos/                      WEIGHTS of the 113 trained models (Git LFS)                  → section 5.8
 │
-├── app.py, app_nucleo.py, app_textos.py, app_info.py, .streamlit/   graphical application    → section 9
-├── iniciar_app.bat / .sh, activar_gpu.bat, instalar_torch_gpu.cmd, elegir_cuda.py, requirements_app.txt
-└── Fase1_resultados.ipynb        notebook that only reads resultados/ and shows tables and figures
+├── docs/                         detailed documentation (Spanish)
+│   ├── DATOS.md                  what every script reads and writes, and how long it takes
+│   ├── FLUJO_DE_IMAGENES.md      how each version of an image is produced and which condition uses it
+│   └── APP.md                    guide to the graphical application (Spanish and English)
+│
+├── iniciar_app.bat / .sh         opens the graphical application (double-click on Windows)     → section 9
+├── app/                          application code and its installation (PyTorch with or without GPU)
+├── .streamlit/                   application settings
+│
+└── historial/                    how the experiments were originally run (now: replicar.py)
+    ├── correr_experimentos.sh    training loop (conditions × models × seeds), Linux/WSL
+    ├── correr_revision.sh        internal-review experiments (extra seeds, masking, area control)
+    └── Fase1_resultados.ipynb    notebook that only reads resultados/ and shows tables and figures
 ```
 
 Folders created when you run the code (not versioned): `originales/` (the photographs), `replica/` (your
@@ -147,7 +180,7 @@ photographs of the same species.
 | 0 | `00_verificar_entorno.py` | libraries, GPU, paths, photographs per species | — |
 | 1 | `01_extraer.py` | YOLOv8m detection, full photo ≤ 512 px and bird crop; measurements | `manifiesto.csv`, `extraccion_info.json` |
 | 2 | `02_filtrar_dividir.py` | filters, near-duplicates, split, conditions A–E | `splits.csv`, `resumen_*.csv`, `diagnostico.json`, `pares_duplicados.csv` |
-| 3 | `03_entrenar.py` | trains one condition × model × seed (looped by `correr_experimentos.sh` / `replicar.py`) | `entrenamientos/<run>/` |
+| 3 | `03_entrenar.py` | trains one condition × model × seed (looped by `replicar.py` / `historial/correr_experimentos.sh`) | `entrenamientos/<run>/` |
 | 4 | `04_resumir.py` | mean and SD across seeds; difference with A | `tabla_resultados.csv`, `tabla_por_corrida.csv` |
 | 5 | `05_hojas_contacto.py` | contact sheets for visual inspection (third-party images, not versioned) | `hojas/` |
 | 6 | `06_explicabilidad.py` | masking test and Grad-CAM in the bird box | `explicabilidad/` |
@@ -162,10 +195,10 @@ photographs of the same species.
 | 15 | `15_empaquetar_revision.py` | restricted-access package for reviewers (images, lists, SHA-256); not published | outside the repository |
 | 16 | `16_comparar_con_articulo.py` | compares a replication with the published figures | `comparacion_*.csv` |
 | 17 | `17_tablas_suplementarias.py` | supplementary tables S1–S10 of the article (Spanish and English) from `revision/` | `Eco-Curator_*_S1-S10.xlsx` |
-| 19 | `19_figuras_articulo.py` | schematic figures of the article (flowcharts, processing of one photograph, area control); code in `figuras_articulo/` | `figuras/articulo_*.png`, `figuras_en/articulo_*.png` |
 | 18 | `18_panel_gradcam.py` | Grad-CAM example panel of the article (photographs with CC0/CC BY license only) | `explicabilidad/panel_gradcam_*_es/en.png`, `creditos_panel_gradcam.csv` |
+| 19 | `19_figuras_articulo.py` | schematic figures of the article (flowcharts, processing of one photograph, area control); code in `figuras_articulo/` | `figuras/articulo_*.png`, `figuras_en/articulo_*.png` |
 
-Times, inputs and outputs of each step: [DATOS.md](DATOS.md).
+Times, inputs and outputs of each step: [docs/DATOS.md](docs/DATOS.md).
 
 ---
 
@@ -270,7 +303,7 @@ each test set.
 |---|---|
 | `registros/corrida.log` | console output of the first training batch (2 October 2026): MobileNetV3-Large, seeds 0–2, every epoch |
 | `registros/corrida2.log` | EfficientNet-B0 and ConvNeXt-Tiny, seeds 0–2 (2–3 October 2026) |
-| `registros/corrida_revision.log` | internal-review batch (9 October 2026, `correr_revision.sh`): MobileNetV3-Large seeds 3–9, masking with 10 seeds, area control, data check |
+| `registros/corrida_revision.log` | internal-review batch (9 October 2026, `historial/correr_revision.sh`): MobileNetV3-Large seeds 3–9, masking with 10 seeds, area control, data check |
 | `prueba_fuentes/*.log` | console output of steps 10, 11 and 12 |
 | `verificacion_datos.log`, `verificacion_datos.json` | environment (Python 3.10.21, torch 2.14.0, ultralytics 8.4.164, RTX 4070 Laptop, WSL2) and data present at each check |
 | `extraccion_info.json` | extraction of the 13,353 photographs on 2 October 2026: 285 s, 47 images/s |
@@ -341,7 +374,7 @@ stops after 8 epochs without improvement.
 bit-for-bit deterministic, expect differences of a few tenths of a point in macro-F1. What should hold is the order of the
 conditions and the sign of the differences with condition A.
 
-Each step can also be run by hand (`python 01_extraer.py`, `bash correr_experimentos.sh`, …).
+Each step can also be run by hand (`python 01_extraer.py`, `bash historial/correr_experimentos.sh`, …).
 
 ---
 
@@ -357,7 +390,7 @@ ECO_CONFIG=config_articulo.json python 14_estadistica_revision.py
 ```
 
 (On Windows PowerShell: `$env:ECO_CONFIG="config_articulo.json"` before the command.) This rewrites the files in
-`resultados/` with the same values; `git diff` shows any change. `Fase1_resultados.ipynb` displays the tables and
+`resultados/` with the same values; `git diff` shows any change. `historial/Fase1_resultados.ipynb` displays the tables and
 figures without recomputing anything.
 
 ---
@@ -383,7 +416,7 @@ copy of the configuration it used. Changing a filter threshold only requires rep
 
 ## 9. Graphical application
 
-`app.py` offers the curation steps (measure, filter, review, export) in a browser interface, in Spanish and English,
+`app/app.py` offers the curation steps (measure, filter, review, export) in a browser interface, in Spanish and English,
 on your own computer (your images are not uploaded anywhere). It uses the same functions as `01_extraer.py` and
 `02_filtrar_dividir.py`. It does not train models.
 
@@ -391,9 +424,9 @@ on your own computer (your images are not uploaded anywhere). It uses the same f
 - The first run creates a private environment and installs the dependencies (several minutes, 3–6 GB, internet);
   then it opens at <http://localhost:8501>.
 - **GPU (optional):** only an up-to-date NVIDIA driver is needed. If the sidebar says "No GPU" on a machine that has
-  one, close the application and double-click `activar_gpu.bat` once.
+  one, close the application and double-click `app\activar_gpu.bat` once.
 
-Details: [APP.md](APP.md).
+Details: [docs/APP.md](docs/APP.md).
 
 ---
 

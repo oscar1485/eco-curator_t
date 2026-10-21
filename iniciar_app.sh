@@ -10,8 +10,8 @@ if [ ! -f .venv/bin/activate ]; then
   python3 -m venv .venv
   . .venv/bin/activate
   python -m pip install --upgrade pip
-  pip install -r requirements_app.txt
+  pip install -r app/requirements_app.txt
 else
   . .venv/bin/activate
 fi
-streamlit run app.py
+streamlit run app/app.py

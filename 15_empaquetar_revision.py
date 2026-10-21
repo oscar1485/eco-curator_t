@@ -5,7 +5,7 @@ Reune, en una carpeta ordenada y con sumas SHA-256, todo lo que un revisor neces
 entreno y evaluo cada condicion:
 
   <destino>/
-    LEEME.txt                       que contiene cada carpeta y como se genero (resumen de FLUJO_DE_IMAGENES.md)
+    LEEME.txt                       que contiene cada carpeta y como se genero (resumen de docs/FLUJO_DE_IMAGENES.md)
     tablas/                         manifiesto.csv, splits.csv, resumen_filtros.csv, resumen_condiciones.csv,
                                     pares_duplicados.csv, diagnostico.json, listas/*.csv, config.json, verificacion_datos.json
     completa/<ESPECIE>/<archivo>    fotos reducidas (lado mayor <= 512 px)           [salen de 01_extraer.py]
@@ -41,7 +41,7 @@ LEEME = """PAQUETE DE DATOS PARA LA REVISION DEL ARTICULO (acceso restringido, n
 Las fotografias pertenecen a sus autores (iNaturalist y Macaulay Library) y se entregan solo para evaluar el articulo.
 No se redistribuyen. Se eliminaran al terminar la evaluacion.
 
-Versiones de cada imagen (ver FLUJO_DE_IMAGENES.md en el repositorio):
+Versiones de cada imagen (ver docs/FLUJO_DE_IMAGENES.md en el repositorio):
   originales/  fotografia tal como se descargo (solo si el paquete se creo con --con-originales)
   completa/    original con el lado mayor <= 512 px, sin deformar          (01_extraer.py)
   recorte/     caja del ave (YOLOv8m) + 10 % de margen, cuadrado, <= 512 px (01_extraer.py)
@@ -146,7 +146,7 @@ def main():
     p(f"paquete.csv: {len(t)} filas")
 
     (destino / "LEEME.txt").write_text(LEEME, encoding="utf-8")
-    flujo = Path(__file__).resolve().parent / "FLUJO_DE_IMAGENES.md"
+    flujo = Path(__file__).resolve().parent / "docs" / "FLUJO_DE_IMAGENES.md"
     if flujo.exists():
         copiar(flujo, destino / "FLUJO_DE_IMAGENES.md")
 

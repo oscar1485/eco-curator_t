@@ -15,7 +15,7 @@ entrenamiento/validación/prueba); no entrena modelos. Usa las mismas funciones 
 |---|---|
 | Windows | Doble clic en `iniciar_app.bat` |
 | Linux, macOS, WSL | `bash iniciar_app.sh` |
-| Entorno propio (conda, etc.) | `pip install -r requirements_app.txt` y luego `streamlit run app.py` |
+| Entorno propio (conda, etc.) | `pip install -r app/requirements_app.txt` y luego `streamlit run app/app.py` (desde la carpeta principal) |
 
 Requiere Python 3.10 o superior. Si no lo tiene, descárguelo de <https://www.python.org/downloads/>
 y, en Windows, marque **«Add python.exe to PATH»** en la primera pantalla del instalador.
@@ -25,7 +25,7 @@ abre en el navegador en `http://localhost:8501`. El idioma se cambia en la barra
 
 **GPU.** Funciona directamente en Windows: no hace falta WSL ni instalar CUDA aparte, solo el controlador
 de NVIDIA actualizado (<https://www.nvidia.com/drivers>). La barra lateral indica si se está usando la GPU. Si dice «Sin GPU» en un equipo Windows con
-tarjeta NVIDIA, cierre la aplicación y ejecute `activar_gpu.bat` una vez. Como referencia, en un
+tarjeta NVIDIA, cierre la aplicación y ejecute `app\activar_gpu.bat` una vez. Como referencia, en un
 portátil sin GPU el paso de medir procesa cerca de 1,6 imágenes por segundo (480 imágenes en 5 minutos);
 con GPU, decenas por segundo.
 
@@ -64,7 +64,7 @@ scripts, so the result is the same.
 |---|---|
 | Windows | Double-click `iniciar_app.bat` |
 | Linux, macOS, WSL | `bash iniciar_app.sh` |
-| Your own environment (conda, etc.) | `pip install -r requirements_app.txt` then `streamlit run app.py` |
+| Your own environment (conda, etc.) | `pip install -r app/requirements_app.txt` then `streamlit run app/app.py` (from the main folder) |
 
 Requires Python 3.10 or later. If you do not have it, download it from
 <https://www.python.org/downloads/> and, on Windows, tick **“Add python.exe to PATH”** on the first
@@ -75,7 +75,7 @@ opens in the browser at `http://localhost:8501`. The language is changed in the 
 
 **GPU.** It works directly on Windows: WSL is not needed and neither is installing CUDA separately, only an
 up-to-date NVIDIA driver (<https://www.nvidia.com/drivers>). The sidebar shows whether the GPU is being used. If it says “No GPU” on a Windows machine
-with an NVIDIA card, close the application and run `activar_gpu.bat` once. For reference, on a laptop
+with an NVIDIA card, close the application and run `app\activar_gpu.bat` once. For reference, on a laptop
 without GPU the measuring step processes about 1.6 images per second (480 images in 5 minutes); with a
 GPU, tens per second.
 
