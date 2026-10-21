@@ -164,6 +164,7 @@ fotografías de Macaulay Library de la misma especie.
 | 15 | `15_empaquetar_revision.py` | paquete de acceso restringido para revisores (imágenes, listas, SHA-256); no se publica | fuera del repositorio |
 | 16 | `16_comparar_con_articulo.py` | compara una réplica con las cifras publicadas | `comparacion_*.csv` |
 | 17 | `17_tablas_suplementarias.py` | tablas suplementarias S1–S10 del artículo (español e inglés) a partir de `revision/` | `Eco-Curator_*_S1-S10.xlsx` |
+| 19 | `19_figuras_articulo.py` | figuras esquemáticas del artículo (flujogramas, procesamiento de una fotografía, control de área); código en `figuras_articulo/` | `figuras/articulo_*.png`, `figuras_en/articulo_*.png` |
 | 18 | `18_panel_gradcam.py` | panel de ejemplos Grad-CAM del artículo (solo fotografías con licencia CC0/CC BY) | `explicabilidad/panel_gradcam_*_es/en.png`, `creditos_panel_gradcam.csv` |
 
 Tiempos, entradas y salidas de cada paso: [DATOS.md](DATOS.md).

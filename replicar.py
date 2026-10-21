@@ -18,7 +18,8 @@ Etapas (en este orden):
   estadistica    IC bootstrap, McNemar con Holm, prueba t de Welch, control de area, escenarios de ave cortada (14)
   tablas         tablas suplementarias S1-S10 en espanol e ingles, xlsx (17)
   figuras        graficas de las tres arquitecturas en espanol e ingles (07), figuras con fotografias de
-                 ejemplo (09), panel Grad-CAM (18) y hojas de contacto internas (05)
+                 ejemplo (09), panel Grad-CAM (18), diagramas del articulo (19)
+                 y hojas de contacto internas (05)
   comparar       compara las cifras obtenidas con las publicadas (16)
 Tiempos medidos en una RTX 4070 Laptop.
 
@@ -83,6 +84,7 @@ def ordenes(etapa):
         return ([py + ["07_figuras.py", "--modelo", m, "--idioma", i] for m in MODELOS for i in ("es", "en")]
                 + [py + ["09_figuras_ejemplos.py", "--idioma", i] for i in ("es", "en")]
                 + [py + ["18_panel_gradcam.py", "--idioma", i] for i in ("es", "en")]
+                + [py + ["19_figuras_articulo.py"]]
                 + [py + ["05_hojas_contacto.py"]])
     if etapa == "comparar":
         return [py + ["16_comparar_con_articulo.py"]]
