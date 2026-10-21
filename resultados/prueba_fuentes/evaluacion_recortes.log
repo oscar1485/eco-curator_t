@@ -60,3 +60,65 @@ efficientnet_b0    completa                         97.50
 mobilenet_v3_large completa                         95.79
                    curada                           95.33
                    recorte                          95.67
+
+===== 2026-10-21 14:03:43 =====
+completa__convnext_tiny__s0: otra fuente con recortes (todas) = 98.41
+completa__convnext_tiny__s1: otra fuente con recortes (todas) = 98.04
+completa__convnext_tiny__s2: otra fuente con recortes (todas) = 99.43
+completa__efficientnet_b0__s0: otra fuente con recortes (todas) = 97.87
+completa__efficientnet_b0__s1: otra fuente con recortes (todas) = 97.12
+completa__efficientnet_b0__s2: otra fuente con recortes (todas) = 94.62
+completa__mobilenet_v3_large__s0: otra fuente con recortes (todas) = 96.18
+completa__mobilenet_v3_large__s1: otra fuente con recortes (todas) = 97.67
+completa__mobilenet_v3_large__s2: otra fuente con recortes (todas) = 96.70
+completa__mobilenet_v3_large__s3: otra fuente con recortes (todas) = 97.45
+completa__mobilenet_v3_large__s4: otra fuente con recortes (todas) = 96.43
+curada__convnext_tiny__s0: otra fuente con recortes (todas) = 97.72
+curada__convnext_tiny__s1: otra fuente con recortes (todas) = 98.03
+curada__convnext_tiny__s2: otra fuente con recortes (todas) = 97.44
+curada__efficientnet_b0__s0: otra fuente con recortes (todas) = 97.12
+curada__efficientnet_b0__s1: otra fuente con recortes (todas) = 97.19
+curada__efficientnet_b0__s2: otra fuente con recortes (todas) = 96.72
+curada__mobilenet_v3_large__s0: otra fuente con recortes (todas) = 96.79
+curada__mobilenet_v3_large__s1: otra fuente con recortes (todas) = 95.91
+curada__mobilenet_v3_large__s2: otra fuente con recortes (todas) = 96.32
+curada__mobilenet_v3_large__s3: otra fuente con recortes (todas) = 96.31
+curada__mobilenet_v3_large__s4: otra fuente con recortes (todas) = 97.00
+recorte__convnext_tiny__s0: otra fuente con recortes (todas) = 97.39
+recorte__convnext_tiny__s1: otra fuente con recortes (todas) = 98.55
+recorte__convnext_tiny__s2: otra fuente con recortes (todas) = 97.83
+recorte__efficientnet_b0__s0: otra fuente con recortes (todas) = 95.90
+recorte__efficientnet_b0__s1: otra fuente con recortes (todas) = 96.61
+recorte__efficientnet_b0__s2: otra fuente con recortes (todas) = 97.06
+recorte__mobilenet_v3_large__s0: otra fuente con recortes (todas) = 96.72
+recorte__mobilenet_v3_large__s1: otra fuente con recortes (todas) = 96.57
+recorte__mobilenet_v3_large__s2: otra fuente con recortes (todas) = 96.69
+recorte__mobilenet_v3_large__s3: otra fuente con recortes (todas) = 97.07
+recorte__mobilenet_v3_large__s4: otra fuente con recortes (todas) = 96.55
+
+Macro-F1 (%) evaluando TODOS los modelos con recortes del ave (entrada encuadrada):
+                             recortes__test_misma_fuente__todas__f1       recortes__test_otra_fuente__todas__f1       recortes__test_otra_fuente__curadas__f1      
+                                                               mean   std                                  mean   std                                    mean   std
+modelo             condicion                                                                                                                                       
+convnext_tiny      completa                                   98.47  0.28                                 98.62  0.72                                   98.97  0.58
+                   curada                                     98.28  0.63                                 97.73  0.29                                   98.17  0.30
+                   recorte                                    99.32  0.08                                 97.93  0.59                                   98.29  0.45
+efficientnet_b0    completa                                   97.81  0.78                                 96.54  1.70                                   97.71  1.57
+                   curada                                     98.82  0.14                                 97.01  0.25                                   97.68  0.20
+                   recorte                                    98.67  0.20                                 96.52  0.59                                   96.89  0.51
+mobilenet_v3_large completa                                   97.66  0.27                                 96.88  0.65                                   97.50  0.45
+                   curada                                     98.42  0.24                                 96.47  0.43                                   97.14  0.27
+                   recorte                                    98.42  0.44                                 96.72  0.21                                   97.28  0.31
+
+Para comparar, macro-F1 de otra fuente en la evaluacion propia de cada modelo:
+                              test_otra_fuente__todas__f1
+modelo             condicion                             
+convnext_tiny      completa                         98.19
+                   curada                           97.73
+                   recorte                          97.93
+efficientnet_b0    completa                         97.49
+                   curada                           97.01
+                   recorte                          96.52
+mobilenet_v3_large completa                         97.30
+                   curada                           96.47
+                   recorte                          96.72
