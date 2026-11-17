@@ -24,8 +24,8 @@ Para comprobar que todo esta en su sitio: `python verificar_datos.py`
 | `13_control_area.py` | Pesos (`modelos/principal/`) + imagenes procesadas | `explicabilidad/control_area_por_corrida.csv`, `control_area_predicciones.csv.gz` | minutos | Si |
 | `15_empaquetar_revision.py` | `splits.csv`, `data_out`, tablas de `resultados/` | paquete para revision con `SHA256SUMS.txt` y `paquete.csv` | minutos | No (acceso restringido) |
 | `16_comparar_con_articulo.py` | `resultados/` (publicados) y los de la replica | `comparacion_con_articulo.csv`, `comparacion_filtros.csv`, `comparacion_fuentes.csv` | segundos | Si |
-| `14_estadistica_revision.py` | Predicciones guardadas en `resultados/` (todas las semillas disponibles) | `resultados/revision/` (tablas S1-S10, incluidos `control_area_pruebas.csv` y `escenarios_ave_cortada.csv`) | 2 minutos | Si |
-| `17_tablas_suplementarias.py` | `resultados/revision/` (salida del paso 14) | `resultados/Eco-Curator_Tablas_suplementarias_S1-S10.xlsx`, `Eco-Curator_Supplementary_Tables_S1-S10.xlsx` | segundos | Si |
+| `14_estadistica_revision.py` | Predicciones guardadas en `resultados/` (todas las semillas disponibles) | `resultados/revision/` (tablas S1-S12, incluidos `control_area_pruebas.csv` y `escenarios_ave_cortada.csv`) | 2 minutos | Si |
+| `17_tablas_suplementarias.py` | `resultados/revision/` (salida del paso 14) | `resultados/Eco-Curator_Tablas_suplementarias_S1-S12.xlsx`, `Eco-Curator_Supplementary_Tables_S1-S12.xlsx` | segundos | Si |
 | `11_evaluar_con_recortes.py` | Pesos (`modelos/fuentes/`) + `prueba_fuentes/seleccion.csv` | `evaluacion_recortes_*.csv`, `resumen_completo.csv` | minutos | Si |
 | `12_explicabilidad_fuentes.py` | Igual que el 11 | `explicabilidad_fuentes_*.csv` | minutos | Si |
 

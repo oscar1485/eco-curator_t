@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Paso 17: tablas suplementarias S1-S10 del articulo, en espanol y en ingles (xlsx).
+"""Paso 17: tablas suplementarias S1-S12 del articulo, en espanol y en ingles (xlsx).
 
 Lee las tablas que deja 14_estadistica_revision.py en <resultados>/revision/ y escribe en <resultados>/:
-  Eco-Curator_Tablas_suplementarias_S1-S10.xlsx
-  Eco-Curator_Supplementary_Tables_S1-S10.xlsx
+  Eco-Curator_Tablas_suplementarias_S1-S12.xlsx
+  Eco-Curator_Supplementary_Tables_S1-S12.xlsx
 No necesita las fotografias ni la GPU.
 
 Uso:  python 17_tablas_suplementarias.py
@@ -39,8 +39,8 @@ T = {
     test={"test_limpio": "test limpio", "test_completo": "test completo", "test_otra_fuente__todas": "otra fuente (iNaturalist)",
           "test_misma_fuente__todas": "misma fuente (Macaulay Library)"},
     fuente={"Macaulay": "Macaulay Library", "iNaturalist": "iNaturalist"},
-    archivo="Eco-Curator_Tablas_suplementarias_S1-S10.xlsx",
-    leeme=["Eco-Curator: tablas suplementarias S1–S10",
+    archivo="Eco-Curator_Tablas_suplementarias_S1-S12.xlsx",
+    leeme=["Eco-Curator: tablas suplementarias S1–S12",
            "Todas las cifras proceden de las predicciones guardadas de cada modelo y del manifiesto (resultados/splits.csv) y se reproducen con el script 14_estadistica_revision.py del repositorio (https://github.com/oscar1485/eco-curator_t).",
            "IC 95 %: intervalo de confianza por remuestreo (bootstrap) con 2.000 remuestreos de las imágenes de prueba (percentiles 2,5 y 97,5), promediando las semillas. p corregido: método de Holm-Bonferroni dentro de cada familia de pruebas (ver texto, sección 3.5).",
            "Valores en porcentaje salvo indicación."],
@@ -53,7 +53,9 @@ T = {
        ("S7", "Prueba entre fuentes: macro-F1 (%) con IC 95 % y diferencias entre condiciones con IC pareado y valor p corregido por Holm (9 comparaciones por conjunto de prueba)."),
        ("S8", "Exactitud con solo el fondo (test limpio): comparación entre condiciones con la prueba t de Welch entre semillas y valor p corregido por Holm (15 comparaciones).")
        , ("S9", "Control de área: exactitud con solo el fondo (test limpio) con la misma vista de evaluación para todos los modelos (fotografía completa o recorte), con la prueba t de Welch entre semillas y valor p corregido por Holm (30 comparaciones).")
-       , ("S10", "Escenarios de ave cortada: exactitud (%) con la imagen original, con solo el ave y con solo el fondo en el test limpio, según la parte de la caja del ave que queda dentro del recorte central de 224 × 224 con que se evalúa la fotografía completa. Cada modelo se evalúa con su propia vista (A y E con la fotografía completa; B, C y D con el recorte). Media y desviación entre semillas. Primer bloque: número de imágenes de cada escenario.")],
+       , ("S10", "Escenarios de ave cortada: exactitud (%) con la imagen original, con solo el ave y con solo el fondo en el test limpio, según la parte de la caja del ave que queda dentro del recorte central de 224 × 224 con que se evalúa la fotografía completa. Cada modelo se evalúa con su propia vista (A y E con la fotografía completa; B, C y D con el recorte). Media y desviación entre semillas. Primer bloque: número de imágenes de cada escenario.")
+       , ("S11", "Sensibilidad de la curación a los umbrales: cada umbral se varía por separado (los demás como en el estudio) repitiendo filtros y agrupación de casi duplicados sobre las medidas guardadas, sin reentrenar. Aceptación global, especie con menor aceptación y mayor cambio por especie; segundo bloque: aceptación (%) por especie en cada ajuste.")
+       , ("S12", "Análisis por especie: F1 (%) de cada especie en el test limpio, promedio entre semillas, por arquitectura y condición; correlación de Spearman entre el cambio de F1 y la tasa de aceptación; dispersión del F1 entre especies y diferencia de macro-F1 entre la mejor y la peor condición con todas las especies y sin las dos con menos fotografías.")],
     col=dict(especie="Especie", vista="Vista de evaluación", esc="Escenario (parte del ave dentro de la región evaluada)", orig="Original", sa="Solo ave", sf="Solo fondo", pct="Porcentaje", con_ave="Imágenes con ave", r35="Rechazadas, criterio antiguo", r35p="% rechazadas, criterio antiguo",
              r90="Bajo el umbral, criterio actual", r90p="% bajo el umbral, criterio actual", resc="Rescatadas por confianza",
              c90="Curadas, criterio actual", c35="Curadas, criterio antiguo", a90="Aceptación, criterio actual", a35="Aceptación, criterio antiguo",
@@ -76,8 +78,8 @@ T = {
     test={"test_limpio": "clean test", "test_completo": "full test", "test_otra_fuente__todas": "other source (iNaturalist)",
           "test_misma_fuente__todas": "same source (Macaulay Library)"},
     fuente={"Macaulay": "Macaulay Library", "iNaturalist": "iNaturalist"},
-    archivo="Eco-Curator_Supplementary_Tables_S1-S10.xlsx",
-    leeme=["Eco-Curator: Supplementary Tables S1–S10",
+    archivo="Eco-Curator_Supplementary_Tables_S1-S12.xlsx",
+    leeme=["Eco-Curator: Supplementary Tables S1–S12",
            "All figures come from the stored predictions of every model and from the manifest (resultados/splits.csv), and are reproduced with the script 14_estadistica_revision.py in the repository (https://github.com/oscar1485/eco-curator_t).",
            "95% CI: bootstrap confidence interval with 2,000 resamples of the test images (2.5th and 97.5th percentiles), averaging the seeds. Adjusted p: Holm–Bonferroni method within each family of tests (see main text, Section 3.5).",
            "Values in percent unless stated otherwise."],
@@ -90,7 +92,9 @@ T = {
        ("S7", "Cross-source test: macro-F1 (%) with 95% CI, and differences between conditions with paired CI and Holm-adjusted p-value (9 comparisons per test set)."),
        ("S8", "Background-only accuracy (clean test): comparison between conditions with Welch's t-test across seeds and Holm-adjusted p-value (15 comparisons).")
        , ("S9", "Area control: background-only accuracy (clean test) with the same evaluation view for every model (full photo or crop), with Welch's t-test across seeds and Holm-adjusted p-value (30 comparisons).")
-       , ("S10", "Cut-bird scenarios: accuracy (%) on the original image, bird only and background only in the clean test, by how much of the bird box falls inside the 224 × 224 centre crop used to evaluate full photographs. Each model is evaluated with its own view (A and E with the full photo; B, C and D with the crop). Mean and SD across seeds. First block: number of images in each scenario.")],
+       , ("S10", "Cut-bird scenarios: accuracy (%) on the original image, bird only and background only in the clean test, by how much of the bird box falls inside the 224 × 224 centre crop used to evaluate full photographs. Each model is evaluated with its own view (A and E with the full photo; B, C and D with the crop). Mean and SD across seeds. First block: number of images in each scenario.")
+       , ("S11", "Sensitivity of the curation to the thresholds: each threshold is varied in turn (the others as in the study), repeating the filters and the near-duplicate grouping on the stored measurements, without retraining. Overall acceptance, species with the lowest acceptance and largest per-species change; second block: acceptance (%) per species for each setting.")
+       , ("S12", "Per-species analysis: F1 (%) of each species on the clean test, averaged across seeds, per architecture and condition; Spearman correlation between the change in F1 and the acceptance rate; dispersion of F1 among species and difference in macro-F1 between the best and worst condition with all species and without the two with the fewest photographs.")],
     col=dict(especie="Species", con_ave="Images with a bird", r35="Rejected, old criterion", r35p="% rejected, old criterion",
              r90="Below threshold, current criterion", r90p="% below threshold, current criterion", resc="Rescued by confidence",
              c90="Curated, current criterion", c35="Curated, old criterion", a90="Acceptance, current criterion", a35="Acceptance, old criterion",
@@ -242,6 +246,42 @@ def construir(L):
                              c["orig"]: e.original_mean.round(2), c["orig"] + (", DE" if L == "es" else ", SD"): e.original_std.round(2), c["sa"]: e.solo_ave_mean.round(2), c["sa"] + (", DE" if L == "es" else ", SD"): e.solo_ave_std.round(2),
                              c["sf"]: e.solo_fondo_mean.round(2), c["sf"] + (", DE" if L == "es" else ", SD"): e.solo_fondo_std.round(2)})
         hoja(wb, "S10", t["S"][9][1], [(None, s10a), (None, s10b)])
+    # S11 y S12 (pasos 21 y 22)
+    es = L == "es"
+    u = pd.read_csv(D / "sensibilidad_umbrales.csv")
+    s11a = pd.DataFrame({("Umbral" if es else "Threshold"): u.umbral.replace({"estudio": "estudio" if es else "study"}), ("Valor" if es else "Value"): u.valor,
+                         ("Valor del estudio" if es else "Study value"): u.get("valor_estudio"),
+                         ("Aceptación global (%)" if es else "Overall acceptance (%)"): u.aceptacion_global.round(2),
+                         ("Especie con menor aceptación" if es else "Species with lowest acceptance"): u.especie_min.map(lambda x: sp(x) if isinstance(x, str) else x),
+                         ("Menor aceptación (%)" if es else "Lowest acceptance (%)"): u.aceptacion_min.round(2),
+                         ("Mayor cambio por especie (puntos)" if es else "Largest per-species change (points)"): u.max_cambio_especie.round(2),
+                         ("Especie con mayor cambio" if es else "Species with largest change"): u.especie_max_cambio.map(lambda x: sp(x) if isinstance(x, str) else x),
+                         ("Especies con cambio > 5 puntos" if es else "Species changing > 5 points"): u.especies_cambio_mayor_5})
+    ue = pd.read_csv(D / "sensibilidad_umbrales_por_especie.csv").rename(columns={"clase": "Especie" if es else "Species"})
+    ue.iloc[:, 0] = ue.iloc[:, 0].map(sp)
+    hoja(wb, "S11", t["S"][10][1], [(None, s11a), (None, ue)])
+    fe = pd.read_csv(D / "por_especie_f1.csv").rename(columns={"clase": "Especie" if es else "Species", "Unnamed: 0": "Especie" if es else "Species"})
+    fe.iloc[:, 0] = fe.iloc[:, 0].map(sp)
+    co = pd.read_csv(D / "por_especie_vs_aceptacion.csv")
+    co["arquitectura"] = co.arquitectura.map(t["arq"])
+    rs = pd.read_csv(D / "por_especie_resumen.csv")
+    rs["arquitectura"] = rs.arquitectura.map(t["arq"]); rs["especie_f1_min"] = rs.especie_f1_min.map(sp)
+    CL = {k: t["cond"].get(k[0], k) if False else k for k in []}
+    letra = {"A_cruda_completa": "A", "B_recorte": "B", "C_curada": "C", "D_control_aleatorio": "D", "E_filtrada_completa": "E"}
+    fe = fe.rename(columns=lambda x: (f"{t['arq'][x.split('|')[0]]} · {letra[x.split('|')[1]]}" if "|" in x else
+                                      {"aceptacion_%": "Aceptación (%)" if es else "Acceptance (%)",
+                                       "n_test_limpio": "Imágenes en el test limpio" if es else "Clean-test images"}.get(x, x)))
+    co = co.rename(columns={"arquitectura": "Arquitectura" if es else "Architecture", "comparacion": "Comparación" if es else "Comparison",
+                            "cambio_medio": "Cambio medio de F1 (puntos)" if es else "Mean change in F1 (points)", "rho": "Spearman ρ",
+                            "p": "p", "especies": "Especies" if es else "Species"})
+    rs["condicion"] = rs.condicion.map(letra)
+    rs = rs.rename(columns={"arquitectura": "Arquitectura" if es else "Architecture", "condicion": "Condición" if es else "Condition",
+                            "semillas": "Semillas" if es else "Seeds", "sd_entre_especies": "DE del F1 entre especies" if es else "SD of F1 among species",
+                            "f1_min": "F1 mínimo (%)" if es else "Lowest F1 (%)", "especie_f1_min": "Especie con F1 mínimo" if es else "Species with lowest F1",
+                            "macro_f1": "Macro-F1 (%)", "dif_macro_todas": "Mejor − peor condición, todas" if es else "Best − worst condition, all species",
+                            "dif_macro_sin_2": "Mejor − peor condición, sin 2 especies" if es else "Best − worst condition, without 2 species",
+                            "excluidas": "Especies excluidas" if es else "Excluded species"})
+    hoja(wb, "S12", t["S"][11][1], [(None, fe), (None, co), (None, rs)])
     ruta = OUT / t["archivo"]; wb.save(ruta); print("escrito:", ruta)
 
 

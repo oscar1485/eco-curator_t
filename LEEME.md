@@ -74,7 +74,7 @@ flowchart LR
   C --> D["<b>4 · Qué mira el modelo</b><br/>06 enmascarado y Grad-CAM<br/>13 control de área"]
   D --> F["<b>6 · Estadística</b><br/>14 intervalos, McNemar–Holm,<br/>escenarios"]
   E --> F
-  F --> G["<b>7 · Artículo</b><br/>07, 09, 18, 19 figuras<br/>17 tablas S1–S10"]
+  F --> G["<b>7 · Artículo</b><br/>07, 09, 18, 19 figuras<br/>17 tablas S1–S12"]
 ```
 
 | Etapa | Scripts | Qué deja (en `resultados/`, salvo que se indique) |
@@ -85,7 +85,7 @@ flowchart LR
 | 4 · Qué mira el modelo | `06`, `13` | `explicabilidad/` |
 | 5 · Prueba entre fuentes | `10`, `11`, `12` | `prueba_fuentes/`; pesos en `modelos/fuentes/` |
 | 6 · Estadística | `14` | `revision/` |
-| 7 · Figuras y tablas del artículo | `07`, `09`, `17`, `18`, `19` (y `05`, figura 9) | `figuras/`, `figuras_en/`, `Eco-Curator_*_S1-S10.xlsx` |
+| 7 · Figuras y tablas del artículo | `07`, `09`, `17`, `18`, `19` (y `05`, figura 9) | `figuras/`, `figuras_en/`, `Eco-Curator_*_S1-S12.xlsx` |
 | Herramientas | `replicar.py` (todo en orden), `16` (comparar una réplica), `15` (paquete para revisores), `verificar_datos.py` | — |
 
 El número de cada script es su lugar en el flujo; `replicar.py` los ejecuta en ese orden (sección 6).
@@ -193,13 +193,15 @@ fotografías de Macaulay Library de la misma especie.
 | 11 | `11_evaluar_con_recortes.py` | evalúa cada modelo de la prueba entre fuentes con recortes del ave | `prueba_fuentes/evaluacion_recortes_*` |
 | 12 | `12_explicabilidad_fuentes.py` | enmascarado y Grad-CAM en la prueba entre fuentes | `prueba_fuentes/explicabilidad_fuentes_*` |
 | 13 | `13_control_area.py` | revisión: cada modelo evaluado con las dos vistas, para que el fondo disponible sea el mismo | `explicabilidad/control_area_*` |
-| 14 | `14_estadistica_revision.py` | IC por remuestreo, McNemar–Holm, luminancia por especie, fuentes por especie, t de Welch, control de área, escenarios de ave cortada | `revision/` (Tablas S1–S10) |
+| 14 | `14_estadistica_revision.py` | IC por remuestreo, McNemar–Holm, luminancia por especie, fuentes por especie, t de Welch, control de área, escenarios de ave cortada | `revision/` (Tablas S1–S12) |
 | 15 | `15_empaquetar_revision.py` | paquete de acceso restringido para revisores (imágenes, listas, SHA-256); no se publica | fuera del repositorio |
 | 16 | `16_comparar_con_articulo.py` | compara una réplica con las cifras publicadas | `comparacion_*.csv` |
-| 17 | `17_tablas_suplementarias.py` | tablas suplementarias S1–S10 del artículo (español e inglés) a partir de `revision/` | `Eco-Curator_*_S1-S10.xlsx` |
+| 17 | `17_tablas_suplementarias.py` | tablas suplementarias S1–S12 del artículo (español e inglés) a partir de `revision/` | `Eco-Curator_*_S1-S12.xlsx` |
 | 18 | `18_panel_gradcam.py` | panel de ejemplos Grad-CAM del artículo (solo fotografías con licencia CC0/CC BY) | `explicabilidad/panel_gradcam_*_es/en.png`, `creditos_panel_gradcam.csv` |
 | 19 | `19_figuras_articulo.py` | figuras esquemáticas del artículo (flujogramas, procesamiento de una fotografía, control de área); código en `figuras_articulo/` | `figuras/articulo_*.png`, `figuras_en/articulo_*.png` |
 | 20 | `20_tablas_articulo.py` | tablas 10–12 del artículo (prueba entre fuentes y escenarios de recorte), español e inglés | `resultados/tablas_articulo/tabla10–12_es/en.csv` |
+| 21 | `21_sensibilidad_umbrales.py` | sensibilidad de la curación a los umbrales (Tabla S11): repite filtros y casi duplicados sobre `manifiesto.csv`, un umbral cada vez, sin reentrenar | `revision/sensibilidad_umbrales*.csv` |
+| 22 | `22_analisis_por_especie.py` | análisis por especie (Tabla S12): F1 por especie, correlación del cambio de F1 con la aceptación, dispersión entre especies | `revision/por_especie_*.csv` |
 
 Tiempos, entradas y salidas de cada paso: [docs/DATOS.md](docs/DATOS.md).
 
@@ -273,8 +275,8 @@ en las dos plataformas). Condiciones: `completa`, `recorte`, `curada`.
 
 ### 5.5 Estadística de la revisión interna (paso 14)
 
-`revision/` (las tablas suplementarias S1–S10 del artículo las reúne el paso 17 en
-`Eco-Curator_Tablas_suplementarias_S1-S10.xlsx` y `Eco-Curator_Supplementary_Tables_S1-S10.xlsx`):
+`revision/` (las tablas suplementarias S1–S12 del artículo las reúne el paso 17 en
+`Eco-Curator_Tablas_suplementarias_S1-S12.xlsx` y `Eco-Curator_Supplementary_Tables_S1-S12.xlsx`):
 
 | Archivo | Contenido |
 |---|---|

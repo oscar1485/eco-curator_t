@@ -72,7 +72,7 @@ flowchart LR
   C --> D["<b>4 · What the model looks at</b><br/>06 masking and Grad-CAM<br/>13 area control"]
   D --> F["<b>6 · Statistics</b><br/>14 intervals, McNemar–Holm,<br/>scenarios"]
   E --> F
-  F --> G["<b>7 · Article</b><br/>07, 09, 18, 19 figures<br/>17 tables S1–S10"]
+  F --> G["<b>7 · Article</b><br/>07, 09, 18, 19 figures<br/>17 tables S1–S12"]
 ```
 
 | Stage | Scripts | What it leaves (in `resultados/` unless stated) |
@@ -83,7 +83,7 @@ flowchart LR
 | 4 · What the model looks at | `06`, `13` | `explicabilidad/` |
 | 5 · Cross-source test | `10`, `11`, `12` | `prueba_fuentes/`; weights in `modelos/fuentes/` |
 | 6 · Statistics | `14` | `revision/` |
-| 7 · Article figures and tables | `07`, `09`, `17`, `18`, `19` (and `05`, Figure 9) | `figuras/`, `figuras_en/`, `Eco-Curator_*_S1-S10.xlsx` |
+| 7 · Article figures and tables | `07`, `09`, `17`, `18`, `19` (and `05`, Figure 9) | `figuras/`, `figuras_en/`, `Eco-Curator_*_S1-S12.xlsx` |
 | Tools | `replicar.py` (everything in order), `16` (compare a replication), `15` (package for reviewers), `verificar_datos.py` | — |
 
 Each script's number is its place in the pipeline; `replicar.py` runs them in that order (section 6).
@@ -191,13 +191,15 @@ photographs of the same species.
 | 11 | `11_evaluar_con_recortes.py` | evaluates every cross-source model on bird crops | `prueba_fuentes/evaluacion_recortes_*` |
 | 12 | `12_explicabilidad_fuentes.py` | masking and Grad-CAM in the cross-source test | `prueba_fuentes/explicabilidad_fuentes_*` |
 | 13 | `13_control_area.py` | internal review: every model evaluated with both views, so the background available is the same | `explicabilidad/control_area_*` |
-| 14 | `14_estadistica_revision.py` | bootstrap CIs, McNemar–Holm, luminance per species, cross-source by species, Welch t, area control, cut-bird scenarios | `revision/` (Tables S1–S10) |
+| 14 | `14_estadistica_revision.py` | bootstrap CIs, McNemar–Holm, luminance per species, cross-source by species, Welch t, area control, cut-bird scenarios | `revision/` (Tables S1–S12) |
 | 15 | `15_empaquetar_revision.py` | restricted-access package for reviewers (images, lists, SHA-256); not published | outside the repository |
 | 16 | `16_comparar_con_articulo.py` | compares a replication with the published figures | `comparacion_*.csv` |
-| 17 | `17_tablas_suplementarias.py` | supplementary tables S1–S10 of the article (Spanish and English) from `revision/` | `Eco-Curator_*_S1-S10.xlsx` |
+| 17 | `17_tablas_suplementarias.py` | supplementary tables S1–S12 of the article (Spanish and English) from `revision/` | `Eco-Curator_*_S1-S12.xlsx` |
 | 18 | `18_panel_gradcam.py` | Grad-CAM example panel of the article (photographs with CC0/CC BY license only) | `explicabilidad/panel_gradcam_*_es/en.png`, `creditos_panel_gradcam.csv` |
 | 19 | `19_figuras_articulo.py` | schematic figures of the article (flowcharts, processing of one photograph, area control); code in `figuras_articulo/` | `figuras/articulo_*.png`, `figuras_en/articulo_*.png` |
 | 20 | `20_tablas_articulo.py` | main tables 10–12 of the article (cross-source test and crop scenarios), Spanish and English | `resultados/tablas_articulo/tabla10–12_es/en.csv` |
+| 21 | `21_sensibilidad_umbrales.py` | sensitivity of the curation to the thresholds (Table S11): repeats filters and near-duplicates on `manifiesto.csv`, one threshold at a time, no retraining | `revision/sensibilidad_umbrales*.csv` |
+| 22 | `22_analisis_por_especie.py` | per-species analysis (Table S12): per-species F1, correlation of the change in F1 with acceptance, dispersion among species | `revision/por_especie_*.csv` |
 
 Times, inputs and outputs of each step: [docs/DATOS.md](docs/DATOS.md).
 
@@ -270,8 +272,8 @@ platforms). Conditions: `completa`, `recorte`, `curada`.
 
 ### 5.5 Statistics of the internal review (step 14)
 
-`revision/` (the supplementary tables S1–S10 of the article are compiled by step 17 in
-`Eco-Curator_Supplementary_Tables_S1-S10.xlsx` and `Eco-Curator_Tablas_suplementarias_S1-S10.xlsx`):
+`revision/` (the supplementary tables S1–S12 of the article are compiled by step 17 in
+`Eco-Curator_Supplementary_Tables_S1-S12.xlsx` and `Eco-Curator_Tablas_suplementarias_S1-S12.xlsx`):
 
 | File | Content |
 |---|---|

@@ -16,7 +16,7 @@ Etapas (en este orden):
   control_area   cada modelo evaluado con foto completa y con recorte (13)
   fuentes        prueba entre fuentes: entrenar en Macaulay, probar en iNaturalist (10, 11, 12)  ~2 h
   estadistica    IC bootstrap, McNemar con Holm, prueba t de Welch, control de area, escenarios de ave cortada (14)
-  tablas         tablas suplementarias S1-S10 en espanol e ingles, xlsx (17)
+  tablas         tablas suplementarias S1-S12 (21, 22 y 17) en espanol e ingles, xlsx (17)
   figuras        graficas de las tres arquitecturas en espanol e ingles (07), figuras con fotografias de
                  ejemplo (09), panel Grad-CAM (18), diagramas del articulo (19)
                  y hojas de contacto internas (05)
@@ -77,7 +77,7 @@ def ordenes(etapa):
     if etapa == "estadistica":
         return [py + ["14_estadistica_revision.py"]]
     if etapa == "tablas":
-        return [py + ["17_tablas_suplementarias.py"]]
+        return [py + ["21_sensibilidad_umbrales.py"], py + ["22_analisis_por_especie.py"], py + ["17_tablas_suplementarias.py"]]
     if etapa == "figuras":
         # graficas de las tres arquitecturas en los dos idiomas; ejemplos con fotografias (09, consulta la licencia en
         # la API de iNaturalist) y hojas de contacto (05, uso interno, no se publican)
