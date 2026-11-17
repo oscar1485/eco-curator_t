@@ -4,10 +4,9 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
 from matplotlib import font_manager as fm
 import sys
-for f in fm.findSystemFonts():
-    if "/inter/Inter-" in f or "Inter-Regular" in f or "Inter-Bold" in f or "Inter-SemiBold" in f:
-        fm.fontManager.addfont(f)
-plt.rcParams["font.family"] = "Inter"
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from fuente import FAMILIA  # registra Inter con sus pesos (negrita incluida)
 AZ, GRIS, ROJO, VERDE = "#1f4e79", "#f3f6fb", "#a93226", "#2e6b3a"
 
 def caja(ax, x, y, w, h, texto, fc="white", ec=AZ, lw=2, fs=11, bold=False, color="#111"):

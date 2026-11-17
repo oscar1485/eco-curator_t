@@ -44,7 +44,7 @@ def fig_entrenamiento(es, ruta):
             p="Common split (once)\nby near-duplicate groups within each species,\ntarget 70/15/15\ntrain 9,593 · val 1,886 · test 1,874",
             c="Condition A–E\nwhich photographs and which view\n(full photo or crop)",
             m="ImageNet-pretrained model\nlast layer → 19 species;\nall layers fine-tuned\ndropout 0.2 (MobileNetV3, EfficientNet)\nstochastic depth 0.1 (ConvNeXt)",
-            e="One epoch = 150 steps (same in every condition)\nbatches of 64 with augmentation: random resized crop\n(50–100%), flip, colour ±20%\nAdamW 3 × 10⁻⁴ · weight decay 0.05\n2-epoch warm-up + cosine · label smoothing 0.1",
+            e="One epoch = 150 steps (same in every condition)\nbatches of 64 with augmentation: random resized crop\n(50–100%), flip, color ±20%\nAdamW 3 × 10⁻⁴ · weight decay 0.05\n2-epoch warm-up + cosine · label smoothing 0.1",
             v="Validation: macro-F1\nif it improves, the\nweights are saved",
             g="improved?",
             si="yes: best epoch is kept", no="no",
@@ -125,7 +125,7 @@ def fig_control_area(es, ruta):
                 mA="A · trained on\nfull photo", mC="C · trained on\ncurated crop", dif="A − C",
                 acc="background-only accuracy (%), MobileNetV3-Large, 10 seeds",
                 bar="Difference A − C (points), same view", sig="* significant after Holm",
-                tb="b) Scenarios of a bird cut by the centre crop (full photo)",
+                tb="b) Scenarios of a bird cut by the center crop (full photo)",
                 esc=["complete\n(≥ 99%)", "slightly\ncut", "25–50%\ncut", "more than\nhalf outside"],
                 orig="original", sf="background only", nimg="images",
                 nb="MobileNetV3-Large, 10 seeds; each model with its own view. With more than half outside, there is almost no bird to hide."))["es" if es else "en"]
@@ -205,7 +205,7 @@ def fig_fuentes(es, ruta):
                       "3 condiciones: MobileNetV3 × 5 semillas = 15\\nEfficientNet-B0 × 3 = 9 · ConvNeXt-Tiny × 3 = 9\\n= 33 modelos")
     src = src.replace("3 conditions × 3 architectures\\n" + viejo_en,
                       "3 conditions: MobileNetV3 × 5 seeds = 15\\nEfficientNet-B0 × 3 = 9 · ConvNeXt-Tiny × 3 = 9\\n= 33 models")
-    ns = {}
+    ns = {"__file__": flujos.__file__, "__name__": "flujos_mod"}
     exec(compile(src.split('if __name__ == "__main__":')[0], "flujos_mod", "exec"), ns)
     ns["fig10"](es, ruta)
 

@@ -1,5 +1,8 @@
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from fuente import FAMILIA  # registra Inter con sus pesos (negrita incluida)
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
 T = {
  "es": dict(e1="ETAPA 1 · MEDIR  (una sola vez; es la parte lenta porque ejecuta el detector sobre cada fotografía)",

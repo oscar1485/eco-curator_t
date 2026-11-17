@@ -10,10 +10,9 @@ from matplotlib import font_manager as fm
 from matplotlib.patches import Rectangle
 from PIL import Image, ImageEnhance, ImageOps
 
-for f in fm.findSystemFonts():
-    if "Inter-" in f:
-        fm.fontManager.addfont(f)
-plt.rcParams["font.family"] = "Inter"
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from fuente import FAMILIA  # registra Inter con sus pesos (negrita incluida)
 AZ, ROJO, VERDE, TENUE = "#1f4e79", "#a93226", "#2e6b3a", "#555555"
 
 import os
@@ -102,13 +101,13 @@ def figura(es, ruta):
                 a2="bird box · - - square crop (+10%)",
                 b="2 · Stored versions", bc=f"full\n{COMP.size[0]} × {COMP.size[1]}\n(whole photo, downscaled)",
                 br=f"crop\n{LADO} × {LADO}\n(not upscaled)",
-                c="3 · Measures on the crop\nat 256 × 256 greyscale",
+                c="3 · Measures on the crop\nat 256 × 256 grayscale",
                 c2=f"sharpness (Laplacian var.) {NIT} ≥ 60 ✓\nbrightness (p90 in box) {BRI} ≥ 70 ✓",
                 d="4 · pHash fingerprints (64 bits)", dg="full", dr="crop",
-                e="Training: random resized crop (50–100% of area), flip and colour ±20%",
+                e="Training: random resized crop (50–100% of area), flip and color ±20%",
                 eA="A, E · full photo", eC="B, C, D · crop",
-                f="Validation and test", fA="A, E · short side to 256,\ncentre 224 × 224", fC="B, C, D · whole crop\nresized to 224 × 224",
-                pie="All inputs: 224 × 224 px, normalised with the ImageNet mean and standard deviation"))["es" if es else "en"]
+                f="Validation and test", fA="A, E · short side to 256,\ncenter 224 × 224", fC="B, C, D · whole crop\nresized to 224 × 224",
+                pie="All inputs: 224 × 224 px, normalized with the ImageNet mean and standard deviation"))["es" if es else "en"]
     fig = plt.figure(figsize=(13.5, 8.2))
     fig.text(0.01, 0.975, T["t1"], fontsize=12.5, fontweight="bold", color=AZ, va="top")
     fig.text(0.01, 0.47, T["t2"], fontsize=12.5, fontweight="bold", color=AZ, va="top")
