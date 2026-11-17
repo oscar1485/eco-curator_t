@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "Eco-Curator: reproducible curation of citizen-science bird images"
 type: software
-version: 1.0.0
-date-released: 2026-10-04
+version: 1.1.0
+date-released: 2026-11-17
 license: MIT
 doi: "10.5281/zenodo.23165920"
 repository-code: "https://github.com/oscar1485/eco-curator_t"
@@ -11,15 +11,27 @@ authors:
   - family-names: "Díaz Triana"
     given-names: "Oscar Augusto"
     affiliation: "Universidad Cooperativa de Colombia"
+    orcid: "https://orcid.org/0000-0001-7781-449X"
   - family-names: "Gutiérrez Portela"
     given-names: "Fernando"
     affiliation: "Universidad Cooperativa de Colombia"
+    orcid: "https://orcid.org/0000-0003-3722-3809"
+  - family-names: "Clavijo Bustos"
+    given-names: "Nelly"
+    affiliation: "Universidad Cooperativa de Colombia"
+    orcid: "https://orcid.org/0000-0002-8482-6680"
+  - family-names: "Díaz-Santacruz"
+    given-names: "Carlos-Andrés"
+    affiliation: "Universidad de Ibagué"
+    orcid: "https://orcid.org/0000-0003-3139-7269"
   - family-names: "Hidalgo S."
     given-names: "Carlos G."
     affiliation: "Universidad de San Buenaventura, Cali"
+    orcid: "https://orcid.org/0000-0003-2308-0720"
   - family-names: "Paredes"
     given-names: "Carlos M."
     affiliation: "Universidad de San Buenaventura, Cali"
+    orcid: "https://orcid.org/0000-0002-8951-5259"
 keywords:
   - data curation
   - fine-grained classification
