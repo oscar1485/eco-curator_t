@@ -3,7 +3,7 @@
 Lee resultados/splits.csv y escribe mosaicos JPG en resultados/hojas/:
   nitidez.jpg      recortes ordenados de menos a mas nitidos alrededor del umbral
   brillo.jpg       recortes oscuros: rechazados vs rescatados por confianza
-  brillo_recuperadas.jpg  fotos que el criterio anterior de brillo rechazaba y el nuevo conserva
+  fig09_brillo_recuperadas.jpg  (Figura 9) fotos que el criterio anterior de brillo rechazaba y el nuevo conserva
   duplicados.jpg   pares de vecinos mas cercanos, ordenados por distancia de Hamming
   sin_ave.jpg      fotos completas donde no se detecto ave
   clase_<X>.jpg    todos los recortes de una especie con su veredicto   (--clase "POGONOTRICCUS LANYONI")
@@ -106,10 +106,10 @@ def main():
     d = ca[ca["oscura_criterio_p35"] & ~ca["oscura"] & ca["curada"] & (ca["n_aves"] == 1) & ca["archivo"].isin(lista.index)]
     d = d.sample(min(len(d), 16), random_state=args.semilla).sort_values("brillo_p35")
     mosaico([tesela(datos / f["ruta_recorte"], [f"p35 {f['brillo_p35']:.0f} -> p90 ave {f['brillo_ave_p90']:.0f}", corto(f["clase"])], VERDE)
-             for _, f in d.iterrows()], hojas / "brillo_recuperadas.jpg")
+             for _, f in d.iterrows()], hojas / "fig09_brillo_recuperadas.jpg")
     cred = lista.loc[d["archivo"], ["autor", "licencia", "atribucion", "url_referencia"]].reset_index()
     cred.insert(0, "clase", d["clase"].values)
-    cred.to_csv(hojas / "creditos_brillo_recuperadas.csv", index=False)
+    cred.to_csv(hojas / "creditos_fig09_brillo_recuperadas.csv", index=False)
 
     # --- duplicados: cada foto con su vecina mas cercana (pHash global), hasta distancia 16
     pares = []

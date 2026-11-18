@@ -197,8 +197,8 @@ fotografías de Macaulay Library de la misma especie.
 | 15 | `15_empaquetar_revision.py` | paquete de acceso restringido para revisores (imágenes, listas, SHA-256); no se publica | fuera del repositorio |
 | 16 | `16_comparar_con_articulo.py` | compara una réplica con las cifras publicadas | `comparacion_*.csv` |
 | 17 | `17_tablas_suplementarias.py` | tablas suplementarias S1–S12 del artículo (español e inglés) a partir de `revision/` | `Eco-Curator_*_S1-S12.xlsx` |
-| 18 | `18_panel_gradcam.py` | panel de ejemplos Grad-CAM del artículo (solo fotografías con licencia CC0/CC BY) | `explicabilidad/panel_gradcam_*_es/en.png`, `creditos_panel_gradcam.csv` |
-| 19 | `19_figuras_articulo.py` | figuras esquemáticas del artículo (flujogramas, procesamiento de una fotografía, control de área); código en `figuras_articulo/` | `figuras/articulo_*.png`, `figuras_en/articulo_*.png` |
+| 18 | `18_panel_gradcam.py` | panel de ejemplos Grad-CAM del artículo (solo fotografías con licencia CC0/CC BY) | `explicabilidad/fig14_panel_gradcam_*_es/en.png`, `creditos_panel_gradcam.csv` |
+| 19 | `19_figuras_articulo.py` | figuras esquemáticas del artículo (flujogramas, procesamiento de una fotografía, control de área); código en `figuras_articulo/` | `figuras/fig01–fig06, fig12_*.png`, `figuras_en/` (mismos nombres) |
 | 20 | `20_tablas_articulo.py` | tablas 10–12 del artículo (prueba entre fuentes y escenarios de recorte), español e inglés | `resultados/tablas_articulo/tabla10–12_es/en.csv` |
 | 21 | `21_sensibilidad_umbrales.py` | sensibilidad de la curación a los umbrales (Tabla S11): repite filtros y casi duplicados sobre `manifiesto.csv`, un umbral cada vez, sin reentrenar | `revision/sensibilidad_umbrales*.csv` |
 | 22 | `22_analisis_por_especie.py` | análisis por especie (Tabla S12): F1 por especie, correlación del cambio de F1 con la aceptación, dispersión entre especies | `revision/por_especie_*.csv` |
@@ -335,7 +335,7 @@ Cada archivo es el `state_dict` de PyTorch de la arquitectura de torchvision con
 enmascarado, Grad-CAM, el control de área y la evaluación entre fuentes sin reentrenar (siguen haciendo falta las
 imágenes procesadas: ejecute antes los pasos 00a–01).
 
-No se incluyen, a propósito: las hojas de contacto y los paneles de Grad-CAM (`hojas/`, `explicabilidad/panel_gradcam_*`),
+No se incluyen, a propósito: las hojas de contacto y los paneles de Grad-CAM (`hojas/`, `explicabilidad/fig14_panel_gradcam_*`),
 porque muestran fotografías de terceros; ni los archivos de un intento anterior de reconstruir el dataset
 (`inventario_raw.csv`, `macaulay_para_descargar.csv`, `reconstruccion_inat.csv`), reemplazado por los pasos 00a–00d.
 

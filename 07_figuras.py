@@ -2,13 +2,13 @@
 """Paso 7: figuras para el articulo (PNG a 300 ppp y PDF vectorial) en resultados/figuras/.
 Solo lee los archivos de resultados; se puede repetir cuantas veces se quiera. Omite lo que aun no exista.
 
-  fig1_curacion_por_especie   que pasa con las fotos de cada especie en el curador
-  fig2_macro_f1               macro-F1 por condicion en los dos tests (media, desviacion y cada semilla)
-  fig3_curvas_validacion      macro-F1 de validacion por epoca
-  fig4_recall_por_especie     recall de cada especie en cada condicion
-  fig5_confusion              matrices de confusion: linea base (A) frente a curada (C)
-  fig6_enmascarado            accuracy con la imagen original, solo el ave y solo el fondo
-  fig7_gradcam_en_caja        cuanta activacion cae dentro de la caja del ave
+  fig07_curacion_por_especie  (Figura 7) que pasa con las fotos de cada especie en el curador
+  fig10_macro_f1              (Figura 10) macro-F1 por condicion en los dos tests (media, desviacion y cada semilla)
+  extra_curvas_validacion     (no esta en el articulo) macro-F1 de validacion por epoca
+  extra_recall_por_especie    (no esta en el articulo) recall de cada especie en cada condicion
+  extra_confusion             (no esta en el articulo) matrices de confusion: linea base (A) frente a curada (C)
+  fig11_enmascarado           (Figura 11) accuracy con la imagen original, solo el ave y solo el fondo
+  fig13_gradcam_en_caja       (Figura 13) cuanta activacion cae dentro de la caja del ave
 
 Uso:  python 07_figuras.py [--modelo mobilenet_v3_large]
 """
@@ -118,7 +118,7 @@ def main():
         ax.set_xlabel(T("Porcentaje de las fotos de la especie", "Percentage of the photos of the species"))
         ax.grid(axis="y", visible=False)
         ax.legend(ncol=6, loc="lower center", bbox_to_anchor=(0.5, 1.0), fontsize=7.5, handlelength=1, columnspacing=1.2)
-        guardar(fig, out, "fig1_curacion_por_especie")
+        guardar(fig, out, "fig07_curacion_por_especie")
 
     # ------------------------------------------------------------------ fig2: macro-F1 por condicion
     f = res / "tabla_por_corrida.csv"
@@ -135,7 +135,7 @@ def main():
             fig.suptitle(T(f"{NOMBRE_ARQ} · media ± desviación estándar entre semillas (puntos tenues = cada semilla)", f"{NOMBRE_ARQ} · mean ± standard deviation across seeds (faint dots = individual seeds)"),
                          fontsize=8.5, color=TENUE, x=0.01, ha="left")
             fig.tight_layout()
-            guardar(fig, out, f"fig2_macro_f1_{args.modelo}")
+            guardar(fig, out, f"fig10_macro_f1_{args.modelo}")
 
     # ------------------------------------------------------------------ metricas.json de cada corrida
     corridas = []
@@ -160,7 +160,7 @@ def main():
         ax.legend(fontsize=7.5, loc="lower right")
         ax.set_title(T(f"{NOMBRE_ARQ} · media entre semillas (cada condición se valida sobre sus propios datos)", f"{NOMBRE_ARQ} · mean across seeds (each condition is validated on its own data)"),
                      loc="left", fontsize=8.5, color=TENUE)
-        guardar(fig, out, f"fig3_curvas_validacion_{args.modelo}")
+        guardar(fig, out, f"extra_curvas_validacion_{args.modelo}")
 
     # ------------------------------------------------------------------ fig4: recall por especie
     if corridas:
@@ -188,7 +188,7 @@ def main():
             for s in ax.spines.values():
                 s.set_visible(False)
             fig.colorbar(im, ax=ax, fraction=0.035, pad=0.02, label=T("Recall (%), semillas agregadas", "Recall (%), seeds pooled"))
-            guardar(fig, out, f"fig4_recall_por_especie_{t}_{args.modelo}")
+            guardar(fig, out, f"extra_recall_por_especie_{t}_{args.modelo}")
 
         # -------------------------------------------------------------- fig5: confusion A frente a C
         par = [c for c in ("A_cruda_completa", "C_curada") if any(m["condicion"] == c for _, m in corridas)]
@@ -207,7 +207,7 @@ def main():
                 ax.grid(False)
                 ax.set_title(CORTA[c] + T(" · test completo", " · full test"), loc="left")
             fig.colorbar(im, ax=ejes[0].tolist(), fraction=0.025, pad=0.02, label=T("% de las imágenes de la especie real", "% of the images of the true species"))
-            guardar(fig, out, f"fig5_confusion_{args.modelo}")
+            guardar(fig, out, f"extra_confusion_{args.modelo}")
 
     # ------------------------------------------------------------------ fig6: enmascarado
     f = res / "explicabilidad" / f"enmascarado_por_corrida_{args.modelo}.csv"
@@ -236,7 +236,7 @@ def main():
         ax.grid(axis="x", visible=False)
         ax.legend(fontsize=7.5, loc="upper right")
         ax.set_title(T(f"{NOMBRE_ARQ} · ¿qué parte de la imagen sostiene la predicción?", f"{NOMBRE_ARQ} · which part of the image supports the prediction?"), loc="left", fontsize=8.5, color=TENUE)
-        guardar(fig, out, f"fig6_enmascarado_{args.modelo}")
+        guardar(fig, out, f"fig11_enmascarado_{args.modelo}")
 
     # ------------------------------------------------------------------ fig7: energia de Grad-CAM dentro de la caja
     f = res / "explicabilidad" / f"gradcam_por_corrida_{args.modelo}.csv"
@@ -253,7 +253,7 @@ def main():
         ax.set_ylabel(T("Activación de Grad-CAM\ndentro de la caja del ave (%)", "Grad-CAM activation\ninside the bird box (%)"))
         ax.set_title(T(f"{NOMBRE_ARQ} · línea punteada = parte de la imagen que ocupa la caja", f"{NOMBRE_ARQ} · dashed line = share of the image covered by the box"),
                      loc="left", fontsize=8.5, color=TENUE)
-        guardar(fig, out, f"fig7_gradcam_en_caja_{args.modelo}")
+        guardar(fig, out, f"fig13_gradcam_en_caja_{args.modelo}")
 
 
 if __name__ == "__main__":

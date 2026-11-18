@@ -195,8 +195,8 @@ photographs of the same species.
 | 15 | `15_empaquetar_revision.py` | restricted-access package for reviewers (images, lists, SHA-256); not published | outside the repository |
 | 16 | `16_comparar_con_articulo.py` | compares a replication with the published figures | `comparacion_*.csv` |
 | 17 | `17_tablas_suplementarias.py` | supplementary tables S1–S12 of the article (Spanish and English) from `revision/` | `Eco-Curator_*_S1-S12.xlsx` |
-| 18 | `18_panel_gradcam.py` | Grad-CAM example panel of the article (photographs with CC0/CC BY license only) | `explicabilidad/panel_gradcam_*_es/en.png`, `creditos_panel_gradcam.csv` |
-| 19 | `19_figuras_articulo.py` | schematic figures of the article (flowcharts, processing of one photograph, area control); code in `figuras_articulo/` | `figuras/articulo_*.png`, `figuras_en/articulo_*.png` |
+| 18 | `18_panel_gradcam.py` | Grad-CAM example panel of the article (photographs with CC0/CC BY license only) | `explicabilidad/fig14_panel_gradcam_*_es/en.png`, `creditos_panel_gradcam.csv` |
+| 19 | `19_figuras_articulo.py` | schematic figures of the article (flowcharts, processing of one photograph, area control); code in `figuras_articulo/` | `figuras/fig01–fig06, fig12_*.png`, `figuras_en/` (same names) |
 | 20 | `20_tablas_articulo.py` | main tables 10–12 of the article (cross-source test and crop scenarios), Spanish and English | `resultados/tablas_articulo/tabla10–12_es/en.csv` |
 | 21 | `21_sensibilidad_umbrales.py` | sensitivity of the curation to the thresholds (Table S11): repeats filters and near-duplicates on `manifiesto.csv`, one threshold at a time, no retraining | `revision/sensibilidad_umbrales*.csv` |
 | 22 | `22_analisis_por_especie.py` | per-species analysis (Table S12): per-species F1, correlation of the change in F1 with acceptance, dispersion among species | `revision/por_especie_*.csv` |
@@ -331,7 +331,7 @@ the same function loads them). With `config_articulo.json` (keys `pesos_principa
 12 and 13 use these weights directly, so an auditor can recompute the masking test, Grad-CAM, area control and
 cross-source evaluation without retraining (the processed images are still needed: run steps 00a–01 first).
 
-Not included, on purpose: contact sheets and Grad-CAM panels (`hojas/`, `explicabilidad/panel_gradcam_*`), because they
+Not included, on purpose: contact sheets and Grad-CAM panels (`hojas/`, `explicabilidad/fig14_panel_gradcam_*`), because they
 show third-party photographs; and the files of an earlier attempt to rebuild the dataset (`inventario_raw.csv`,
 `macaulay_para_descargar.csv`, `reconstruccion_inat.csv`), superseded by steps 00a–00d.
 

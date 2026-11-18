@@ -14,7 +14,7 @@ Reemplaza el panel que dibujaba 06_explicabilidad.py. Diferencias:
                    caja (mucho menor en la foto completa que en el recorte) y elegiria fotos con cajas pequenas.
 El mapa de Grad-CAM se calcula sobre toda la imagen que ve el modelo; la caja blanca es solo una referencia.
 
-Escribe en resultados/explicabilidad/: panel_gradcam_<modelo>_<idioma>.png/.pdf y creditos_panel_gradcam.csv
+Escribe en resultados/explicabilidad/: fig14_panel_gradcam_<modelo>_<idioma>.png/.pdf (Figura 14) y creditos_panel_gradcam.csv
 Uso:  python 18_panel_gradcam.py --idioma es        (y --idioma en)
 """
 import argparse
@@ -167,7 +167,7 @@ def main():
             if ci == 0:
                 ax.set_ylabel(sel.loc[fi, "clase"].capitalize().replace(" ", "\n"), fontsize=7.5, style="italic")
     fig.tight_layout()
-    base = salida / f"panel_gradcam_{args.modelo}_{args.idioma}"
+    base = salida / f"fig14_panel_gradcam_{args.modelo}_{args.idioma}"
     for ext in ("png", "pdf"):
         fig.savefig(f"{base}.{ext}", dpi=300)
     cred = lista.loc[sel["archivo"], ["autor", "licencia", "atribucion", "url_referencia"]].reset_index()

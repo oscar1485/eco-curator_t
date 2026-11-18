@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Paso 9: figuras con fotografias de ejemplo para el articulo.
 
-  fig8_ejemplo_etapas   una fotografia a traves del flujo: deteccion, recorte y las dos versiones
+  fig05_etapas_enmascarado  (Figura 5) una fotografia a traves del flujo: deteccion, recorte y las dos versiones
                         de la prueba de enmascarado (solo ave / solo fondo)
-  fig9_ejemplos_causas  ejemplos de cada resultado del curador (sin ave, ave pequena, borrosa,
+  fig08_ejemplos_causas     (Figura 8) ejemplos de cada resultado del curador (sin ave, ave pequena, borrosa,
                         subexpuesta, duplicada con la imagen que se conservo, aceptada)
 
 Solo usa fotografias de iNaturalist cuya licencia permite republicarlas (CC0 y CC BY), segun la licencia
@@ -146,7 +146,7 @@ def figura_etapas(df, perm, t, rng, salida, n=2):
         ejes[i][0].set_ylabel(f["clase"].capitalize(), fontsize=7.5, style="italic")
         perm.usar(f)
     fig.subplots_adjust(wspace=0.06, hspace=0.22)
-    guardar(fig, salida, "fig8_ejemplo_etapas")
+    guardar(fig, salida, "fig05_etapas_enmascarado")
 
 
 # --------------------------------------------------------------------------- figura 9: ejemplos por causa
@@ -218,7 +218,7 @@ def figura_causas(df, perm, t, rng, salida, por_fila=4):
         ejes[i][0].axis("on")
         ejes[i][0].set_ylabel(t["causas"][causa], fontsize=9, fontweight="bold", rotation=0, ha="right", va="center", labelpad=8)
     fig.subplots_adjust(wspace=0.05, hspace=0.28)
-    guardar(fig, salida, "fig9_ejemplos_causas")
+    guardar(fig, salida, "fig08_ejemplos_causas")
 
 
 def main():

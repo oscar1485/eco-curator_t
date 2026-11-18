@@ -6,6 +6,7 @@
 # Imágenes de terceros: no se redistribuyen
 resultados/hojas/
 resultados/explicabilidad/panel_gradcam_*
+resultados/explicabilidad/fig14_panel_gradcam_*
 datasets/
 # Manuscrito y archivos de trabajo
 articulo/

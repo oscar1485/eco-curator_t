@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Paso 19: figuras esquematicas del articulo (diagramas y figuras de una sola fotografia), en espanol e ingles.
 
-  articulo_flujo_curacion       flujo de curacion en dos etapas (Figura 1)
-  articulo_procesamiento        que se hace con una fotografia, de la original a la entrada de la red (Figura 2)
-  articulo_flujo_conteos        imagenes en cada etapa y en cada condicion (Figura 3)
-  articulo_entrenamiento        procedimiento de entrenamiento y los 113 modelos (Figura 4)
-  articulo_flujo_fuentes        diseno de la prueba entre fuentes (Figura 6)
-  articulo_control_area         control de area y escenarios de ave cortada (Figura 12)
+  fig01_flujo                   flujo de curacion en dos etapas (Figura 1)
+  fig02_procesamiento           que se hace con una fotografia, de la original a la entrada de la red (Figura 2)
+  fig03_flujo_conteos           imagenes en cada etapa y en cada condicion (Figura 3)
+  fig04_entrenamiento           procedimiento de entrenamiento y los 113 modelos (Figura 4)
+  fig06_flujo_fuentes           diseno de la prueba entre fuentes (Figura 6)
+  fig12_control_area            control de area y escenarios de ave cortada (Figura 12)
 
 Los codigos de cada figura estan en figuras_articulo/. Los diagramas llevan escritas las cifras publicadas
 (resultados/splits.csv, resultados/prueba_fuentes/); el control de area lee resultados/revision/ (paso 14) y la
@@ -28,11 +28,11 @@ AQUI = Path(__file__).resolve().parent
 FIG = AQUI / "figuras_articulo"
 # script -> {archivo que escribe (sin _es/_en.png): nombre final}
 SALIDAS = {
-    "flujo_curacion.py": {"fig0_flujo": "articulo_flujo_curacion"},
-    "fig_procesamiento.py": {"fig_procesamiento": "articulo_procesamiento"},
-    "flujos.py": {"fig_flujo_conteos": "articulo_flujo_conteos"},
-    "fig_nuevas.py": {"fig_entrenamiento": "articulo_entrenamiento", "fig_flujo_fuentes": "articulo_flujo_fuentes",
-                      "fig_control_area": "articulo_control_area"},
+    "flujo_curacion.py": {"fig0_flujo": "fig01_flujo"},
+    "fig_procesamiento.py": {"fig_procesamiento": "fig02_procesamiento"},
+    "flujos.py": {"fig_flujo_conteos": "fig03_flujo_conteos"},
+    "fig_nuevas.py": {"fig_entrenamiento": "fig04_entrenamiento", "fig_flujo_fuentes": "fig06_flujo_fuentes",
+                      "fig_control_area": "fig12_control_area"},
 }
 
 
