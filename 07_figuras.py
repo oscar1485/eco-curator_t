@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
-"""Paso 7: figuras para el articulo (PNG a 300 ppp y PDF vectorial) en resultados/figuras/.
+"""Paso 7: figuras para el articulo (PNG a 300 ppp) en resultados/figuras/ (o figuras_en/).
 Solo lee los archivos de resultados; se puede repetir cuantas veces se quiera. Omite lo que aun no exista.
 
   fig07_curacion_por_especie  (Figura 7) que pasa con las fotos de cada especie en el curador
   fig10_macro_f1              (Figura 10) macro-F1 por condicion en los dos tests (media, desviacion y cada semilla)
-  extra_curvas_validacion     (no esta en el articulo) macro-F1 de validacion por epoca
-  extra_recall_por_especie    (no esta en el articulo) recall de cada especie en cada condicion
-  extra_confusion             (no esta en el articulo) matrices de confusion: linea base (A) frente a curada (C)
   fig11_enmascarado           (Figura 11) accuracy con la imagen original, solo el ave y solo el fondo
   fig13_gradcam_en_caja       (Figura 13) cuanta activacion cae dentro de la caja del ave
 
-Uso:  python 07_figuras.py [--modelo mobilenet_v3_large]
+El articulo usa las de MobileNetV3-Large (valor por defecto de --modelo). Con --extra tambien escribe tres graficas
+de apoyo que no estan en el articulo (curvas de validacion, recall por especie y matrices de confusion), con
+prefijo extra_.
+
+Uso:  python 07_figuras.py [--modelo mobilenet_v3_large] [--idioma es|en] [--extra]
 """
 import argparse
 import json
@@ -56,8 +57,7 @@ plt.rcParams.update({
 
 
 def guardar(fig, carpeta, nombre):
-    for ext in ("png", "pdf"):
-        fig.savefig(carpeta / f"{nombre}.{ext}", dpi=300)
+    fig.savefig(carpeta / f"{nombre}.png", dpi=300)
     plt.close(fig)
     print(f"  {nombre}")
 
@@ -89,6 +89,7 @@ def main():
     ap.add_argument("--modelo", default="mobilenet_v3_large")
     ap.add_argument("--config", default=None)
     ap.add_argument("--idioma", default="es", choices=["es", "en"])
+    ap.add_argument("--extra", action="store_true", help="tambien las graficas de apoyo que no estan en el articulo")
     args = ap.parse_args()
     NOMBRE_ARQ = {"mobilenet_v3_large": "MobileNetV3-Large", "efficientnet_b0": "EfficientNet-B0",
                   "convnext_tiny": "ConvNeXt-Tiny"}.get(args.modelo, args.modelo)
@@ -149,7 +150,7 @@ def main():
         h = carpeta / "historial.csv"
         if h.exists():
             curvas.setdefault(m["condicion"], []).append(pd.read_csv(h).set_index("epoca")["val_macro_f1"] * 100)
-    if curvas:
+    if args.extra and curvas:
         fig, ax = plt.subplots(figsize=(6.2, 3.4))
         for c in conds:
             if c in curvas:
@@ -163,7 +164,7 @@ def main():
         guardar(fig, out, f"extra_curvas_validacion_{args.modelo}")
 
     # ------------------------------------------------------------------ fig4: recall por especie
-    if corridas:
+    if args.extra and corridas:
         clases = corridas[0][1]["clases"]
         for t in ("test_completo", "test_limpio"):
             tabla = pd.DataFrame(index=clases, columns=[c for c in conds if any(m["condicion"] == c for _, m in corridas)], dtype=float)

@@ -301,7 +301,7 @@ corrige por Holm sobre todas las pruebas de cada conjunto de prueba.
 
 | Ruta | Contenido |
 |---|---|
-| `figuras/` (español, tres arquitecturas), `figuras_en/` (inglés, tres arquitecturas) | PNG y PDF: `fig1` curación por especie, `fig2` macro-F1 por condición, `fig3` curvas de validación, `fig4` recall por especie (cada test), `fig5` matrices de confusión, `fig6` prueba de enmascarado, `fig7` Grad-CAM dentro de la caja, `fig8` una fotografía a través de las etapas, `fig9` ejemplos de cada causa de rechazo. `figuras/` usa todas las semillas (10 para MobileNetV3-Large). En `figuras_en/`, `fig1`–`fig7` son la versión anterior a la revisión (semillas 0–2, 2 y 3 de octubre de 2026) |
+| `figuras/` (español), `figuras_en/` (inglés) | Solo las figuras del artículo, PNG a 300 ppp y con el nombre del artículo: `fig01_flujo` a `fig08_ejemplos_causas`, `fig10_macro_f1_mobilenet_v3_large`, `fig11_enmascarado_mobilenet_v3_large`, `fig12_control_area` y `fig13_gradcam_en_caja_mobilenet_v3_large` (las figuras 10, 11 y 13 son de MobileNetV3-Large; las otras dos arquitecturas están en las tablas 7 y 8). La figura 9 (`hojas/`) y la 14 (`explicabilidad/`) no se versionan porque contienen fotografías de terceros. `07_figuras.py --modelo <arquitectura>` dibuja las figuras 10, 11 y 13 de otra arquitectura, y `--extra` añade gráficas de apoyo que no están en el artículo (`extra_*`: curvas de validación, recall por especie, matrices de confusión) |
 | `figuras*/creditos_figuras_ejemplos.csv`, `licencias_inat.json` | autor, licencia y atribución de las fotos de iNaturalist con licencia abierta que aparecen en `fig8` y `fig9` (paso 9) |
 | `verificacion_datos.json` | datos presentes de cada paso y versiones de las librerías cuando se produjeron los resultados |
 

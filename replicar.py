@@ -79,9 +79,9 @@ def ordenes(etapa):
     if etapa == "tablas":
         return [py + ["21_sensibilidad_umbrales.py"], py + ["22_analisis_por_especie.py"], py + ["17_tablas_suplementarias.py"]]
     if etapa == "figuras":
-        # graficas de las tres arquitecturas en los dos idiomas; ejemplos con fotografias (09, consulta la licencia en
+        # figuras del articulo en los dos idiomas (las graficas 10, 11 y 13 son de MobileNetV3-Large); ejemplos con fotografias (09, consulta la licencia en
         # la API de iNaturalist) y hojas de contacto (05, uso interno, no se publican)
-        return ([py + ["07_figuras.py", "--modelo", m, "--idioma", i] for m in MODELOS for i in ("es", "en")]
+        return ([py + ["07_figuras.py", "--idioma", i] for i in ("es", "en")]
                 + [py + ["09_figuras_ejemplos.py", "--idioma", i] for i in ("es", "en")]
                 + [py + ["18_panel_gradcam.py", "--idioma", i] for i in ("es", "en")]
                 + [py + ["19_figuras_articulo.py"]]

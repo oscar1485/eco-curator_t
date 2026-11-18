@@ -118,8 +118,7 @@ def mostrar(ax, img, titulo="", caja=None, pie="", color="white"):
 
 
 def guardar(fig, carpeta, nombre):
-    for e in ("png", "pdf"):
-        fig.savefig(carpeta / f"{nombre}.{e}", dpi=220, bbox_inches="tight", pad_inches=0.05, facecolor="white")
+    fig.savefig(carpeta / f"{nombre}.png", dpi=220, bbox_inches="tight", pad_inches=0.05, facecolor="white")
     plt.close(fig)
     print(f"  -> {carpeta / nombre}.png")
 

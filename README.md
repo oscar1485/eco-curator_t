@@ -298,7 +298,7 @@ each test set.
 
 | Path | Content |
 |---|---|
-| `figuras/` (Spanish, three architectures), `figuras_en/` (English, three architectures) | PNG and PDF: `fig1` curation per species, `fig2` macro-F1 per condition, `fig3` validation curves, `fig4` recall per species (each test set), `fig5` confusion matrices, `fig6` masking test, `fig7` Grad-CAM inside the box, `fig8` one photograph through the pipeline stages, `fig9` examples of each rejection cause. `figuras/` uses every seed (10 for MobileNetV3-Large). In `figuras_en/`, `fig1`–`fig7` are the pre-review version (seeds 0–2, 2–3 October 2026) |
+| `figuras/` (Spanish), `figuras_en/` (English) | Only the figures of the article, PNG at 300 dpi and named as in the article: `fig01_flujo` to `fig08_ejemplos_causas`, `fig10_macro_f1_mobilenet_v3_large`, `fig11_enmascarado_mobilenet_v3_large`, `fig12_control_area` and `fig13_gradcam_en_caja_mobilenet_v3_large` (Figures 10, 11 and 13 show MobileNetV3-Large; the other two architectures are in Tables 7 and 8). Figure 9 (`hojas/`) and Figure 14 (`explicabilidad/`) are not versioned because they contain third-party photographs. `07_figuras.py --modelo <architecture>` draws Figures 10, 11 and 13 for another architecture, and `--extra` adds support plots not used in the article (`extra_*`: validation curves, recall per species, confusion matrices) |
 | `figuras*/creditos_figuras_ejemplos.csv`, `licencias_inat.json` | author, licence and attribution of the openly licensed iNaturalist photographs shown in `fig8` and `fig9` (step 9) |
 | `verificacion_datos.json` | data present for each step and library versions when the results were produced |
 
