@@ -1,0 +1,20 @@
+{
+  "procesador": "Apple M4",
+  "numpy": "2.0.2",
+  "fotografias": 13353,
+  "legibles": 13353,
+  "especies": 19,
+  "fotografias_especie_max": 1446,
+  "especie_max": "GRALLARIA MILLERI",
+  "pares_comparados_huella_global": 6411018,
+  "pares_comparados_huella_recorte": 6005848,
+  "pares_si_no_se_separara_por_especie": 89144628,
+  "curadas": 10717,
+  "etapa2_segundos_mediana": 7.83,
+  "etapa2_pico_memoria_MB": 34.0,
+  "repeticiones": 5,
+  "manifiesto_bytes": 5015040,
+  "manifiesto_bytes_por_fila": 375.6,
+  "huellas_bytes_por_imagen": 16,
+  "etapa1_imagenes_por_segundo_articulo": 46.79
+}

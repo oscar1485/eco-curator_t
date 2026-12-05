@@ -59,7 +59,7 @@ def textos_curacion(es, D):
                     C="C · curada", Cv="recorte del ave", D="D · control aleatorio", Dv="recorte del ave",
                     E="E · filtrada", Ev="foto completa", ent="entren.", val="valid.",
                     tl=f"Test limpio: {n(te[1])} imágenes (las aceptadas) · Test completo: {n(te[0])} (todas las de prueba)",
-                    tD="al azar entre las de B")
+                    tD="al azar entre las de B\n(mismo tamaño que C)")
     return dict(t1="CURATION", t2="TRAINING CONDITIONS (same 70/15/15 split)",
                 a=f"Photographs\n{n(D['total'])}\n19 species", b="Bird detected\nand good\nquality", c="No\nduplicates",
                 d=f"Curated set\n{n(D['acep'])} ({pct}%)",
@@ -71,7 +71,7 @@ def textos_curacion(es, D):
                 C="C · curated", Cv="bird crop", D="D · random control", Dv="bird crop",
                 E="E · filtered", Ev="full photograph", ent="train", val="val",
                 tl=f"Clean test: {n(te[1])} images (those accepted) · Full test: {n(te[0])} (all test images)",
-                tD="random subset of B")
+                tD="random subset of B\n(same size as C)")
 
 
 def fig1(es, ruta):
@@ -88,20 +88,23 @@ def fig1(es, ruta):
     nota(ax, 4.35, y-0.1, T["r1"]); nota(ax, 7.25, y-0.1, T["r2"])
     # grupos
     ax.text(0.9, 4.35, T["t2"], fontsize=13, fontweight="bold", color=AZ, va="center")
-    caja(ax, 0.1, 3.25, 4.6, 0.8, T["todas"], fc=GRIS, fs=10.2, ec="#6b7d92", lw=1.6)
-    caja(ax, 5.0, 3.25, 7.15, 0.8, T["cur"], fc=GRIS, fs=10.2, ec="#6b7d92", lw=1.6)
+    # A, B y D salen de todas las fotografias (D es un subconjunto al azar de B del tamano de C); C y E, del curado
+    ancho, sep, hueco, yc, hc = 2.2, 0.18, 0.45, 1.25, 1.55
+    xs = [0.1, 0.1 + (ancho + sep), 0.1 + 2 * (ancho + sep)]
+    xs += [xs[-1] + ancho + hueco, xs[-1] + ancho + hueco + ancho + sep]
+    caja(ax, xs[0], 3.25, xs[2] + ancho - xs[0], 0.8, T["todas"], fc=GRIS, fs=10.2, ec="#6b7d92", lw=1.6)
+    caja(ax, xs[3], 3.25, xs[4] + ancho - xs[3], 0.8, T["cur"], fc=GRIS, fs=10.2, ec="#6b7d92", lw=1.6)
     flecha(ax, 0.45, y, 0.45, 4.05, color="#6b7d92")      # de las fotografias a "todas"
     flecha(ax, 10.55, y, 10.55, 4.05, color="#6b7d92")    # del curado a "solo curadas"
-    ancho, sep, yc, hc = 2.25, 0.2, 1.25, 1.55
     cond = [("A", T["A"], T["Av"], 9593, 1886), ("B", T["B"], T["Bv"], 9195, 1799),
-            ("C", T["C"], T["Cv"], 7327, 1688), ("D", T["D"], T["Dv"], 7327, 1688), ("E", T["E"], T["Ev"], 7327, 1688)]
-    for i, (k, nom, vista, tr, va) in enumerate(cond):
-        x = 0.1 + i * (ancho + sep)
+            ("D", T["D"], T["Dv"], 7327, 1688), ("C", T["C"], T["Cv"], 7327, 1688), ("E", T["E"], T["Ev"], 7327, 1688)]
+    for x, (k, nom, vista, tr, va) in zip(xs, cond):
         verde = k == "C"
         caja(ax, x, yc, ancho, hc, f"{nom}\n{vista}\n{T['ent']} {fmt(tr, es)}\n{T['val']} {fmt(va, es)}",
              fc="#eaf3ea" if verde else "white", ec=VERDE if verde else AZ, fs=10.2, lw=2.4 if verde else 1.6)
         flecha(ax, x + ancho/2, 3.25, x + ancho/2, yc + hc, color="#6b7d92")
-    ax.text(0.1 + 3*(ancho+sep) + ancho/2, yc - 0.08, T["tD"], ha="center", va="top", fontsize=9, color="#555", style="italic")
+    ax.text(xs[2] + ancho/2, yc - 0.08, T["tD"], ha="center", va="top", fontsize=9, color="#555", style="italic",
+            linespacing=1.3)
     ax.text(6.1, 0.35, T["tl"], ha="center", va="center", fontsize=10.5, color="#222",
             bbox=dict(boxstyle="round,pad=0.4", fc="#fff8e6", ec="#c9a227", lw=1.3))
     fig.savefig(ruta, dpi=200, bbox_inches="tight", facecolor="white"); plt.close(fig)

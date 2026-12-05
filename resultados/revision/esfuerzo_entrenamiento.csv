@@ -1,0 +1,16 @@
+arquitectura,condicion,semillas,epocas_entrenadas_mean,epocas_entrenadas_std,epocas_entrenadas_min,epocas_entrenadas_max,mejor_epoca_mean,mejor_epoca_std,mejor_epoca_min,mejor_epoca_max,pasos_hasta_mejor_mean,pasos_hasta_mejor_std,pasos_totales_mean,pasos_totales_std,minutos_mean,minutos_std,llego_al_tope
+convnext_tiny,A_cruda_completa,3,21.3,9.0,12,30,13.3,9.0,4,22,2000.0,1352.8,3200.0,1352.8,18.9,7.8,1
+convnext_tiny,B_recorte,3,11.7,2.9,10,15,3.7,2.9,2,7,550.0,433.0,1750.0,433.0,10.4,2.5,0
+convnext_tiny,C_curada,3,22.3,7.5,15,30,16.0,10.1,7,27,2400.0,1522.3,3350.0,1125.8,19.5,6.5,1
+convnext_tiny,D_control_aleatorio,3,24.7,9.2,14,30,18.7,11.2,6,27,2800.0,1672.6,3700.0,1385.6,21.5,8.0,2
+convnext_tiny,E_filtrada_completa,3,17.3,9.1,9,27,9.3,9.1,1,19,1400.0,1361.1,2600.0,1361.1,15.2,7.8,0
+efficientnet_b0,A_cruda_completa,3,25.3,1.2,24,26,17.3,1.2,16,18,2600.0,173.2,3800.0,173.2,12.2,0.2,0
+efficientnet_b0,B_recorte,3,24.0,5.3,20,30,16.7,6.4,12,24,2500.0,964.4,3600.0,793.7,11.4,2.1,1
+efficientnet_b0,C_curada,3,20.3,6.7,16,28,12.3,6.7,8,20,1850.0,998.7,3050.0,998.7,9.7,2.8,0
+efficientnet_b0,D_control_aleatorio,3,15.3,3.5,12,19,7.3,3.5,4,11,1100.0,526.8,2300.0,526.8,7.4,1.6,0
+efficientnet_b0,E_filtrada_completa,3,23.7,3.2,20,26,15.7,3.2,12,18,2350.0,482.2,3550.0,482.2,11.1,1.4,0
+mobilenet_v3_large,A_cruda_completa,10,24.7,5.5,14,30,18.6,7.9,6,29,2790.0,1181.5,3705.0,824.8,7.7,1.5,3
+mobilenet_v3_large,B_recorte,10,21.5,5.5,12,30,13.8,6.1,4,25,2070.0,910.5,3225.0,825.4,6.7,1.5,1
+mobilenet_v3_large,C_curada,10,18.7,5.1,13,30,11.0,5.9,5,25,1650.0,883.2,2805.0,768.3,6.0,1.7,1
+mobilenet_v3_large,D_control_aleatorio,10,20.8,5.9,11,30,13.2,6.7,3,26,1980.0,1004.5,3120.0,888.3,6.5,1.7,1
+mobilenet_v3_large,E_filtrada_completa,10,20.4,7.1,13,30,13.7,9.1,5,28,2055.0,1371.2,3060.0,1070.5,6.5,2.2,3

@@ -82,8 +82,8 @@ flowchart LR
 | 3 · Training | `03`, `04` | `entrenamientos/`, `tabla_resultados.csv`; weights in `modelos/principal/` |
 | 4 · What the model looks at | `06`, `13` | `explicabilidad/` |
 | 5 · Cross-source test | `10`, `11`, `12` | `prueba_fuentes/`; weights in `modelos/fuentes/` |
-| 6 · Statistics | `14` | `revision/` |
-| 7 · Article figures and tables | `07`, `09`, `17`, `18`, `19` (and `05`, Figure 9) | `figuras/`, `figuras_en/`, `Eco-Curator_*_S1-S12.xlsx` |
+| 6 · Statistics | `14`; analyses added in the review of the article: `21`–`28` | `revision/` (Tables S1–S19), `figuras*/curvas_aprendizaje.*` |
+| 7 · Article figures and tables | `07`, `09`, `17`, `18`, `19` (and `05`, Figure 9) | `figuras/`, `figuras_en/`, `Eco-Curator_Supplementary_Tables_S1-S19.xlsx`, `Eco-Curator_Tablas_suplementarias_S1-S12.xlsx` |
 | Tools | `replicar.py` (everything in order), `16` (compare a replication), `15` (package for reviewers), `verificar_datos.py` | — |
 
 Each script's number is its place in the pipeline; `replicar.py` runs them in that order (section 6).
@@ -97,7 +97,7 @@ eco-curator/
 │
 ├── 00a … 00d_*.py                stage 1: obtain and verify the photographs                  → section 4
 ├── 00_verificar_entorno.py       libraries, GPU, paths
-├── 01 … 19_*.py                  stages 2 to 7: curation, training, analyses, figures and tables → section 4
+├── 01 … 28_*.py                  stages 2 to 7: curation, training, analyses, figures and tables → section 4
 ├── replicar.py                   runs the whole study with one command                        → section 6
 ├── verificar_datos.py            which data each step needs is on disk; library versions
 ├── comun.py, comun_dataset.py    shared functions (paths, perceptual hash, conditions)
@@ -200,6 +200,12 @@ photographs of the same species.
 | 20 | `20_tablas_articulo.py` | main tables 10–12 of the article (cross-source test and crop scenarios), Spanish and English | `resultados/tablas_articulo/tabla10–12_es/en.csv` |
 | 21 | `21_sensibilidad_umbrales.py` | sensitivity of the curation to the thresholds (Table S11): repeats filters and near-duplicates on `manifiesto.csv`, one threshold at a time, no retraining | `revision/sensibilidad_umbrales*.csv` |
 | 22 | `22_analisis_por_especie.py` | per-species analysis (Table S12): per-species F1, correlation of the change in F1 with acceptance, dispersion among species | `revision/por_especie_*.csv` |
+| 23 | `23_lineas_base_enmascarado.py` | chance baselines with unbalanced classes and sensitivity of the masking test to the detections | `revision/lineas_base_azar.csv`, `revision/enmascarado_sensibilidad*.csv` (Table S16) |
+| 24 | `24_esfuerzo_entrenamiento.py` | training effort under early stopping (epochs, steps), its relation to macro-F1, and learning curves | `revision/esfuerzo_entrenamiento*.csv` (Table S14), `figuras*/curvas_aprendizaje.*` (Figure S1) |
+| 25 | `25_composicion_por_especie.py` | detection and acceptance per species, class imbalance, composition of control D and of the cross-source test | `revision/composicion_*.csv`, `revision/desbalance_clases.csv` (Tables S17 and S18) |
+| 26 | `26_por_especie_arquitectura.py` | accuracy, F1 and masking test by species, architecture and condition | `revision/por_especie_arquitectura*.csv` (Table S19) |
+| 27 | `27_equivalencia.py` | equivalence tests (TOST) on the paired bootstrap of step 14 | `revision/equivalencia_macro_f1.csv` (Table S15) |
+| 28 | `28_escalabilidad.py` | cost and scalability of the decision stage (time, memory, pairs compared, extrapolation) | `revision/escalabilidad_*` (Table S13) |
 
 Times, inputs and outputs of each step: [docs/DATOS.md](docs/DATOS.md).
 

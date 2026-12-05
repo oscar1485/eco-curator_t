@@ -1,0 +1,4 @@
+imagenes_de_una_especie,etapa1_horas,pares_conteo de bits (bitwise_count)_horas,pares_conteo de bits (bitwise_count)_horas_cuadratico,pares_publicada (desempaqueta bits)_horas,pares_publicada (desempaqueta bits)_horas_cuadratico
+10000,0.05937,6.425e-05,6.165e-05,0.0005588,0.0005559
+100000,0.5937,0.005787,0.006165,0.05359,0.05559
+1000000,5.937,0.5211,0.6165,5.139,5.559

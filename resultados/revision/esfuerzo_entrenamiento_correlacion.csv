@@ -1,0 +1,17 @@
+arquitectura,pasos,test,corridas,spearman_rho,p
+mobilenet_v3_large,pasos_hasta_mejor,macro_f1_limpio,50,0.557,0.000
+mobilenet_v3_large,pasos_hasta_mejor,macro_f1_completo,50,0.619,0.000
+mobilenet_v3_large,pasos_totales,macro_f1_limpio,50,0.552,0.000
+mobilenet_v3_large,pasos_totales,macro_f1_completo,50,0.620,0.000
+efficientnet_b0,pasos_hasta_mejor,macro_f1_limpio,15,0.313,0.256
+efficientnet_b0,pasos_hasta_mejor,macro_f1_completo,15,0.057,0.839
+efficientnet_b0,pasos_totales,macro_f1_limpio,15,0.317,0.250
+efficientnet_b0,pasos_totales,macro_f1_completo,15,0.050,0.859
+convnext_tiny,pasos_hasta_mejor,macro_f1_limpio,15,0.672,0.006
+convnext_tiny,pasos_hasta_mejor,macro_f1_completo,15,0.690,0.004
+convnext_tiny,pasos_totales,macro_f1_limpio,15,0.739,0.002
+convnext_tiny,pasos_totales,macro_f1_completo,15,0.750,0.001
+todas,pasos_hasta_mejor,macro_f1_limpio,80,0.567,0.000
+todas,pasos_hasta_mejor,macro_f1_completo,80,0.590,0.000
+todas,pasos_totales,macro_f1_limpio,80,0.568,0.000
+todas,pasos_totales,macro_f1_completo,80,0.598,0.000

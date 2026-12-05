@@ -1,0 +1,5 @@
+particion,condicion,imagenes,grupos_casi_duplicados_distintos,decision_aceptada,decision_duplicado,decision_borrosa,decision_area_pequena,decision_oscura
+train,C curada,7327,7327,7327,0,0,0,0
+train,D control aleatorio,7327,6508,5989,951,188,188,11
+val,C curada,1688,1688,1688,0,0,0,0
+val,D control aleatorio,1688,1681,1591,9,43,42,3

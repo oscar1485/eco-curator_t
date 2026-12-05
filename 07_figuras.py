@@ -132,6 +132,7 @@ def main():
                                               ("test_completo", T("Test completo (todas las imágenes)", "Full test (all images)"))]):
                 puntos_por_condicion(ax, d[d["test"] == t], "macro_f1", conds)
                 ax.set_title(titulo, loc="left")
+            ejes[1].tick_params(labelleft=True)      # escala visible en los dos paneles (revision R1)
             ejes[0].set_ylabel("Macro-F1 (%)")
             fig.suptitle(T(f"{NOMBRE_ARQ} · media ± desviación estándar entre semillas (puntos tenues = cada semilla)", f"{NOMBRE_ARQ} · mean ± standard deviation across seeds (faint dots = individual seeds)"),
                          fontsize=8.5, color=TENUE, x=0.01, ha="left")

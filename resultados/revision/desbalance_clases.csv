@@ -1,0 +1,6 @@
+conjunto,imagenes,especies,max,min,razon_max_min,coef_variacion,equidad_shannon
+todas las fotografias (13.353),13353,19,1446,103,14.039,0.606,0.928
+curadas (10.717),10717,19,1319,62,21.274,0.696,0.909
+entrenamiento A,9593,19,1025,73,14.041,0.598,0.930
+entrenamiento C,7327,19,912,39,23.385,0.707,0.906
+prueba limpia,1702,19,204,11,18.545,0.677,0.913

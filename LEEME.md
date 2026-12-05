@@ -84,8 +84,8 @@ flowchart LR
 | 3 · Entrenamiento | `03`, `04` | `entrenamientos/`, `tabla_resultados.csv`; pesos en `modelos/principal/` |
 | 4 · Qué mira el modelo | `06`, `13` | `explicabilidad/` |
 | 5 · Prueba entre fuentes | `10`, `11`, `12` | `prueba_fuentes/`; pesos en `modelos/fuentes/` |
-| 6 · Estadística | `14` | `revision/` |
-| 7 · Figuras y tablas del artículo | `07`, `09`, `17`, `18`, `19` (y `05`, figura 9) | `figuras/`, `figuras_en/`, `Eco-Curator_*_S1-S12.xlsx` |
+| 6 · Estadística | `14`; análisis añadidos en la revisión del artículo: `21`–`28` | `revision/` (Tablas S1–S19), `figuras*/curvas_aprendizaje.*` |
+| 7 · Figuras y tablas del artículo | `07`, `09`, `17`, `18`, `19` (y `05`, figura 9) | `figuras/`, `figuras_en/`, `Eco-Curator_Supplementary_Tables_S1-S19.xlsx`, `Eco-Curator_Tablas_suplementarias_S1-S12.xlsx` |
 | Herramientas | `replicar.py` (todo en orden), `16` (comparar una réplica), `15` (paquete para revisores), `verificar_datos.py` | — |
 
 El número de cada script es su lugar en el flujo; `replicar.py` los ejecuta en ese orden (sección 6).
@@ -99,7 +99,7 @@ eco-curator/
 │
 ├── 00a … 00d_*.py                etapa 1: obtener y verificar las fotografías                 → sección 4
 ├── 00_verificar_entorno.py       librerías, GPU, rutas
-├── 01 … 19_*.py                  etapas 2 a 7: curación, entrenamiento, análisis, figuras y tablas → sección 4
+├── 01 … 28_*.py                  etapas 2 a 7: curación, entrenamiento, análisis, figuras y tablas → sección 4
 ├── replicar.py                   ejecuta todo el estudio con una sola orden                   → sección 6
 ├── verificar_datos.py            qué datos de cada paso están en disco; versiones de las librerías
 ├── comun.py, comun_dataset.py    funciones compartidas (rutas, huella perceptual, condiciones)
@@ -202,6 +202,12 @@ fotografías de Macaulay Library de la misma especie.
 | 20 | `20_tablas_articulo.py` | tablas 10–12 del artículo (prueba entre fuentes y escenarios de recorte), español e inglés | `resultados/tablas_articulo/tabla10–12_es/en.csv` |
 | 21 | `21_sensibilidad_umbrales.py` | sensibilidad de la curación a los umbrales (Tabla S11): repite filtros y casi duplicados sobre `manifiesto.csv`, un umbral cada vez, sin reentrenar | `revision/sensibilidad_umbrales*.csv` |
 | 22 | `22_analisis_por_especie.py` | análisis por especie (Tabla S12): F1 por especie, correlación del cambio de F1 con la aceptación, dispersión entre especies | `revision/por_especie_*.csv` |
+| 23 | `23_lineas_base_enmascarado.py` | líneas de base de azar con clases desbalanceadas y sensibilidad de la prueba de enmascarado a las detecciones | `revision/lineas_base_azar.csv`, `revision/enmascarado_sensibilidad*.csv` (Tabla S16) |
+| 24 | `24_esfuerzo_entrenamiento.py` | esfuerzo de entrenamiento con parada temprana (épocas, pasos), su relación con el macro-F1 y curvas de aprendizaje | `revision/esfuerzo_entrenamiento*.csv` (Tabla S14), `figuras*/curvas_aprendizaje.*` (Figura S1) |
+| 25 | `25_composicion_por_especie.py` | detección y aceptación por especie, desbalance de clases, composición del control D y de la prueba entre fuentes | `revision/composicion_*.csv`, `revision/desbalance_clases.csv` (Tablas S17 y S18) |
+| 26 | `26_por_especie_arquitectura.py` | exactitud, F1 y prueba de enmascarado por especie, arquitectura y condición | `revision/por_especie_arquitectura*.csv` (Tabla S19) |
+| 27 | `27_equivalencia.py` | pruebas de equivalencia (TOST) sobre el bootstrap pareado del paso 14 | `revision/equivalencia_macro_f1.csv` (Tabla S15) |
+| 28 | `28_escalabilidad.py` | costo y escalabilidad de la etapa de decisión (tiempo, memoria, pares comparados, extrapolación) | `revision/escalabilidad_*` (Tabla S13) |
 
 Tiempos, entradas y salidas de cada paso: [docs/DATOS.md](docs/DATOS.md).
 
