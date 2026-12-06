@@ -1,0 +1,254 @@
+--- a/07_figuras.py
++++ b/07_figuras.py
+@@ -131,6 +131,7 @@
+                                               ("test_completo", T("Test completo (todas las imágenes)", "Full test (all images)"))]):
+                 puntos_por_condicion(ax, d[d["test"] == t], "macro_f1", conds)
+                 ax.set_title(titulo, loc="left")
++            ejes[1].tick_params(labelleft=True)      # escala visible en los dos paneles (revision R1)
+             ejes[0].set_ylabel("Macro-F1 (%)")
+             fig.suptitle(T(f"{NOMBRE_ARQ} · media ± desviación estándar entre semillas (puntos tenues = cada semilla)", f"{NOMBRE_ARQ} · mean ± standard deviation across seeds (faint dots = individual seeds)"),
+                          fontsize=8.5, color=TENUE, x=0.01, ha="left")
+--- a/22_analisis_por_especie.py
++++ b/22_analisis_por_especie.py
+@@ -7,6 +7,9 @@
+ condicion con A y con B especie por especie y relaciona el cambio con la tasa de aceptacion del curador
+ (correlacion de Spearman entre especies): si la curacion perjudicara a las especies que mas rechaza, saldria aqui.
+ 
++Los calculos usan los F1 sin redondear y la desviacion estandar muestral (ddof = 1), como en el articulo; los CSV
++se escriben con cuatro decimales (revision R1: antes se redondeaba a dos decimales antes de restar y se usaba ddof = 0).
++
+ Salidas (resultados/revision/): por_especie_f1.csv, por_especie_resumen.csv, por_especie_vs_aceptacion.csv
+ Uso:  python 22_analisis_por_especie.py
+ """
+@@ -30,7 +33,6 @@
+     man = pd.read_csv(R / "manifiesto.csv", usecols=["clase", "estado"])
+     n_por_especie = man[man.estado == "ok"].clase.value_counts()
+     menos = list(n_por_especie.sort_values().index[:2])
+-    acept = pd.read_csv(R / "revision" / "aceptacion_fuente_por_especie.csv") if False else None
+     sp = pd.read_csv(R / "splits.csv", usecols=["clase", "curada"])
+     tasa = sp.groupby("clase")["curada"].mean() * 100
+     print("Especies con menos fotos:", menos, [int(n_por_especie[m]) for m in menos])
+@@ -49,21 +51,21 @@
+                 f1s.append(pd.Series(f * 100, index=clases))
+             m = pd.concat(f1s, axis=1)
+             for clase, v in m.mean(axis=1).items():
+-                filas.append({"arquitectura": arq, "condicion": cond, "clase": clase, "f1_pct": round(v, 2),
++                filas.append({"arquitectura": arq, "condicion": cond, "clase": clase, "f1_pct": v,
+                               "semillas": m.shape[1]})
+     df = pd.DataFrame(filas)
+-    df.to_csv(OUT / "por_especie_f1.csv", index=False)
++    df.to_csv(OUT / "por_especie_f1.csv", index=False, float_format="%.4f")
+ 
+     res = []
+     for (arq, cond), g in df.groupby(["arquitectura", "condicion"]):
+         x = g.set_index("clase").f1_pct
+         res.append({"arquitectura": arq, "condicion": cond, "semillas": int(g.semillas.iloc[0]),
+-                    "macro_f1": round(x.mean(), 2), "macro_f1_sin_2_especies_menos_fotos": round(x.drop(menos).mean(), 2),
+-                    "f1_minimo": round(x.min(), 1), "especie_f1_minimo": x.idxmin(),
+-                    "desv_est_entre_especies": round(x.std(ddof=0), 2),
++                    "macro_f1": x.mean(), "macro_f1_sin_2_especies_menos_fotos": x.drop(menos).mean(),
++                    "f1_minimo": x.min(), "especie_f1_minimo": x.idxmin(),
++                    "desv_est_entre_especies": x.std(ddof=1),
+                     "especies_con_f1_menor_90": int((x < 90).sum())})
+     resumen = pd.DataFrame(res)
+-    resumen.to_csv(OUT / "por_especie_resumen.csv", index=False)
++    resumen.to_csv(OUT / "por_especie_resumen.csv", index=False, float_format="%.4f")
+ 
+     cor = []
+     for arq in ARQ:
+@@ -72,13 +74,13 @@
+                      ("B_recorte", "A_cruda_completa")]:
+             d = (P[a] - P[b])
+             rho, p = spearmanr(tasa.reindex(P.index), d)
+-            cor.append({"arquitectura": arq, "comparacion": f"{a} - {b}", "dif_media_pts": round(d.mean(), 2),
+-                        "dif_min_pts": round(d.min(), 1), "especie_dif_min": d.idxmin(),
+-                        "dif_max_pts": round(d.max(), 1), "spearman_rho_vs_aceptacion": round(rho, 2),
+-                        "p_sin_corregir": round(p, 3), "n_especies": len(d)})
+-    pd.DataFrame(cor).to_csv(OUT / "por_especie_vs_aceptacion.csv", index=False)
++            cor.append({"arquitectura": arq, "comparacion": f"{a} - {b}", "dif_media_pts": d.mean(),
++                        "dif_min_pts": d.min(), "especie_dif_min": d.idxmin(),
++                        "dif_max_pts": d.max(), "spearman_rho_vs_aceptacion": rho,
++                        "p_sin_corregir": p, "n_especies": len(d)})
++    pd.DataFrame(cor).to_csv(OUT / "por_especie_vs_aceptacion.csv", index=False, float_format="%.4f")
+     pd.set_option("display.width", 250); pd.set_option("display.max_columns", 30)
+-    print(resumen.to_string()); print(pd.DataFrame(cor).to_string())
++    print(resumen.round(3).to_string()); print(pd.DataFrame(cor).round(3).to_string())
+ 
+ 
+ if __name__ == "__main__":
+--- a/figuras_articulo/flujos.py
++++ b/figuras_articulo/flujos.py
+@@ -3,9 +3,12 @@
+ import matplotlib.pyplot as plt
+ from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
+ from matplotlib import font_manager as fm
++import os
+ import sys
+-for f in fm.findSystemFonts():
+-    if "/inter/Inter-" in f or "Inter-Regular" in f or "Inter-Bold" in f or "Inter-SemiBold" in f:
++# Inter instalada en el sistema o en la carpeta que indique la variable ECO_FUENTES (archivos Inter-*.ttf)
++_extra = [os.environ["ECO_FUENTES"]] if os.environ.get("ECO_FUENTES") else []
++for f in fm.findSystemFonts() + (fm.findSystemFonts(fontpaths=_extra) if _extra else []):
++    if "/inter/Inter-" in f or "Inter-Regular" in f or "Inter-Bold" in f or "Inter-SemiBold" in f or "Inter-Italic" in f:
+         fm.fontManager.addfont(f)
+ plt.rcParams["font.family"] = "Inter"
+ AZ, GRIS, ROJO, VERDE = "#1f4e79", "#f3f6fb", "#a93226", "#2e6b3a"
+@@ -60,7 +63,7 @@
+                     C="C · curada", Cv="recorte del ave", D="D · control aleatorio", Dv="recorte del ave",
+                     E="E · filtrada", Ev="foto completa", ent="entren.", val="valid.",
+                     tl=f"Test limpio: {n(te[1])} imágenes (las aceptadas) · Test completo: {n(te[0])} (todas las de prueba)",
+-                    tD="al azar entre las de B")
++                    tD="al azar entre las de B\n(mismo tamaño que C)")
+     return dict(t1="CURATION", t2="TRAINING CONDITIONS (same 70/15/15 split)",
+                 a=f"Photographs\n{n(D['total'])}\n19 species", b="Bird detected\nand good\nquality", c="No\nduplicates",
+                 d=f"Curated set\n{n(D['acep'])} ({pct}%)",
+@@ -72,7 +75,7 @@
+                 C="C · curated", Cv="bird crop", D="D · random control", Dv="bird crop",
+                 E="E · filtered", Ev="full photograph", ent="train", val="val",
+                 tl=f"Clean test: {n(te[1])} images (those accepted) · Full test: {n(te[0])} (all test images)",
+-                tD="random subset of B")
++                tD="random subset of B\n(same size as C)")
+ 
+ 
+ def fig1(es, ruta):
+@@ -89,20 +92,23 @@
+     nota(ax, 4.35, y-0.1, T["r1"]); nota(ax, 7.25, y-0.1, T["r2"])
+     # grupos
+     ax.text(0.9, 4.35, T["t2"], fontsize=13, fontweight="bold", color=AZ, va="center")
+-    caja(ax, 0.1, 3.25, 4.6, 0.8, T["todas"], fc=GRIS, fs=10.2, ec="#6b7d92", lw=1.6)
+-    caja(ax, 5.0, 3.25, 7.15, 0.8, T["cur"], fc=GRIS, fs=10.2, ec="#6b7d92", lw=1.6)
++    # A, B y D salen de todas las fotografias (D es un subconjunto al azar de B del tamano de C); C y E, del curado
++    ancho, sep, hueco, yc, hc = 2.2, 0.18, 0.45, 1.25, 1.55
++    xs = [0.1, 0.1 + (ancho + sep), 0.1 + 2 * (ancho + sep)]
++    xs += [xs[-1] + ancho + hueco, xs[-1] + ancho + hueco + ancho + sep]
++    caja(ax, xs[0], 3.25, xs[2] + ancho - xs[0], 0.8, T["todas"], fc=GRIS, fs=10.2, ec="#6b7d92", lw=1.6)
++    caja(ax, xs[3], 3.25, xs[4] + ancho - xs[3], 0.8, T["cur"], fc=GRIS, fs=10.2, ec="#6b7d92", lw=1.6)
+     flecha(ax, 0.45, y, 0.45, 4.05, color="#6b7d92")      # de las fotografias a "todas"
+     flecha(ax, 10.55, y, 10.55, 4.05, color="#6b7d92")    # del curado a "solo curadas"
+-    ancho, sep, yc, hc = 2.25, 0.2, 1.25, 1.55
+     cond = [("A", T["A"], T["Av"], 9593, 1886), ("B", T["B"], T["Bv"], 9195, 1799),
+-            ("C", T["C"], T["Cv"], 7327, 1688), ("D", T["D"], T["Dv"], 7327, 1688), ("E", T["E"], T["Ev"], 7327, 1688)]
+-    for i, (k, nom, vista, tr, va) in enumerate(cond):
+-        x = 0.1 + i * (ancho + sep)
++            ("D", T["D"], T["Dv"], 7327, 1688), ("C", T["C"], T["Cv"], 7327, 1688), ("E", T["E"], T["Ev"], 7327, 1688)]
++    for x, (k, nom, vista, tr, va) in zip(xs, cond):
+         verde = k == "C"
+         caja(ax, x, yc, ancho, hc, f"{nom}\n{vista}\n{T['ent']} {fmt(tr, es)}\n{T['val']} {fmt(va, es)}",
+              fc="#eaf3ea" if verde else "white", ec=VERDE if verde else AZ, fs=10.2, lw=2.4 if verde else 1.6)
+         flecha(ax, x + ancho/2, 3.25, x + ancho/2, yc + hc, color="#6b7d92")
+-    ax.text(0.1 + 3*(ancho+sep) + ancho/2, yc - 0.08, T["tD"], ha="center", va="top", fontsize=9, color="#555", style="italic")
++    ax.text(xs[2] + ancho/2, yc - 0.08, T["tD"], ha="center", va="top", fontsize=9, color="#555", style="italic",
++            linespacing=1.3)
+     ax.text(6.1, 0.35, T["tl"], ha="center", va="center", fontsize=10.5, color="#222",
+             bbox=dict(boxstyle="round,pad=0.4", fc="#fff8e6", ec="#c9a227", lw=1.3))
+     fig.savefig(ruta, dpi=200, bbox_inches="tight", facecolor="white"); plt.close(fig)
+--- a/figuras_articulo/fig_nuevas.py
++++ b/figuras_articulo/fig_nuevas.py
+@@ -44,7 +44,7 @@
+             p="Common split (once)\nby near-duplicate groups within each species,\ntarget 70/15/15\ntrain 9,593 · val 1,886 · test 1,874",
+             c="Condition A–E\nwhich photographs and which view\n(full photo or crop)",
+             m="ImageNet-pretrained model\nlast layer → 19 species;\nall layers fine-tuned\ndropout 0.2 (MobileNetV3, EfficientNet)\nstochastic depth 0.1 (ConvNeXt)",
+-            e="One epoch = 150 steps (same in every condition)\nbatches of 64 with augmentation: random resized crop\n(50–100%), flip, colour ±20%\nAdamW 3 × 10⁻⁴ · weight decay 0.05\n2-epoch warm-up + cosine · label smoothing 0.1",
++            e="One epoch = 150 steps (same in every condition)\nbatches of 64 with augmentation: random resized crop\n(50–100%), flip, color ±20%\nAdamW 3 × 10⁻⁴ · weight decay 0.05\n2-epoch warm-up + cosine · label smoothing 0.1",
+             v="Validation: macro-F1\nif it improves, the\nweights are saved",
+             g="improved?",
+             si="yes: best epoch is kept", no="no",
+@@ -125,7 +125,7 @@
+                 mA="A · trained on\nfull photo", mC="C · trained on\ncurated crop", dif="A − C",
+                 acc="background-only accuracy (%), MobileNetV3-Large, 10 seeds",
+                 bar="Difference A − C (points), same view", sig="* significant after Holm",
+-                tb="b) Scenarios of a bird cut by the centre crop (full photo)",
++                tb="b) Scenarios of a bird cut by the center crop (full photo)",
+                 esc=["complete\n(≥ 99%)", "slightly\ncut", "25–50%\ncut", "more than\nhalf outside"],
+                 orig="original", sf="background only", nimg="images",
+                 nb="MobileNetV3-Large, 10 seeds; each model with its own view. With more than half outside, there is almost no bird to hide."))["es" if es else "en"]
+--- a/figuras_articulo/fig_procesamiento.py
++++ b/figuras_articulo/fig_procesamiento.py
+@@ -102,13 +102,13 @@
+                 a2="bird box · - - square crop (+10%)",
+                 b="2 · Stored versions", bc=f"full\n{COMP.size[0]} × {COMP.size[1]}\n(whole photo, downscaled)",
+                 br=f"crop\n{LADO} × {LADO}\n(not upscaled)",
+-                c="3 · Measures on the crop\nat 256 × 256 greyscale",
++                c="3 · Measures on the crop\nat 256 × 256 grayscale",
+                 c2=f"sharpness (Laplacian var.) {NIT} ≥ 60 ✓\nbrightness (p90 in box) {BRI} ≥ 70 ✓",
+                 d="4 · pHash fingerprints (64 bits)", dg="full", dr="crop",
+-                e="Training: random resized crop (50–100% of area), flip and colour ±20%",
++                e="Training: random resized crop (50–100% of area), flip and color ±20%",
+                 eA="A, E · full photo", eC="B, C, D · crop",
+-                f="Validation and test", fA="A, E · short side to 256,\ncentre 224 × 224", fC="B, C, D · whole crop\nresized to 224 × 224",
+-                pie="All inputs: 224 × 224 px, normalised with the ImageNet mean and standard deviation"))["es" if es else "en"]
++                f="Validation and test", fA="A, E · short side to 256,\ncenter 224 × 224", fC="B, C, D · whole crop\nresized to 224 × 224",
++                pie="All inputs: 224 × 224 px, normalized with the ImageNet mean and standard deviation"))["es" if es else "en"]
+     fig = plt.figure(figsize=(13.5, 8.2))
+     fig.text(0.01, 0.975, T["t1"], fontsize=12.5, fontweight="bold", color=AZ, va="top")
+     fig.text(0.01, 0.47, T["t2"], fontsize=12.5, fontweight="bold", color=AZ, va="top")
+--- a/README.md
++++ b/README.md
+@@ -82,7 +82,7 @@
+ | 3 · Training | `03`, `04` | `entrenamientos/`, `tabla_resultados.csv`; weights in `modelos/principal/` |
+ | 4 · What the model looks at | `06`, `13` | `explicabilidad/` |
+ | 5 · Cross-source test | `10`, `11`, `12` | `prueba_fuentes/`; weights in `modelos/fuentes/` |
+-| 6 · Statistics | `14` | `revision/` |
++| 6 · Statistics | `14`; analyses added in the review of the article: `21`–`28` | `revision/` (Tables S1–S19), `figuras*/curvas_aprendizaje.*` |
+ | 7 · Article figures and tables | `07`, `09`, `17`, `18`, `19` (and `05`, Figure 9) | `figuras/`, `figuras_en/`, `Eco-Curator_*_S1-S10.xlsx` |
+ | Tools | `replicar.py` (everything in order), `16` (compare a replication), `15` (package for reviewers), `verificar_datos.py` | — |
+ 
+@@ -97,7 +97,7 @@
+ │
+ ├── 00a … 00d_*.py                stage 1: obtain and verify the photographs                  → section 4
+ ├── 00_verificar_entorno.py       libraries, GPU, paths
+-├── 01 … 19_*.py                  stages 2 to 7: curation, training, analyses, figures and tables → section 4
++├── 01 … 28_*.py                  stages 2 to 7: curation, training, analyses, figures and tables → section 4
+ ├── replicar.py                   runs the whole study with one command                        → section 6
+ ├── verificar_datos.py            which data each step needs is on disk; library versions
+ ├── comun.py, comun_dataset.py    shared functions (paths, perceptual hash, conditions)
+@@ -198,6 +198,14 @@
+ | 18 | `18_panel_gradcam.py` | Grad-CAM example panel of the article (photographs with CC0/CC BY license only) | `explicabilidad/panel_gradcam_*_es/en.png`, `creditos_panel_gradcam.csv` |
+ | 19 | `19_figuras_articulo.py` | schematic figures of the article (flowcharts, processing of one photograph, area control); code in `figuras_articulo/` | `figuras/articulo_*.png`, `figuras_en/articulo_*.png` |
+ | 20 | `20_tablas_articulo.py` | main tables 10–12 of the article (cross-source test and crop scenarios), Spanish and English | `resultados/tablas_articulo/tabla10–12_es/en.csv` |
++| 21 | `21_sensibilidad_umbrales.py` | sensitivity of the curation outcome to each filter threshold, rerunning stage 2 on the stored measurements | `revision/sensibilidad_umbrales*.csv` (Table S11) |
++| 22 | `22_analisis_por_especie.py` | per-species F1 by condition and its relation to the acceptance rate, from the stored predictions | `revision/por_especie_*.csv` (Table S12) |
++| 23 | `23_lineas_base_enmascarado.py` | chance baselines with unbalanced classes and sensitivity of the masking test to the detections | `revision/lineas_base_azar.csv`, `revision/enmascarado_sensibilidad*.csv` (Table S16) |
++| 24 | `24_esfuerzo_entrenamiento.py` | training effort under early stopping (epochs, steps), its relation to macro-F1, and learning curves | `revision/esfuerzo_entrenamiento*.csv` (Table S14), `figuras*/curvas_aprendizaje.*` (Figure S1) |
++| 25 | `25_composicion_por_especie.py` | detection and acceptance per species, class imbalance, composition of control D and of the cross-source test | `revision/composicion_*.csv`, `revision/desbalance_clases.csv` (Tables S17 and S18) |
++| 26 | `26_por_especie_arquitectura.py` | accuracy, F1 and masking test by species, architecture and condition | `revision/por_especie_arquitectura*.csv` (Table S19) |
++| 27 | `27_equivalencia.py` | equivalence tests (TOST) on the paired bootstrap of step 14 | `revision/equivalencia_macro_f1.csv` (Table S15) |
++| 28 | `28_escalabilidad.py` | cost and scalability of the decision stage (time, memory, pairs compared, extrapolation) | `revision/escalabilidad_*` (Table S13) |
+ 
+ Times, inputs and outputs of each step: [docs/DATOS.md](docs/DATOS.md).
+ 
+--- a/LEEME.md
++++ b/LEEME.md
+@@ -84,7 +84,7 @@
+ | 3 · Entrenamiento | `03`, `04` | `entrenamientos/`, `tabla_resultados.csv`; pesos en `modelos/principal/` |
+ | 4 · Qué mira el modelo | `06`, `13` | `explicabilidad/` |
+ | 5 · Prueba entre fuentes | `10`, `11`, `12` | `prueba_fuentes/`; pesos en `modelos/fuentes/` |
+-| 6 · Estadística | `14` | `revision/` |
++| 6 · Estadística | `14`; análisis añadidos en la revisión del artículo: `21`–`28` | `revision/` (Tablas S1–S19), `figuras*/curvas_aprendizaje.*` |
+ | 7 · Figuras y tablas del artículo | `07`, `09`, `17`, `18`, `19` (y `05`, figura 9) | `figuras/`, `figuras_en/`, `Eco-Curator_*_S1-S10.xlsx` |
+ | Herramientas | `replicar.py` (todo en orden), `16` (comparar una réplica), `15` (paquete para revisores), `verificar_datos.py` | — |
+ 
+@@ -99,7 +99,7 @@
+ │
+ ├── 00a … 00d_*.py                etapa 1: obtener y verificar las fotografías                 → sección 4
+ ├── 00_verificar_entorno.py       librerías, GPU, rutas
+-├── 01 … 19_*.py                  etapas 2 a 7: curación, entrenamiento, análisis, figuras y tablas → sección 4
++├── 01 … 28_*.py                  etapas 2 a 7: curación, entrenamiento, análisis, figuras y tablas → sección 4
+ ├── replicar.py                   ejecuta todo el estudio con una sola orden                   → sección 6
+ ├── verificar_datos.py            qué datos de cada paso están en disco; versiones de las librerías
+ ├── comun.py, comun_dataset.py    funciones compartidas (rutas, huella perceptual, condiciones)
+@@ -200,6 +200,14 @@
+ | 18 | `18_panel_gradcam.py` | panel de ejemplos Grad-CAM del artículo (solo fotografías con licencia CC0/CC BY) | `explicabilidad/panel_gradcam_*_es/en.png`, `creditos_panel_gradcam.csv` |
+ | 19 | `19_figuras_articulo.py` | figuras esquemáticas del artículo (flujogramas, procesamiento de una fotografía, control de área); código en `figuras_articulo/` | `figuras/articulo_*.png`, `figuras_en/articulo_*.png` |
+ | 20 | `20_tablas_articulo.py` | tablas 10–12 del artículo (prueba entre fuentes y escenarios de recorte), español e inglés | `resultados/tablas_articulo/tabla10–12_es/en.csv` |
++| 21 | `21_sensibilidad_umbrales.py` | sensibilidad del resultado de la curación a cada umbral, repitiendo la etapa 2 sobre las medidas guardadas | `revision/sensibilidad_umbrales*.csv` (Tabla S11) |
++| 22 | `22_analisis_por_especie.py` | F1 por especie y condición y su relación con la tasa de aceptación, a partir de las predicciones guardadas | `revision/por_especie_*.csv` (Tabla S12) |
++| 23 | `23_lineas_base_enmascarado.py` | líneas de base de azar con clases desbalanceadas y sensibilidad de la prueba de enmascarado a las detecciones | `revision/lineas_base_azar.csv`, `revision/enmascarado_sensibilidad*.csv` (Tabla S16) |
++| 24 | `24_esfuerzo_entrenamiento.py` | esfuerzo de entrenamiento con parada temprana (épocas, pasos), su relación con el macro-F1 y curvas de aprendizaje | `revision/esfuerzo_entrenamiento*.csv` (Tabla S14), `figuras*/curvas_aprendizaje.*` (Figura S1) |
++| 25 | `25_composicion_por_especie.py` | detección y aceptación por especie, desbalance de clases, composición del control D y de la prueba entre fuentes | `revision/composicion_*.csv`, `revision/desbalance_clases.csv` (Tablas S17 y S18) |
++| 26 | `26_por_especie_arquitectura.py` | exactitud, F1 y prueba de enmascarado por especie, arquitectura y condición | `revision/por_especie_arquitectura*.csv` (Tabla S19) |
++| 27 | `27_equivalencia.py` | pruebas de equivalencia (TOST) sobre el bootstrap pareado del paso 14 | `revision/equivalencia_macro_f1.csv` (Tabla S15) |
++| 28 | `28_escalabilidad.py` | costo y escalabilidad de la etapa de decisión (tiempo, memoria, pares comparados, extrapolación) | `revision/escalabilidad_*` (Tabla S13) |
+ 
+ Tiempos, entradas y salidas de cada paso: [docs/DATOS.md](docs/DATOS.md).
+ 
