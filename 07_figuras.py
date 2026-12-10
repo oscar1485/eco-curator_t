@@ -112,7 +112,7 @@ def main():
             ax.barh(range(len(d)), v, left=izq, color=color, edgecolor="white", linewidth=1.0, height=0.72, label=nombre)
             izq += v
         for i, (t, n) in enumerate(zip(d["tasa_aceptacion_%"], d["legibles"])):
-            ax.text(101, i, T(f"{t:.0f} %  (n = {n:,})".replace(",", "."), f"{t:.0f}%  (n = {n:,})"), va="center", fontsize=7.5, color=TENUE)
+            ax.text(101, i, T(f"{t:.0f} %  (n = {n:,})".replace(",", "."), f"{t:.0f}%  (n = {n:,})" if n >= 10000 else f"{t:.0f}%  (n = {n})"), va="center", fontsize=7.5, color=TENUE)
         ax.set_yticks(range(len(d)))
         ax.set_yticklabels([especie(c) for c in d["clase"]], style="italic", color=TINTA)
         ax.set_xlim(0, 100)
