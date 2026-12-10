@@ -22,8 +22,10 @@ def nota(ax, x, y, texto, color=ROJO, fs=9.5, ha="center"):
     ax.text(x, y, texto, ha=ha, va="top", fontsize=fs, color=color, linespacing=1.35)
 
 def fmt(n, es):
-    s = f"{n:,}"
-    return s.replace(",", ".") if es else s
+    """Separador de miles: punto en es; en en (norma MDPI) coma solo con cinco o mas cifras."""
+    if es:
+        return f"{n:,}".replace(",", ".")
+    return f"{n:,}" if abs(n) >= 10000 else str(n)
 
 def datos_curacion(res=None):
     """Cifras de la curacion leidas de resultados/splits.csv (una fila por fotografia, con la causa del rechazo y la particion)."""
@@ -111,7 +113,7 @@ def fig1(es, ruta):
 
 def _n(x, es):
     """Entero con separador de miles: 5.525 (es) o 5,525 (en)."""
-    return f"{int(x):,}".replace(",", "." if es else ",")
+    return fmt(int(x), es)
 
 
 def datos_fuentes(fuente=None):
@@ -180,11 +182,11 @@ def fig10(es, ruta, D=None):
                 mod="Se entrena solo con Macaulay\ncompleta · recorte · curada\n3 condiciones × 3 arquitecturas\n× 3–5 semillas = 33 modelos",
                 ev="Evaluación\ncon los dos conjuntos de prueba,\natención del modelo (Grad-CAM,\nenmascarado) y repetición con recortes",
                 leyenda="Verde: conjuntos de prueba, nunca usados para entrenar"),
-        en=dict(a="13,353 photographs\n19 species\nMacaulay 8,702 · iNaturalist 4,651",
-                b="6 species with photographs in both sources\n(≥ 150 from Macaulay and ≥ 60 from iNaturalist, with bird): 5,525 photographs\nAnthocephala berlepschi · Bolborhynchus ferrugineifrons · Capito hypoleucus\nHapalopsittaca fuertesi · Melanerpes pulcher · Saucerottia cyanifrons",
-                ml="Macaulay Library\n4,296 photographs\n4,130 with bird (166 without)", inat="iNaturalist\n1,229 photographs\n1,168 with bird (61 without)",
+        en=dict(a="13,353 photographs\n19 species\nMacaulay 8702 · iNaturalist 4651",
+                b="6 species with photographs in both sources\n(≥ 150 from Macaulay and ≥ 60 from iNaturalist, with bird): 5525 photographs\nAnthocephala berlepschi · Bolborhynchus ferrugineifrons · Capito hypoleucus\nHapalopsittaca fuertesi · Melanerpes pulcher · Saucerottia cyanifrons",
+                ml="Macaulay Library\n4296 photographs\n4130 with bird (166 without)", inat="iNaturalist\n1229 photographs\n1168 with bird (61 without)",
                 part="70/15/15 split", dup="369 near-identical to a\nMacaulay photograph removed",
-                tr="Training\n2,856\n(curated 2,400)", va="Validation\n638\n(curated 600)",
+                tr="Training\n2856\n(curated 2400)", va="Validation\n638\n(curated 600)",
                 t1="Test,\nsame source\n636 (curated 596)", t2="Test, other source\n799 (curated 568)",
                 mod="Trained only on Macaulay\nfull · crop · curated\n3 conditions × 3 architectures\n× 3–5 seeds = 33 models",
                 ev="Evaluation\non both test sets,\nmodel attention (Grad-CAM,\nmasking) and repeat with crops",

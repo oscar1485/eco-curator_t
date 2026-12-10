@@ -15,7 +15,11 @@ REV = os.environ["ECO_REVISION"].rstrip("/") + "/"
 
 def num(x, es, d=1):
     s = f"{x:,.{d}f}"
-    return s.replace(",", "X").replace(".", ",").replace("X", ".") if es else s
+    if es:
+        return s.replace(",", "X").replace(".", ",").replace("X", ".")
+    if abs(x) < 10000:                      # norma MDPI: coma de miles solo con cinco o mas cifras
+        s = f"{x:.{d}f}"
+    return s.replace("-", "\u2212")         # signo menos, no guion
 
 
 # --------------------------------------------------------------------------------------------- entrenamiento
@@ -41,17 +45,17 @@ def fig_entrenamiento(es, ruta):
                     ("ConvNeXt-Tiny", "3 × 3", "9"), ("Subtotal", "", "33")],
             nota="Mismos hiperparámetros en todas las condiciones y arquitecturas, fijados antes de entrenar"),
         en=dict(
-            p="Common split (once)\nby near-duplicate groups within each species,\ntarget 70/15/15\ntrain 9,593 · val 1,886 · test 1,874",
+            p="Common split (once)\nby near-duplicate groups within each species,\ntarget 70/15/15\ntrain 9593 · val 1886 · test 1874",
             c="Condition A–E\nwhich photographs and which view\n(full photo or crop)",
             m="ImageNet-pretrained model\nlast layer → 19 species;\nall layers fine-tuned\ndropout 0.2 (MobileNetV3, EfficientNet)\nstochastic depth 0.1 (ConvNeXt)",
-            e="One epoch = 150 steps (same in every condition)\nbatches of 64 with augmentation: random resized crop\n(50–100%), flip, color ±20%\nAdamW 3 × 10⁻⁴ · weight decay 0.05\n2-epoch warm-up + cosine · label smoothing 0.1",
+            e="One epoch = 150 steps (same in every condition)\nbatches of 64 with augmentation: random resized crop\n(50–100%), flip, color ±20%\nAdamW 3 × 10$^{\\mathregular{-4}}$ · weight decay 0.05\n2-epoch warm-up + cosine · label smoothing 0.1",
             v="Validation: macro-F1\nif it improves, the\nweights are saved",
             g="improved?",
             si="yes: best epoch is kept", no="no",
             s="8 epochs without\nimprovement or epoch 30?",
             sigue="no: next epoch",
             f="Best epoch",
-            ev="Final evaluation with the best epoch\nclean test (1,702) · full test (1,874)\nmasking · Grad-CAM · area control",
+            ev="Final evaluation with the best epoch\nclean test (1702) · full test (1874)\nmasking · Grad-CAM · area control",
             rep="Repetitions: 113 models",
             t1="Main experiment (19 species)", t2="Cross-source test (6 species, Macaulay only)",
             filas1=[("MobileNetV3-Large", "5 conditions × 10 seeds", "50"), ("EfficientNet-B0", "5 × 3", "15"),
@@ -109,23 +113,23 @@ def fig_control_area(es, ruta):
     esc = esc[esc.modelo == "mobilenet_v3_large"]
     ARQ = [("mobilenet_v3_large", "MobileNetV3-Large"), ("efficientnet_b0", "EfficientNet-B0"), ("convnext_tiny", "ConvNeXt-Tiny")]
     T = dict(
-        es=dict(ta="a) Control de área: todos los modelos con la misma vista",
+        es=dict(ta="(a) Control de área: todos los modelos con la misma vista",
                 prob="La caja ocupa el 35,8 % de la foto completa y el 58,5 % del recorte:\nal tapar el ave, al modelo de recorte le queda menos fondo.",
                 vc="evaluado con\nfoto completa", vr="evaluado con\nrecorte",
                 mA="A · entrenado con\nfoto completa", mC="C · entrenado con\nrecorte curado", dif="A − C",
                 acc="exactitud con solo el fondo (%), MobileNetV3-Large, 10 semillas",
                 bar="Diferencia A − C (puntos), misma vista", sig="* significativa tras Holm",
-                tb="b) Escenarios de ave cortada por el recorte central (foto completa)",
+                tb="(b) Escenarios de ave cortada por el recorte central (foto completa)",
                 esc=["completa\n(≥ 99 %)", "cortada\nlevemente", "cortada\n25–50 %", "más de la\nmitad fuera"],
                 orig="original", sf="solo fondo", nimg="imágenes",
                 nb="MobileNetV3-Large, 10 semillas; cada modelo con su propia vista. Con más de la mitad fuera, casi no hay ave que tapar."),
-        en=dict(ta="a) Area control: every model with the same view",
+        en=dict(ta="(a) Area control: every model with the same view",
                 prob="The box covers 35.8% of the full photo and 58.5% of the crop:\nwhen the bird is hidden, the crop model has less background left.",
                 vc="evaluated on\nfull photo", vr="evaluated on\ncrop",
                 mA="A · trained on\nfull photo", mC="C · trained on\ncurated crop", dif="A − C",
                 acc="background-only accuracy (%), MobileNetV3-Large, 10 seeds",
                 bar="Difference A − C (points), same view", sig="* significant after Holm",
-                tb="b) Scenarios of a bird cut by the center crop (full photo)",
+                tb="(b) Scenarios of a bird cut by the center crop (full photo)",
                 esc=["complete\n(≥ 99%)", "slightly\ncut", "25–50%\ncut", "more than\nhalf outside"],
                 orig="original", sf="background only", nimg="images",
                 nb="MobileNetV3-Large, 10 seeds; each model with its own view. With more than half outside, there is almost no bird to hide."))["es" if es else "en"]
