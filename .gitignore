@@ -41,5 +41,4 @@ _to_delete/
 # Recuperacion local y resultados parciales del paso 21
 config_recuperacion.json
 resultados/revision/sensibilidad_parcial/
-"editorial/" 
-"editorial/" 
+editorial/
