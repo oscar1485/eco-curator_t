@@ -1,5 +1,6 @@
 # Eco-Curator
 
+[![Artículo](https://img.shields.io/badge/Animals-10.3390%2Fani0004745623-blue)](https://doi.org/10.3390/ani0004745623)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23165920.svg)](https://doi.org/10.5281/zenodo.23165920)
 
 Curación reproducible de imágenes de aves de ciencia ciudadana y su efecto sobre lo que aprende un clasificador de
@@ -658,6 +659,27 @@ sensibilización ambiental en escuelas municipales».
 la licencia de sus autores (columna `licencia` de `datos/imagenes.csv`). El detector se usa a través del paquete
 `ultralytics` (AGPL-3.0), que no se incluye.
 
-**Cómo citar.** Diaz Triana, O.A.; Gutierrez Portela, F.; Clavijo Bustos, N.; Diaz Santacruz, C.A.; Hidalgo Suarez, C.G.;
+**Cómo citar.** Si Eco-Curator le sirve en su trabajo, cite el artículo:
+
+> Diaz Triana, O.A.; Gutierrez Portela, F.; Clavijo Bustos, N.; Diaz Santacruz, C.A.; Hidalgo Suarez, C.G.;
 Paredes, C.M. Eco-Curator: Reproducible Curation of Citizen-Science Bird Images and Its Effect on What a Fine-Grained
 Classifier Learns. *Animals* **2027**, *17*(1), 45. https://doi.org/10.3390/ani0004745623
+
+```bibtex
+@article{diaztriana2027ecocurator,
+  author  = {Diaz Triana, Oscar Augusto and Gutierrez Portela, Fernando and Clavijo Bustos, Nelly and Diaz Santacruz, Carlos Andres and Hidalgo Suarez, Carlos Giovanny and Paredes, Carlos M.},
+  title   = {Eco-Curator: Reproducible Curation of Citizen-Science Bird Images and Its Effect on What a Fine-Grained Classifier Learns},
+  journal = {Animals},
+  year    = {2027},
+  volume  = {17},
+  number  = {1},
+  pages   = {45},
+  doi     = {10.3390/ani0004745623}
+}
+```
+
+Para citar el software, use el DOI de Zenodo https://doi.org/10.5281/zenodo.23165920 (todas las versiones) o
+[CITATION.cff](CITATION.cff).
+
+**Ayuda y colaboración.** Preguntas y problemas: abra un [issue](https://github.com/oscar1485/eco-curator_t/issues).
+Buscamos fotografías de cámaras fijas para probar el método en campo. Si tiene, escriba a oscar.diaz@campusucc.edu.co.
