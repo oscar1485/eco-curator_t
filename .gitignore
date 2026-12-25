@@ -42,3 +42,6 @@ _to_delete/
 config_recuperacion.json
 resultados/revision/sensibilidad_parcial/
 editorial/
+package/dist/
+package/build/
+*.egg-info/

@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eco-curator"
+version = "1.3.0"
+description = "Reproducible curation of wildlife photographs, and a test of whether a classifier sees the animal or the background"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+  {name = "Oscar Augusto Diaz Triana", email = "oscar.diaz@campusucc.edu.co"},
+  {name = "Fernando Gutierrez Portela"},
+  {name = "Nelly Clavijo Bustos"},
+  {name = "Carlos Andres Diaz Santacruz"},
+  {name = "Carlos Giovanny Hidalgo Suarez"},
+  {name = "Carlos M. Paredes"},
+]
+keywords = ["birds", "biodiversity", "citizen science", "data curation", "camera traps", "shortcut learning", "computer vision"]
+classifiers = ["Programming Language :: Python :: 3", "Intended Audience :: Science/Research", "Topic :: Scientific/Engineering :: Image Recognition"]
+dependencies = ["ultralytics>=8.4", "torch", "torchvision", "opencv-python", "numpy", "pandas>=2"]
+
+[project.urls]
+Article = "https://doi.org/10.3390/ani0004745623"
+Repository = "https://github.com/oscar1485/eco-curator_t"
+Archive = "https://doi.org/10.5281/zenodo.23165920"
+
+[project.scripts]
+eco-curator = "eco_curator.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+eco_curator = ["defaults.json"]

@@ -1,0 +1,35 @@
+{
+  "yolo": {
+    "pesos": "yolov8m.pt",
+    "clase_ave": 14,
+    "imgsz": 640,
+    "conf_deteccion": 0.1,
+    "batch": 16,
+    "workers": 8
+  },
+  "recorte": {
+    "padding": 0.1,
+    "lado_max": 512,
+    "lado_metricas": 256
+  },
+  "completa": {
+    "lado_max": 512
+  },
+  "filtros": {
+    "conf_min": 0.25,
+    "area_min": 0.015,
+    "nitidez_min": 60.0,
+    "brillo_min": 70.0,
+    "brillo_min_rescate": 45.0,
+    "conf_rescate": 0.7,
+    "hamming_global": 10,
+    "hamming_recorte": 6,
+    "hamming_particion": 12
+  },
+  "split": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15,
+    "seed": 42
+  }
+}

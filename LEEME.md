@@ -9,6 +9,20 @@ Macaulay Library).
 
 *English version: [README.md](README.md).*
 
+## Curar sus propias fotografías
+
+Ponga las fotografías en una carpeta por especie y ejecute:
+
+```bash
+pip install eco-curator
+eco-curator curate mis_fotos --out curadas
+```
+
+Quedan las fotografías aceptadas en `curadas/dataset/` y el motivo de cada decisión en `curadas/decisions.csv`. Si
+prefiere una ventana, abra `iniciar_app.bat` (Windows) o ejecute `bash iniciar_app.sh` (Linux, macOS).
+
+El resto de esta guía explica cómo replicar el estudio.
+
 **Contenido**
 1. [El estudio en una página](#1-el-estudio-en-una-página)
 2. [Mapa del repositorio](#2-mapa-del-repositorio)
@@ -463,15 +477,17 @@ Detalles: [docs/APP.md](docs/APP.md).
 ## 11. Autores, artículo, financiación, licencia y cita
 
 **Autores**
-- Oscar Augusto Díaz Triana — Universidad Cooperativa de Colombia, Ibagué, Colombia (oscar.diaz@campusucc.edu.co)
-- Fernando Gutiérrez Portela — Universidad Cooperativa de Colombia, Ibagué, Colombia
-- Carlos G. Hidalgo S. — Universidad de San Buenaventura, Cali, Colombia
+- Oscar Augusto Diaz Triana — Universidad Cooperativa de Colombia, Ibagué, Colombia (oscar.diaz@campusucc.edu.co)
+- Fernando Gutierrez Portela — Universidad Cooperativa de Colombia, Ibagué, Colombia
+- Nelly Clavijo Bustos — Universidad Cooperativa de Colombia, Ibagué, Colombia
+- Carlos Andres Diaz Santacruz — Universidad de Ibagué, Ibagué, Colombia
+- Carlos Giovanny Hidalgo Suarez — Universidad de San Buenaventura, Cali, Colombia
 - Carlos M. Paredes — Universidad de San Buenaventura, Cali, Colombia
 
 **Artículo.** *Eco-Curator: Reproducible Curation of Citizen-Science Bird Images and Its Effect on What a
-Fine-Grained Classifier Learns.* Manuscrito en preparación.
+Fine-Grained Classifier Learns.* Animals 2027, 17(1), 45. https://doi.org/10.3390/ani0004745623
 
-**Financiación.** Universidad Cooperativa de Colombia, proyecto INV3636, «Desarrollo de un sistema de clasificación
+**Financiación.** Comité de Investigaciones (CONADI) de la Universidad Cooperativa de Colombia, proyecto ID3636, «Desarrollo de un sistema de clasificación
 multiclase con redes neuronales convolucionales para la identificación de aves en Ibagué: fomentando la
 sensibilización ambiental en escuelas municipales».
 
@@ -479,6 +495,6 @@ sensibilización ambiental en escuelas municipales».
 la licencia de sus autores (columna `licencia` de `datos/imagenes.csv`). El detector se usa a través del paquete
 `ultralytics` (AGPL-3.0), que no se incluye.
 
-**Cómo citar.** Díaz Triana, O.A.; Gutiérrez Portela, F.; Hidalgo S., C.G.; Paredes, C.M. Eco-Curator (v1.0.0), 2026.
-https://doi.org/10.5281/zenodo.23165920 — ver también `CITATION.cff`. Código fuente:
-https://github.com/oscar1485/eco-curator_t
+**Cómo citar.** Diaz Triana, O.A.; Gutierrez Portela, F.; Clavijo Bustos, N.; Diaz Santacruz, C.A.; Hidalgo Suarez, C.G.;
+Paredes, C.M. Eco-Curator: Reproducible Curation of Citizen-Science Bird Images and Its Effect on What a Fine-Grained
+Classifier Learns. *Animals* **2027**, *17*(1), 45. https://doi.org/10.3390/ani0004745623
