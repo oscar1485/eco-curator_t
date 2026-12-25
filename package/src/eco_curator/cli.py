@@ -1,3 +1,4 @@
+import os
 import argparse
 import sys
 
@@ -17,7 +18,7 @@ def main(argv=None):
     c.add_argument("photos", help="folder with one subfolder per class")
     c.add_argument("--out", required=True, help="output folder")
     c.add_argument("--subject", default="bird", choices=sorted(SUBJECTS), help="default: bird (the only one validated)")
-    c.add_argument("--detector", default="yolov8m.pt", help="default: yolov8m.pt; yolov8n.pt is faster")
+    c.add_argument("--detector", default="yolov8m.pt", help="default: yolov8m.pt (as in the article); yolov8n.pt is about 3x faster but misses more birds, so use it only for quick tests")
     c.add_argument("--view", default="crop", choices=["crop", "full"], help="export the crop or the full photograph")
     c.add_argument("--min-sharpness", type=float)
     c.add_argument("--min-brightness", type=float)
@@ -33,7 +34,7 @@ def main(argv=None):
                   if getattr(a, k) is not None}
             t = curate(a.photos, a.out, a.subject, a.detector, a.view, th, _progress)
             print("\n" + t.attrs["summary"].to_string())
-            print(f"\nAccepted photographs: {a.out}/dataset\nReason for every photograph: {a.out}/decisions.csv")
+            print(f"\nAccepted photographs: {os.path.join(a.out, 'dataset')}\nReason for every photograph: {os.path.join(a.out, 'decisions.csv')}")
         else:
             t = make_masks(a.project, a.split)
             print(f"{len(t) // 3} photographs in 3 versions: {a.project}/masks/{a.split}")
