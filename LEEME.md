@@ -9,17 +9,180 @@ Macaulay Library).
 
 *English version: [README.md](README.md).*
 
-## Curar sus propias fotografías
+## Cómo usar Eco-Curator con sus propias fotografías
 
-Ponga las fotografías en una carpeta por especie y ejecute:
+Hay tres formas de usarlo. Las tres ejecutan la misma curación del artículo, con los mismos umbrales, y dan el mismo
+resultado.
+
+| Forma | Conviene para | Cómo empezar |
+|---|---|---|
+| Línea de comandos | miles de fotografías, automatización, servidores | `pip install eco-curator` |
+| Librería de Python | notebooks y scripts; probar su propio clasificador | `import eco_curator` |
+| Aplicación gráfica | quien no programa; ajustar umbrales viendo el resultado | `iniciar_app.bat` en este repositorio |
+
+La línea de comandos y la librería son las más rápidas porque no dibujan una interfaz. En un equipo sin GPU procesan
+una o dos fotografías por segundo; con GPU, decenas por segundo. Las fotografías no salen de su equipo.
+
+### Instalación
 
 ```bash
 pip install eco-curator
+```
+
+Requiere Python 3.9 o superior. Instala PyTorch, Ultralytics (el detector YOLOv8), OpenCV y pandas. Para usar GPU,
+instale antes PyTorch según su versión de CUDA, siguiendo <https://pytorch.org/get-started/locally/>. La primera vez
+se descarga el detector (unos 50 MB).
+
+### Cómo organizar las fotografías
+
+Una subcarpeta por especie. El nombre de cada carpeta es el nombre de la clase:
+
+```
+mis_fotos/
+├── Piranga flava/
+│   ├── 0001.jpg
+│   └── ...
+└── Butorides virescens/
+    └── ...
+```
+
+También sirve una sola carpeta con fotografías, sin subcarpetas; se trata como una única clase.
+
+### 1. Línea de comandos
+
+```bash
 eco-curator curate mis_fotos --out curadas
 ```
 
-Quedan las fotografías aceptadas en `curadas/dataset/` y el motivo de cada decisión en `curadas/decisions.csv`. Si
-prefiere una ventana, abra `iniciar_app.bat` (Windows) o ejecute `bash iniciar_app.sh` (Linux, macOS).
+Eco-Curator busca el ave en cada fotografía, la recorta, descarta las fotos donde no hay ave o es demasiado pequeña,
+borrosa u oscura, agrupa los casi duplicados (ráfagas de fotos casi iguales) y divide el resto en 70 / 15 / 15 para
+entrenamiento, validación y prueba. Los casi duplicados quedan siempre en la misma partición, de modo que la prueba
+nunca contiene una copia de una foto de entrenamiento.
+
+Muestra una tabla por especie y escribe:
+
+| Archivo | Contenido |
+|---|---|
+| `curadas/dataset/` | fotografías aceptadas, en `train/especie/`, `val/especie/`, `test/especie/`, listas para cualquier framework |
+| `curadas/decisions.csv` | una fila por fotografía: decisión, partición, confianza del detector, caja, nitidez, brillo y grupo de casi duplicados |
+| `curadas/summary.csv` | fotografías aceptadas y descartadas por especie, y el motivo |
+| `curadas/settings.json` | detector, umbrales y partición usados, para reportarlos en un artículo |
+| `curadas/work/` | recortes y medidas, que se reutilizan si vuelve a ejecutar |
+
+La columna `decision` toma uno de estos valores: `accepted` (aceptada), `no_animal_found` (sin ave), `too_small`
+(ave demasiado pequeña), `blurry` (borrosa), `too_dark` (oscura) o `near_duplicate` (casi duplicada).
+
+**Opciones**
+
+| Opción | Valor por defecto | Qué hace |
+|---|---|---|
+| `--detector` | `yolov8m.pt` | detector del artículo; `yolov8n.pt` es unas 3 veces más rápido pero pierde más aves, así que úselo solo para pruebas rápidas |
+| `--view` | `crop` | exportar el recorte del ave (`crop`) o la foto completa (`full`) |
+| `--min-confidence` | 0.25 | confianza mínima del detector |
+| `--min-area` | 0.015 | tamaño mínimo del ave, como fracción de la foto (0.015 = 1.5 %) |
+| `--min-sharpness` | 60 | nitidez mínima del recorte (varianza del laplaciano) |
+| `--min-brightness` | 70 | brillo mínimo sobre el ave (percentil 90, de 0 a 255) |
+| `--subject` | `bird` | ver [Otros animales](#otros-animales) |
+
+Para probar otros umbrales, vuelva a ejecutar la misma orden con los valores nuevos. El paso lento (la detección) no
+se repite, porque las medidas de `curadas/work/` se reutilizan mientras las fotos y el detector sean los mismos:
+
+```bash
+eco-curator curate mis_fotos --out curadas --min-sharpness 40
+```
+
+Para obtener las versiones enmascaradas del artículo (original, solo el ave y solo el fondo):
+
+```bash
+eco-curator masks curadas                 # partición de prueba (por defecto)
+eco-curator masks curadas --split all     # todas las fotografías aceptadas
+```
+
+Se guardan en `curadas/masks/<partición>/original/`, `animal_only/` y `background_only/`, con un índice `masks.csv`.
+
+### 2. Librería de Python
+
+Las mismas funciones se pueden llamar desde un notebook o un script:
+
+```python
+import eco_curator
+
+decisiones = eco_curator.curate("mis_fotos", "curadas")      # devuelve decisions.csv como DataFrame de pandas
+print(decisiones.attrs["summary"])                           # la tabla resumen por especie
+print(decisiones["decision"].value_counts())
+
+# La misma orden con otros umbrales y la foto completa en lugar del recorte
+eco_curator.curate("mis_fotos", "curadas_completas", view="full",
+                   thresholds={"min_sharpness": 40, "min_area": 0.01})
+
+mascaras = eco_curator.make_masks("curadas", split="test")   # DataFrame: variant, class, path, box_area
+```
+
+`thresholds` acepta `min_confidence`, `min_area`, `min_sharpness` y `min_brightness`. `curate` acepta además
+`detector`, `subject` y `progress`, una función que se llama como `progress(hechas, total, imagenes_por_segundo)`.
+
+### Probar en qué se fija su clasificador
+
+Es la prueba de enmascarado del artículo y funciona con cualquier framework (PyTorch, TensorFlow, scikit-learn…).
+Usted escribe una función que recibe una lista de rutas de imágenes y devuelve una lista de nombres de clase, en el
+mismo orden:
+
+```python
+from pathlib import Path
+
+import torch
+from PIL import Image
+from torchvision import transforms
+import eco_curator
+
+clases = sorted(p.name for p in Path("curadas/dataset/train").iterdir())
+modelo = ...                                  # su modelo entrenado, en modo eval
+preparar = transforms.Compose([transforms.Resize((224, 224)), transforms.ToTensor(),
+                               transforms.Normalize([0.485, 0.456, 0.406], [0.229, 0.224, 0.225])])
+
+def predecir(rutas):
+    with torch.no_grad():
+        return [clases[modelo(preparar(Image.open(r).convert("RGB")).unsqueeze(0)).argmax(1).item()]
+                for r in rutas]
+
+print(eco_curator.background_reliance(predecir, "curadas"))
+```
+
+El resultado se ve así (números de ejemplo):
+
+```
+{'original': 97.8, 'animal_only': 91.2, 'background_only': 41.0, 'most_common_class': 6.1, 'photographs': 270}
+```
+
+Son exactitudes en %: con las fotos originales, con solo el ave visible y con solo el fondo visible.
+`most_common_class` es lo que obtendría un modelo que siempre respondiera la especie más frecuente. Si
+`background_only` está muy por encima de esa referencia, el modelo reconoce el entorno y no solo el ave. En el
+artículo esto ocurrió en el 37–45 % de las fotografías con modelos entrenados con fotos completas, y en el 18–26 % con
+modelos entrenados con recortes.
+
+### 3. Aplicación gráfica
+
+La misma curación, en español e inglés, en cinco pasos: elegir la carpeta, medir, ajustar los umbrales viendo cuántas
+fotos pasan, revisar ejemplos de cada motivo de descarte y exportar. No viene con `pip install`; descargue este
+repositorio y:
+
+| Sistema | Qué hacer |
+|---|---|
+| Windows | doble clic en `iniciar_app.bat` |
+| Linux, macOS, WSL | `bash iniciar_app.sh` |
+| Entorno propio | `pip install -r app/requirements_app.txt` y luego `streamlit run app/app.py` |
+
+Se abre en el navegador en `http://localhost:8501`. No hace la prueba de enmascarado. Más detalles en la sección
+[9. Aplicación gráfica](#9-aplicación-gráfica) y en la [guía de la aplicación](docs/APP.md).
+
+### Otros animales
+
+El método se evaluó con aves. `--subject` (o `subject=` en Python) acepta además cat (gato), dog (perro), horse
+(caballo), sheep (oveja), cow (vaca), elephant (elefante), bear (oso), zebra (cebra) y giraffe (jirafa), que el
+detector reconoce pero que no hemos validado. Revise `decisions.csv` antes de usar esos resultados. No sirve para
+insectos ni plantas.
+
+---
 
 El resto de esta guía explica cómo replicar el estudio.
 
